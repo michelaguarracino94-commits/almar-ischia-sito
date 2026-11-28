@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" style="color:#23406B"><defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.2"></feDisplacementMap></filter></defs>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">
+<path d="M18 90 C 38 70, 86 70, 106 90 C 86 110, 38 110, 18 90 Z M106 90 L 124 76 L 122 104 Z" stroke-width="2"></path>
+<circle cx="34" cy="87" r="2.6" stroke-width="1.4"></circle>
+<path d="M46 78 C 50 86, 50 94, 46 102" stroke-width="1.4"></path>
+<path d="M58 86 q4 4 8 0 M68 86 q4 4 8 0 M78 86 q4 4 8 0 M62 94 q4 4 8 0 M72 94 q4 4 8 0" stroke-width="1.1"></path>
+<path d="M148 14 C 148 36, 172 36, 172 14 Z M160 33 V 56 M151 58 H 169" stroke-width="1.6"></path>
+<path d="M150 22 H 170" stroke-width="1.1"></path>
+<path d="M4 120 H 196" stroke-width="1.2"></path>
+</g>
+<g fill="none" stroke="#A14A28" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">
+<path d="M138 102 C 136 88, 154 78, 168 84 C 178 88, 182 100, 174 108 C 164 118, 140 116, 138 102 Z" stroke-width="1.8"></path>
+<path d="M168 84 C 170 72, 182 66, 190 68 C 186 78, 178 84, 168 84 Z" stroke-width="1.4"></path>
+</g>
+</svg>

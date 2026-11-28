@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="color:#16243A"><defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.2"></feDisplacementMap></filter></defs>
+<circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2" filter="url(#wob)"></circle>
+<text x="104" y="140" text-anchor="middle" fill="currentColor" font-family="Mrs Saint Delafield, cursive" font-size="150">A</text>
+<path d="M62 152 q9.5 -6 19 0 t19 0 t19 0 t19 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#wob)"></path>
+</svg>
