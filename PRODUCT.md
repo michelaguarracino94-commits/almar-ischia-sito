@@ -36,7 +36,8 @@ Riferimento di percezione: Elite Villas (elitevillas.it). Non fa charter, ma ind
 - **Prenotazione:** Wix Bookings (17 servizi, approvazione manuale). Acconto del 30% alla conferma, saldo 24 ore prima.
 - **Meteo:** avviso entro 24 ore prima della partenza e prima del saldo; si ripianifica, se c'è disponibilità, oppure si rimborsa.
 - **Prezzi:** IVA inclusa, su tre stagioni (bassa apr/mag/ott/nov, media giu/set, alta lug/ago). Alcuni sono visibili, alcuni «a partire da», alcuni su richiesta. I transfer si prenotano solo via WhatsApp, con preventivo su richiesta, 24 ore su 24. I valori aggiornati sono in Wix e in CLAUDE.md.
-- **Pranzo a bordo:** sempre a base di pesce, con il pescato fresco del giorno, drink e vino inclusi, cantinetta di bordo per le richieste degli ospiti. In alternativa, sosta al ristorante.
+- **Pranzo a bordo:** sempre a base di pesce, con il pescato fresco del giorno, drink e vino inclusi, cantinetta di bordo per le richieste degli ospiti. In alternativa, sosta al ristorante: lo sceglie il cliente oppure lo consiglia Almar. I nomi dei ristoranti non si pubblicano.
+- **Ospiti a bordo:** l'Aprea 36 porta fino a 10 ospiti.
 - **Domande frequenti dei clienti:** quanto dura, quante soste bagno, se cibo e bevande sono compresi, cosa succede con il maltempo, se il telo mare è compreso, se si può deviare dall'itinerario, se l'equipaggio parla inglese.
 - **Gestione:** Michela aggiorna il sito senza competenze tecniche. Le spiegazioni e gli strumenti devono restare semplici.
 
