@@ -7,12 +7,6 @@ if (svg) {
   svg.innerHTML = contours(svg, [450, 300, 1500, 800], "#0f1f3d", "#24406f", "#132a52", "#b08d5766");
 }
 
-// The language link of the shared header points to the real pages; in the preview it goes to the twin menu.
-const twin = document.body.dataset.lang === "it" ? "carta.html" : "carta-it.html";
-for (const a of document.querySelectorAll("#head a[lang], #head a[hreflang], #head a")) {
-  if (/esperienze\.html$|experiences\.html$/.test(a.getAttribute("href") || "") && /^(English|Italiano)$/.test(a.textContent.trim())) a.href = "/anteprima/" + twin;
-}
-
 // The postcard in the third column shows the place of the line being pointed at or focused.
 const pc = document.getElementById("menu-pc");
 const img = pc && pc.querySelector("img"), cap = pc && pc.querySelector("figcaption");

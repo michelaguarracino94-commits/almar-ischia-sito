@@ -3,7 +3,7 @@ import { drawRoute, esc } from "/js/gulfmap.js";
 
 const it = document.body.dataset.lang === "it";
 const L = it ? 1 : 0;
-const XP = it ? "/esperienza.html" : "/experience.html";
+const XP = it ? "esperienza.html" : "experience.html";
 
 // Every bookable day, in menu order. Transfers and the made-to-measure day are handled on WhatsApp.
 const DAYS = [

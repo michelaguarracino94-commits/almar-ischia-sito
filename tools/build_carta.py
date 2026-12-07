@@ -25,7 +25,7 @@ I=[("full",[
  ("Il tramonto","una caletta tutta per noi mentre il sole scende dietro Punta Imperatore","circa 18:00–21:00","400")),
 ("dinner-in-procida","pr",("Dinner in Procida","into the Corricella at dusk; we wait offshore while you dine","from 18:30","500"),
  ("Cena a Procida","alla Corricella all’imbrunire; restiamo alla boa mentre ceni","dalle 18:30","500"))])]
-L={"en":dict(file="carta.html",other="carta-it.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea <i>menu</i>",
+L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea <i>menu</i>",
  intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
  full="Full days",half="Half days and evenings",from_="from",cur="€",
  pair="With a full day",pairs=[("Lunch on board, at anchor","200 per boat"),("Lunch ashore: you choose the table, or we suggest one","the bill is yours")],
@@ -33,8 +33,8 @@ L={"en":dict(file="carta.html",other="carta-it.html",title="Almar Ischia · The 
  off="Off the menu",offn="Your own day",offl="a different route, a longer day, something to celebrate",offp="on request",
  fine=["Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.",
        "A 30% deposit confirms the day, the balance is due 24 hours before. If the sea says no, we tell you at least 24 hours ahead: we pick another date or refund you."],
- book="Choose a date",wa="Write to us",bookh="/experiences.html"),
- "it":dict(file="carta-it.html",other="carta.html",title="Almar Ischia · La carta del mare",kicker="Marina di Forio · Ischia",h="La carta <i>del mare</i>",
+ book="Plan your own day",wa="Write to us",bookh="experience.html?slug=your-own-day"),
+ "it":dict(file="esperienze.html",other="experiences.html",title="Almar Ischia · La carta del mare",kicker="Marina di Forio · Ischia",h="La carta <i>del mare</i>",
  intro="Giornate private sul nostro Fratelli Aprea, un solo gruppo a bordo, fino a dieci ospiti.",
  full="Giornate intere",half="Mezze giornate e sera",from_="da",cur="€",
  pair="Con le giornate intere",pairs=[("Pranzo a bordo, alla boa","200 a barca"),("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi","il conto è vostro")],
@@ -42,13 +42,13 @@ L={"en":dict(file="carta.html",other="carta-it.html",title="Almar Ischia · The 
  off="Fuori carta",offn="La tua giornata",offl="un percorso diverso, una giornata più lunga, qualcosa da festeggiare",offp="su richiesta",
  fine=["Prezzi a barca, IVA inclusa, skipper a bordo. I prezzi indicati valgono ad aprile, maggio, ottobre e novembre; giugno e settembre, luglio e agosto costano di più.",
        "Un acconto del 30% conferma la giornata, il saldo è 24 ore prima. Se il mare non lo permette te lo diciamo almeno 24 ore prima: scegliamo un’altra data o ti rimborsiamo."],
- book="Scegli una data",wa="Scrivici",bookh="/esperienze.html")}
+ book="Organizza la tua giornata",wa="Scrivici",bookh="esperienza.html?slug=your-own-day")}
 def price(v,l,i):
     if v.startswith("["): return f'<span class="pr ph">{v}</span>'
     return f'<span class="pr"><small>{l["from_"]}</small> {l["cur"]}{"" if i else ""} {v.replace(".",",") if i==0 else v}</span>'
 for lang,l in L.items():
     i=0 if lang=="en" else 1
-    exp="/experience.html" if lang=="en" else "/esperienza.html"
+    exp="experience.html" if lang=="en" else "esperienza.html"
     cols={"full":"","half":"","pair":""}
     for key,items in I:
         rows=""
@@ -75,7 +75,7 @@ for lang,l in L.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="/css/mare.css?v=10">
+<link rel="stylesheet" href="/css/mare.css?v=11">
 </head>
 <body data-lang="{lang}" data-page="experiences" data-head="solid" class="menu-page">
 <header id="head"></header>
@@ -90,13 +90,13 @@ for lang,l in L.items():
 {secs}
 <footer class="menu-foot">
 <div class="fine">{fine}</div>
-<div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><a class="more" href="{l["bookh"]}#your-own-day" data-wa>{l["wa"]}</a></div>
+<div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><a class="more" href="#" data-wa>{l["wa"]}</a></div>
 </footer>
 </article>
 </main>
 <footer id="foot"></footer>
-<script type="module" src="/js/layout-mare.js"></script>
-<script type="module" src="/js/carta-menu.js?v=2"></script>
+<script type="module" src="/js/layout-mare.js?v=1"></script>
+<script type="module" src="/js/carta-menu.js?v=3"></script>
 </body>
 </html>
 '''

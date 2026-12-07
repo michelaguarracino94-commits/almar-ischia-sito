@@ -31,11 +31,11 @@ const T = {
 
 const b = document.body, lang = b.dataset.lang === "it" ? "it" : "en", i = lang === "it" ? 1 : 0, t = T[lang];
 const page = b.dataset.page || "home";
-// While the new design is previewed under /anteprima/, the home links stay inside the preview.
+// While the new design is previewed under /anteprima/, every link stays inside the preview.
 const pre = location.pathname.startsWith("/anteprima/") ? "/anteprima" : "";
-const p = (k) => (k === "home" ? pre : "") + "/" + PAGES[k][i];
+const p = (k) => pre + "/" + PAGES[k][i];
 export const waHref = WA ? "https://wa.me/" + WA : "";
-const other = (page === "home" ? pre : "") + "/" + (PAGES[page] || PAGES.home)[1 - i] + (page === "experience" ? location.search : "");
+const other = pre + "/" + (PAGES[page] || PAGES.home)[1 - i] + (page === "experience" ? location.search : "");
 const cur = (k) => (k === page || (page === "experience" && k === "experiences") || ((page === "amalfi" || page === "ischia") && k === "journal")) ? ' aria-current="page"' : "";
 
 const head = document.getElementById("head");
