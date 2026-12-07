@@ -6,86 +6,65 @@
 <title>Almar Ischia · Giornate in barca private da Forio</title>
 <meta name="description" content="Giornate in barca private, tramonti e transfer su un Fratelli Aprea, da Marina di Forio o dal molo del tuo hotel. Ischia, Procida, Capri, Sorrento e la Costiera Amalfitana.">
 <meta property="og:title" content="Almar Ischia · Giornate in barca private da Forio">
-<meta property="og:description" content="Giornate in barca private, tramonti e transfer da Forio, Ischia.">
+<meta property="og:description" content="Giornate in barca private, tramonti e transfer su un Fratelli Aprea, da Marina di Forio o dal molo del tuo hotel. Ischia, Procida, Capri, Sorrento e la Costiera Amalfitana.">
 <meta property="og:image" content="https://static.wixstatic.com/media/600071_829aeea2bcc84096a19769e3077a2976~mv2.jpeg">
-<meta property="og:type" content="website">
 <link rel="alternate" hreflang="en" href="/index.html">
+<link rel="alternate" hreflang="it" href="/it.html">
+<meta name="theme-color" content="#0f1f3d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="/css/almar.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="/css/mare.css">
 </head>
-<body data-lang="it" data-page="home" data-head="dark">
-<section class="hero">
-<img src="https://static.wixstatic.com/media/600071_829aeea2bcc84096a19769e3077a2976~mv2.jpeg" alt="La prua dell’Aprea 36, la costa davanti">
+<body data-lang="it" data-page="home">
 <header id="head"></header>
-<div class="hero-body">
-<h1>Il Golfo di Napoli,<br><em>dal mare</em></h1>
-<div class="hero-aside">
-<p>Giornate in barca private su un Fratelli Aprea, da Marina di Forio o dal molo privato del tuo hotel. Un solo gruppo a bordo alla volta.</p>
-<a class="link" href="/esperienze.html">Vedi la carta</a>
-</div>
-</div>
-</section>
-
-<section class="statement">
-<p class="label">Local by local</p>
-<p class="big">Forio guarda a ovest. Il lato tranquillo dell’isola, il tramonto dietro Punta Imperatore, e tutto il Golfo a una mattina di traversata.</p>
-</section>
-
-<section class="sec">
-<div class="inner split">
-<div class="side">
-<h2 class="h2">La carta</h2>
-<p class="light muted" style="max-width:320px;line-height:1.75">I modi di passare una giornata in mare. Ogni giornata intera si fa con il pranzo a bordo, incluso, o con un tavolo a terra.</p>
-<a class="link" href="/esperienze.html" style="align-self:flex-start">Tutta la carta</a>
-</div>
-<div class="main"><div id="menu" class="menu-cols" data-mode="home"><p class="state">Carico la carta…</p></div></div>
+<section class="hero">
+<img src="https://static.wixstatic.com/media/600071_829aeea2bcc84096a19769e3077a2976~mv2.jpeg" alt="La prua dell’Aprea 36, la costa davanti" fetchpriority="high" decoding="async">
+<h1 class="display">Il Golfo di Napoli, <i>dal mare</i></h1>
+<p class="hand">local by local, da Forio</p>
+<div class="foot">
+<p class="lede">Giornate private su un Fratelli Aprea, da Marina di Forio o dal molo del tuo hotel. Un solo gruppo a bordo alla volta e, nelle giornate intere, il pranzo con il pescato del giorno.</p>
+<form class="book" id="book">
+<label>La tua giornata<select id="pick" name="day"></select></label>
+<button class="btn light" type="submit">Prenota</button>
+<a class="wa" href="/esperienze.html" data-wa>Oppure scrivici</a>
+</form>
 </div>
 </section>
-
-<img class="bleed" src="https://static.wixstatic.com/media/600071_b05e219db1ea45c98ace220301675535~mv2.jpeg" alt="La prua dell’Aprea 36 in mare aperto">
-
-<section class="sec" style="padding-top:140px">
-<div class="inner split">
-<h2 class="h2s" style="flex:1 1 360px">Il pranzo alla boa, <em>o a tavola a terra</em></h2>
-<div class="grid2" style="flex:2 1 560px;min-width:0">
-<div class="rule"><p class="label">A bordo · incluso</p><p>Tutta la giornata in mare, il pranzo servito alla boa. Sempre a base di pesce, con il pescato fresco del giorno; drink e vino inclusi, e una cantinetta di bordo per le richieste degli ospiti.</p></div>
-<div class="rule"><p class="label">A terra</p><p>Una sosta in un ristorante lungo il percorso. [Quali — da confermare]</p></div>
-</div>
+<main id="main">
+<section class="gulf" aria-labelledby="where">
+<svg id="gulf" role="img" aria-label=""></svg>
+<div class="panel">
+<h2 class="h2" id="where">Dove ti <i>portiamo?</i></h2>
+<p class="intro">Tre giornate che amiamo. Scegline una e lo skipper disegna il percorso.</p>
+<div id="days"><button class="day" type="button" data-s="ischia-round-the-island"><span class="n">1</span><b>Ischia, il giro dell’isola</b><span>09:00–16:00 · quattro bagni</span></button><button class="day" type="button" data-s="capri"><span class="n">2</span><b>Capri</b><span>08:30–17:30 · tre ore a terra</span></button><button class="day" type="button" data-s="the-sunset"><span class="n">3</span><b>Il tramonto</b><span>Circa 18:00–21:00 · dietro Punta Imperatore</span></button></div>
+<a class="more" href="/esperienze.html">Tutte le giornate in mare</a>
 </div>
 </section>
-
-<section class="sec">
-<div class="inner asym">
-<img class="big" src="https://static.wixstatic.com/media/600071_8de8596c22e249acb96c30e1ce26ab89~mv2.jpeg" alt="Il timone dell’Aprea 36 sotto il tendalino">
+<section class="sec"><div class="wrap boat">
+<figure><img src="https://static.wixstatic.com/media/600071_8de8596c22e249acb96c30e1ce26ab89~mv2.jpeg" alt="Il timone dell’Aprea 36, sotto il tendalino" loading="lazy" decoding="async"><figcaption class="small">Il timone dell’Aprea 36, sotto il tendalino</figcaption></figure>
 <div class="txt">
-<p class="label">La barca</p>
-<h2 class="h2s">Fratelli Aprea, Sorrento 36</h2>
-<p class="light muted" style="line-height:1.75">Cabina, cucina e dinette sottocoperta, il tendalino sul pozzetto. Sempre in mare con il nostro skipper a bordo.</p>
-<a class="link" href="/flotta.html" style="align-self:flex-start">La flotta</a>
+<h2 class="h2">Fratelli Aprea, <i>Sorrento 36</i></h2>
+<p>Cabina, cucina e dinette sottocoperta, il tendalino sul pozzetto, il prendisole a prua. Sempre in mare con il nostro skipper a bordo.</p>
+<dl><dt>Modello</dt><dd>Fratelli Aprea Sorrento 36</dd><dt>Sottocoperta</dt><dd>Cabina, cucina, dinette</dd><dt>Ospiti</dt><dd>[da confermare]</dd></dl>
+<a class="more" href="/flotta.html">La barca</a>
 </div>
-</div>
-</section>
-
-<section class="sec"><div class="inner split" style="border-top:1px solid var(--ink);padding-top:40px">
-<div class="side"><p class="label">Napoli · maggio–luglio 2027</p><h2 class="h2s">L’America’s Cup</h2></div>
-<div class="main" style="display:flex;flex-direction:column;gap:20px"><p class="light" style="font-size:18px;line-height:1.75">La 38ª America’s Cup si corre nel Golfo di Napoli. Guarda una giornata di regata dal mare, partendo da Forio o dal molo del tuo hotel; su richiesta organizziamo anche l’hotel a Ischia e i transfer.</p><a class="link" style="align-self:flex-start" href="/coppa-america.html">Date e come seguirla</a></div>
 </div></section>
-
-<section class="sec">
-<div class="inner">
-<div class="cat-head" style="margin-bottom:40px"><h2 class="h2s">Diario</h2><a class="link" href="/diario.html">Tutte le destinazioni</a></div>
-<div class="grid3">
-<a class="tile" href="/isola-d-ischia.html"><img class="tileimg" style="height:520px" src="https://static.wixstatic.com/media/600071_8f142d1dfbd04bbc803ab701802b10ee~mv2.jpg" alt="Il Castello Aragonese, Ischia" loading="lazy"><span class="label">Destinazione · la nostra isola</span><span class="t">Ischia vista dal mare</span></a>
-<a class="tile" href="/costiera-amalfitana.html"><img class="tileimg" style="height:520px" src="https://static.wixstatic.com/media/600071_850812dd077e42309af45a6321c138a7~mv2.jpg" alt="Positano dal mare" loading="lazy"><span class="label">Destinazione</span><span class="t">La Costiera Amalfitana dal mare</span></a>
-<a class="tile" href="/diario.html"><img class="tileimg" style="height:520px" src="https://static.wixstatic.com/media/600071_ab686b83b7f5433f8c888082783a00ed~mv2.jpeg" alt="I Faraglioni di Capri" loading="lazy"><span class="label">Destinazione</span><span class="t">Capri, dal mare</span></a>
+<section class="sec lunch"><div class="wrap">
+<h2 class="h2" style="margin-bottom:56px">Il pranzo alla boa, <i>o a tavola a terra</i></h2>
+<div class="cols">
+<div class="col"><h3 class="h3">A bordo</h3><p>Il pranzo servito alla boa, sempre a base di pesce, con il pescato fresco del giorno. Drink e vino inclusi, e una cantinetta di bordo per le tue richieste.</p><span class="hand">incluso in ogni giornata intera</span></div>
+<div class="col"><h3 class="h3">A terra</h3><p>Una sosta in un ristorante lungo il percorso; il conto è a carico degli ospiti.</p><span class="hand">[quali ristoranti — da confermare]</span></div>
+<div class="col"><h3 class="h3">A modo tuo</h3><p>Una festa, una sorpresa, un servizio fotografico, un percorso diverso. Scrivici su WhatsApp e cambiamo la giornata intorno a te.</p><a class="hand" href="/esperienze.html" data-wa style="text-decoration:none">scrivici &rarr;</a></div>
 </div>
-</div>
-</section>
-
+</div></section>
+<section class="sec dest"><div class="wrap">
+<div class="head"><h2 class="h2">Destinazioni</h2><a class="more" href="/diario.html">Tutte le destinazioni</a></div>
+<div class="cards"><a class="card" href="/isola-d-ischia.html"><div class="pic"><img src="https://static.wixstatic.com/media/600071_8f142d1dfbd04bbc803ab701802b10ee~mv2.jpg" alt="Il Castello Aragonese, Ischia" loading="lazy" decoding="async"><span class="hand">La nostra isola</span></div><span class="h3">Ischia, dal mare</span></a><a class="card" href="/costiera-amalfitana.html"><div class="pic"><img src="https://static.wixstatic.com/media/600071_850812dd077e42309af45a6321c138a7~mv2.jpg" alt="Positano dal mare" loading="lazy" decoding="async"><span class="hand">Positano, Amalfi, Furore</span></div><span class="h3">La Costiera Amalfitana</span></a><a class="card" href="/diario.html"><div class="pic"><img src="https://static.wixstatic.com/media/600071_ab686b83b7f5433f8c888082783a00ed~mv2.jpeg" alt="I Faraglioni di Capri" loading="lazy" decoding="async"><span class="hand">Sotto i Faraglioni</span></div><span class="h3">Capri, dal mare</span></a></div>
+</div></section>
+</main>
 <footer id="foot"></footer>
-<script src="/js/layout.js"></script>
-<script type="module" src="/js/menu.js"></script>
+<script type="module" src="/js/layout-mare.js"></script>
+<script type="module" src="/js/home.js"></script>
 </body>
 </html>
