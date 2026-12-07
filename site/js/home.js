@@ -100,8 +100,9 @@ function draw(slug) {
 
   // places: Forio is the start, real stops are numbered, places passed are small dots.
   const boxes = [], fs = 13 * px;
+  const gap = 3 * px;
   const hit = (q) => q.x < vb[0] + 8 * px || q.y < vb[1] + 8 * px || q.x + q.w > vb[0] + vb[2] - 8 * px || q.y + q.h > vb[1] + vb[3] - 8 * px ||
-    boxes.some((o) => q.x < o.x + o.w && q.x + q.w > o.x && q.y < o.y + o.h && q.y + q.h > o.y);
+    boxes.some((o) => q.x < o.x + o.w + gap && q.x + q.w + gap > o.x && q.y < o.y + o.h + gap && q.y + q.h + gap > o.y);
   const marks = rt.stops.map(([x, y, key, dir, kind]) => ({ x, y, key, dir, kind, rad: (kind === 0 ? 7 : kind === 1 ? 9 : 3.5) * px }));
   for (const k of marks) boxes.push({ x: k.x - k.rad, y: k.y - k.rad, w: 2 * k.rad, h: 2 * k.rad });
   let n = 0, dots = "", names = "";
@@ -116,7 +117,7 @@ function draw(slug) {
     const size = k.kind === 0 ? 22 * px : k.kind === 1 ? fs * 1.05 : fs * 0.92;
     const tw = label.length * size * (k.kind === 0 ? 0.42 : 0.5), th = size * 1.1;
     let best = null;
-    for (const dist of [6, 12, 20]) {
+    for (const dist of [6, 12, 20, 30]) {
       for (const off of [0, 35, -35, 70, -70, 110, -110, 150, -150, 180]) {
         const a = (k.dir + off) * Math.PI / 180, dx = Math.cos(a), dy = -Math.sin(a);
         const cx = k.x + dx * (k.rad + dist * px), cy = k.y + dy * (k.rad + dist * px);
@@ -153,16 +154,4 @@ if (svg && list) {
   let w = innerWidth;
   addEventListener("resize", () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; const on = list.querySelector('[aria-pressed="true"]'); draw(on ? on.dataset.s : "ischia-round-the-island"); } });
   draw("ischia-round-the-island");
-}
-
-// Hero, drawn variant: the whole Gulf with the main routes, very faint.
-const hg = document.getElementById("hero-gulf");
-if (hg) {
-  const vb = [450, 300, 1500, 800];
-  let s = contours(hg, vb, "#e4eef6", "#cfdeec", "#f5f8fb", "#0f1f3d59");
-  for (const k of ["ischia-round-the-island", "ischia-and-procida", "capri"])
-    for (const l of MAPS.routes[k].legs) s += '<path d="' + curve(l) + '" fill="none" stroke="#8f6f3e" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>';
-  for (const [n, x, y] of MAPS.labels) if (x > 450 && y > 400) s += '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" letter-spacing="6" fill="#0f1f3d" fill-opacity=".45">' + n + "</text>";
-  s += '<circle cx="798" cy="523" r="6" fill="#0f1f3d"/>';
-  hg.innerHTML = s;
 }
