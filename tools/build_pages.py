@@ -24,7 +24,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "14", "1"
+CSSV, JSV = "15", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -318,6 +318,27 @@ def experience(i):
     return shell(i, "experience", T("Experience", "Esperienza"), T("A private boat day from Marina di Forio, Ischia.", "Una giornata in barca privata da Marina di Forio, Ischia."),
                  body, '\n<script type="module" src="/js/experience.js?v=2"></script>')
 
+
+RENAME = {"The boat, line by line": "On board", "La barca, riga per riga": "A bordo",
+          "Who you’ll sail with": "On board", "Con chi navighi": "A bordo",
+          "Three steps": "Booking for a guest", "Tre passaggi": "Prenotare per un ospite",
+          "Terms and materials": "For the concierge desk", "Condizioni e materiali": "Per il banco del concierge"}
+
+def clean(html, key):
+    """House rules that keep the pages from reading as generated: no small label above a heading,
+    no reflex italic in section headings, no closing band that repeats the footer's call to action,
+    and no numbers on options that are not a sequence."""
+    html = re.sub(r'<p class="kick">[^<]*</p>(<h2 class="h2">)', r"\1", html)
+    html = re.sub(r'(<h2 class="h2">)(.*?)(</h2>)', lambda m: m[1] + re.sub(r"</?i>", "", m[2]) + m[3], html)
+    for a, b in RENAME.items():
+        html = html.replace(f'<h2 class="h2">{a}</h2>', f'<h2 class="h2">{b}</h2>')
+    html = re.sub(r'<section class="sec closing">.*?</section>\n?', "", html, flags=re.S)
+    if key == "cup":
+        html = re.sub(r'<span class="num">[IVX]+</span>(<h3 class="h3">)', r"\1", html)
+    if key == "faq":
+        html = html.replace('<h2 class="h2">Questions and answers</h2>', "").replace('<h2 class="h2">Domande e risposte</h2>', "")
+    return html
+
 PAGES = {"fleet": fleet, "journal": journal, "ischia": ischia, "amalfi": amalfi, "cup": cup, "about": about,
          "faq": faq, "partners": partners, "experience": experience}
 
@@ -325,7 +346,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for key, fn in PAGES.items():
         for i in (0, 1):
-            html = fn(i)
+            html = clean(fn(i), key)
             html = re.sub(r"<p class=kick>", '<p class="kick">', html)
             open(os.path.join(OUT, NAMES[key][i]), "w").write(html)
     print("ok", len(PAGES) * 2)

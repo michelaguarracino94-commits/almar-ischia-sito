@@ -75,7 +75,7 @@ for lang,l in L.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="/css/mare.css?v=14">
+<link rel="stylesheet" href="/css/mare.css?v=15">
 </head>
 <body data-lang="{lang}" data-page="experiences" data-head="solid" class="menu-page">
 <header id="head"></header>
@@ -83,13 +83,12 @@ for lang,l in L.items():
 <svg class="table-gulf" id="table-gulf" aria-hidden="true"></svg>
 <article class="menu wide">
 <header class="menu-head">
-<p class="kick">{l["kicker"]}</p>
 <h1>{l["h"]}</h1>
 <p class="menu-intro">{l["intro"]}</p>
 </header>
 {secs}
 <footer class="menu-foot">
-<div class="fine">{fine}</div>
+<div class="fine"><p class="sign">Almar · Marina di Forio, Ischia</p>{fine}</div>
 <div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><a class="more" href="#" data-wa>{l["wa"]}</a></div>
 </footer>
 </article>

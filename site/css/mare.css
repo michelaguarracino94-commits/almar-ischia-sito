@@ -526,3 +526,4 @@ body:has(.hero.post) .site-head{color:var(--navy)}
 @media(max-width:900px){.page-intro .txt{order:-1}.page-intro .stack{height:360px;min-height:0;margin-top:10px}.page-intro .pc{width:46%}}
 .way .num,.stops .num,.qa summary::after{color:#7a5a2c}
 .menu .kick,.ct,.dt .pr small{color:#7a5a2c}
+.menu .sign{margin:0 0 10px;font:italic 400 16px/1.4 var(--display);color:var(--muted)}
