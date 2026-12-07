@@ -1,5 +1,4 @@
-// "The sea menu": the Gulf drawn faintly on the night-blue table, and a postcard of the place
-// that appears beside the menu when a line is pointed at or focused.
+// "The sea menu": the Gulf drawn faintly on the night-blue table, and a postcard of the place being read.
 import { contours } from "/js/layout-mare.js";
 
 const svg = document.getElementById("table-gulf");
@@ -14,21 +13,15 @@ for (const a of document.querySelectorAll("#head a[lang], #head a[hreflang], #he
   if (/esperienze\.html$|experiences\.html$/.test(a.getAttribute("href") || "") && /^(English|Italiano)$/.test(a.textContent.trim())) a.href = "/anteprima/" + twin;
 }
 
-const pc = document.getElementById("table-pc");
+// The postcard in the third column shows the place of the line being pointed at or focused.
+const pc = document.getElementById("menu-pc");
 const img = pc && pc.querySelector("img"), cap = pc && pc.querySelector("figcaption");
-let side = 0;
 function show(a) {
-  if (!pc || !a.dataset.img) { pc && pc.classList.remove("on"); return; }
-  if (img.getAttribute("src") !== a.dataset.img) {
-    img.src = a.dataset.img;
-    cap.textContent = a.dataset.alt || "";
-    side = 1 - side;
-    pc.classList.toggle("right", side === 1);
-  }
-  pc.classList.add("on");
+  if (!pc || !a.dataset.img || img.getAttribute("src") === a.dataset.img) return;
+  pc.classList.add("swap");
+  setTimeout(() => { img.src = a.dataset.img; cap.textContent = a.dataset.alt || ""; pc.classList.remove("swap"); }, 180);
 }
 for (const a of document.querySelectorAll(".plate")) {
   a.addEventListener("pointerenter", () => show(a));
   a.addEventListener("focus", () => show(a));
 }
-document.querySelector(".menu")?.addEventListener("pointerleave", () => pc && pc.classList.remove("on"));
