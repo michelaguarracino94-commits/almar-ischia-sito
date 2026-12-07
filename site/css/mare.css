@@ -56,7 +56,7 @@ button,select,input{font:inherit;color:inherit}
 @media(max-width:960px){
   .menu-toggle{display:block}
   .site-head nav{position:fixed;inset:0;background:var(--navy);color:#fff;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:40px var(--pad);font:400 32px/1.2 var(--display);letter-spacing:0;transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;z-index:30}
-  .site-head nav.open{transform:none;visibility:visible;transition:transform .35s ease}
+  .site-head nav.opening{transform:none;visibility:visible;transition:transform .35s ease}
   .site-head nav .close{position:absolute;top:26px;right:var(--pad)}
 }
 @media(min-width:961px){.site-head nav .close{display:none}}
@@ -248,4 +248,49 @@ body:has(.hero.post) .site-head{color:var(--navy)}
   .dish .th{width:52px}
   .map-card{position:absolute;width:44%;margin:0}
   .map-card figcaption{font-size:15px}
+}
+
+/* ---------- a day at sea: the voyage ---------- */
+.opening{padding:clamp(60px,9vw,130px) var(--pad) clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px clamp(28px,5vw,80px);align-items:end;background:var(--mist2)}
+.opening .display{font-size:clamp(52px,8.4vw,132px);line-height:.94}
+.opening .display i{display:block;color:var(--navy2)}
+.opening .lede{margin:0 0 18px;color:#33425e;max-width:36ch}
+.opening .hand{color:var(--navy2);margin:0}
+.voyage{position:relative;background:var(--mist)}
+.voyage-map{position:sticky;top:0;height:100svh;overflow:hidden}
+.voyage-map svg{position:absolute;inset:0;width:100%;height:100%}
+.voyage-map .stop circle{fill:#fff;stroke:#0f1f3d;stroke-width:.6}
+.voyage-map .stop text{font:500 4.2px Figtree,sans-serif;fill:#0f1f3d;fill-opacity:.45;paint-order:stroke;stroke:#e4eef6;stroke-width:1.4px;transition:fill-opacity .6s}
+.voyage-map .stop.seen circle{fill:#0f1f3d}
+.voyage-map .stop.seen text{fill-opacity:.8}
+.voyage-map .stop:not(.seen) text{fill-opacity:0}
+.voyage-map .stop.here text{font:italic 400 6.4px "IM Fell English",serif;fill:#1b315c;fill-opacity:1}
+.voyage-map .stop.here circle{fill:#8f6f3e;stroke:#fff;stroke-width:.8}
+.clock{position:absolute;right:var(--pad);top:clamp(24px,4vw,48px);margin:0;font:400 clamp(26px,3vw,44px)/1 var(--hand);color:var(--navy2)}
+.chapters{position:relative;margin-top:-100svh;width:min(44%,560px);padding:0 0 0 var(--pad)}
+.ch{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:60px clamp(20px,3vw,44px) 60px 0;opacity:.35;transition:opacity .6s}
+.ch.on{opacity:1}
+.ch>*{max-width:40ch}
+.ch .h2{font-size:clamp(30px,3vw,46px)}
+.ch .h2 i{color:var(--navy2)}
+.ch p{margin:0;color:#33425e}
+.ch .note{max-width:44ch;border-left:0;border-top:1px solid var(--line);padding-top:12px}
+.ch .hand{color:var(--navy2)}
+.ch-num{font:400 22px "IM Fell English",serif;letter-spacing:.08em;color:var(--gold2)}
+.ch-pc{position:relative;width:min(300px,80%);margin-top:16px;transform:rotate(-2.5deg)}
+.ch:nth-child(even) .ch-pc{transform:rotate(2deg)}
+.ch-pc img{aspect-ratio:4/3}
+.ch-start,.ch-end{min-height:100svh}
+.ch-start .h2,.ch-end .h2{font-size:clamp(38px,4.2vw,64px)}
+.ch-end .acts{margin-top:10px}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards.four .card:nth-child(2),.cards.four .card:nth-child(4){transform:translateY(30px)}
+@media(max-width:900px){
+  .opening{grid-template-columns:1fr}
+  .voyage-map{height:46svh;border-bottom:1px solid var(--line);z-index:2;background:var(--mist)}
+  .chapters{margin-top:0;width:auto;padding:0 var(--pad)}
+  .ch{min-height:70svh;padding:40px 0;opacity:.45}
+  .ch-start,.ch-end{min-height:70svh}
+  .cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.four .card:nth-child(2),.cards.four .card:nth-child(4){transform:none}
 }
