@@ -30,6 +30,7 @@ const list = document.getElementById("carta");
 const side = document.getElementById("side");
 const svg = document.getElementById("map");
 const panel = document.getElementById("detail");
+const card = document.getElementById("map-card"), cardImg = card.querySelector("img"), cardCap = card.querySelector("figcaption");
 const narrow = () => matchMedia("(max-width:900px)").matches;
 const place = (s) => text(s, lang).name.replace(/^Transfer · /, "");
 const wa = (label) => (waHref ? '<a class="more" href="' + waHref + '">' + esc(label || L.ask) + "</a>" : "");
@@ -41,6 +42,7 @@ const details = {};
 function row(s, num, meta) {
   const t = text(s, lang);
   return '<li><button type="button" class="dish" data-s="' + esc(s.slug) + '" aria-controls="detail" aria-expanded="false">' +
+    '<span class="th" aria-hidden="true">' + (s.imageUrl ? '<img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" decoding="async">' : "") + "</span>" +
     '<span class="num">' + esc(num || "") + '</span><span class="nm">' + esc(t.name.replace(/^Transfer · /, "")) + "</span>" +
     '<span class="dots" aria-hidden="true"></span><span class="pr">' + esc(meta) + "</span>" +
     (t.tag && !/^(transfer privato|private transfer)/i.test(t.tag) ? '<span class="sub">' + esc(t.tag) + "</span>" : "") + "</button></li>";
@@ -92,7 +94,10 @@ async function select(slug, { scroll = false, push = true } = {}) {
   // on a phone the map and the details open right under the chosen line
   const btn = list.querySelector('.dish[data-s="' + CSS.escape(slug) + '"]');
   if (narrow() && btn) btn.closest("li").after(side); else if (!narrow() && side.parentElement !== document.getElementById("aside")) document.getElementById("aside").appendChild(side);
-  drawRoute(svg, slug, { start: L.start[slug] || "Forio", lang });
+  drawRoute(svg, slug, { start: L.start[slug] || "Forio", lang, left: s.imageUrl ? (narrow() ? 0.42 : 0.3) : 0 });
+  // the day's own photo, pinned on the map like a postcard
+  card.hidden = !s.imageUrl;
+  if (s.imageUrl) { cardImg.src = s.imageUrl; cardImg.alt = text(s, lang).name; cardCap.textContent = place(s); }
   svg.setAttribute("aria-label", L.route + text(s, lang).name);
   panel.innerHTML = detailHTML(s, lang === "it" ? text(s, lang).desc : details[slug]);
   if (push) history.replaceState(null, "", "#" + slug);
