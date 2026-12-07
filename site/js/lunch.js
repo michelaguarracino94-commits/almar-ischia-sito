@@ -18,7 +18,7 @@ export function lunchOptions(slug, lang) {
       price: it ? "+ € 200 a barca sulla tariffa della giornata, IVA inclusa" : "+ €200 for the boat on the day rate, VAT included",
       line: "Lunch: on board, included (+€200)" },
     { key: "ashore", title: it ? "Sosta pranzo al ristorante" : "Lunch stop at a restaurant",
-      text: (ASHORE[lang][slug] || (it ? "Un tavolo a terra lungo il percorso." : "A table ashore on the route.")) + (it ? " Il conto del ristorante è a carico degli ospiti. [Ristoranti — da confermare]" : " The restaurant bill is paid by guests. [Restaurants — to confirm]"),
+      text: (ASHORE[lang][slug] || (it ? "Un tavolo a terra lungo il percorso." : "A table ashore on the route.")) + (it ? " Il ristorante lo scegli tu, oppure te ne consigliamo uno noi; il conto è a carico degli ospiti." : " Choose your own restaurant, or let us suggest one; the bill is paid by guests."),
       price: it ? "Tariffa della giornata · conto del ristorante a parte" : "Day rate · restaurant bill separate",
       line: "Lunch: stop at a restaurant" }
   ];
