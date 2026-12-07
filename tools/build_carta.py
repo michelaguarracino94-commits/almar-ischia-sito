@@ -75,7 +75,7 @@ for lang,l in L.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="/css/mare.css?v=11">
+<link rel="stylesheet" href="/css/mare.css?v=14">
 </head>
 <body data-lang="{lang}" data-page="experiences" data-head="solid" class="menu-page">
 <header id="head"></header>

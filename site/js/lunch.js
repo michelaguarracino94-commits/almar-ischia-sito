@@ -13,10 +13,10 @@ export function lunchOptions(slug, lang) {
   if (!FULL_DAYS.includes(slug)) return null;
   const it = lang === "it";
   return [
-    { key: "onboard", title: it ? "Pranzo a bordo · incluso" : "Lunch on board · included",
+    { key: "onboard", title: it ? "Pranzo a bordo" : "Lunch on board",
       text: (ANCHOR[lang][slug] || (it ? "Il pranzo servito alla boa, tutta la giornata in mare." : "Lunch served at anchor, the whole day on the water.")) + (it ? " Sempre a base di pesce, con il pescato fresco del giorno; drink e vino inclusi, e una cantinetta di bordo per le richieste degli ospiti." : " Always fish, with the fresh catch of the day; drinks and wine included, and a small wine cellar on board for whatever guests ask for."),
       price: it ? "+ € 200 a barca sulla tariffa della giornata, IVA inclusa" : "+ €200 for the boat on the day rate, VAT included",
-      line: "Lunch: on board, included (+€200)" },
+      line: "Lunch: on board (+€200)" },
     { key: "ashore", title: it ? "Sosta pranzo al ristorante" : "Lunch stop at a restaurant",
       text: (ASHORE[lang][slug] || (it ? "Un tavolo a terra lungo il percorso." : "A table ashore on the route.")) + (it ? " Il ristorante lo scegli tu, oppure te ne consigliamo uno noi; il conto è a carico degli ospiti." : " Choose your own restaurant, or let us suggest one; the bill is paid by guests."),
       price: it ? "Tariffa della giornata · conto del ristorante a parte" : "Day rate · restaurant bill separate",

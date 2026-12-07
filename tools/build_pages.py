@@ -24,7 +24,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "11", "1"
+CSSV, JSV = "14", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -75,7 +75,7 @@ def intro(i, crumbs, kicker, title, lede, photos, extra=""):
     bg = extra if "intro-gulf" in extra else ""
     extra = "" if bg else extra
     return (f'<section class="page-intro{" solo" if not photos else ""}">{bg}<div class="txt">{crumb(i, crumbs)}'
-            f'<p class="kick">{kicker}</p><h1 class="display">{title}</h1><p class="lede">{lede}</p>{extra}</div>{stack}</section>')
+            f'<h1 class="display">{title}</h1><p class="lede">{lede}</p>{extra}</div>{stack}</section>')
 
 def two(kicker, h2, paras, cls=""):
     ps = "".join(f"<p>{p}</p>" for p in paras)
@@ -302,13 +302,13 @@ def partners(i):
             (T("Terms for partners", "Condizioni per i partner"), T("[Commission or net rates, invoicing, to confirm]", "[Commissione o tariffe nette, fatturazione, da confermare]")),
             (T("Also bookable on", "Prenotabile anche su"), T("[GetYourGuide · Viator, links once the listings are live]", "[GetYourGuide · Viator, link quando le schede saranno online]")),
             (T("Partner line", "Linea partner"), T("WhatsApp [number] · [partners@ email on the domain]", "WhatsApp [numero] · [email partner sul dominio]"))]
-    body = intro(i, [(T("Concierge & partners", "Concierge e partner"), None)], T("For hotels and concierges", "Per hotel e concierge"),
+    body = intro(i, [(T("Concierge &amp; partners", "Concierge e partner"), None)], T("For hotels and concierges", "Per hotel e concierge"),
                  T("For concierges <i>and partners</i>", "Per concierge <i>e partner</i>"),
                  T("Booking a day on the water for a guest? Here is how it works with us.", "Prenoti una giornata in mare per un ospite? Ecco come funziona con noi."), [])
     body += f'<section class="sec"><div class="wrap"><div class="lh"><p class="kick">{T("Booking for a guest", "Prenotare per un ospite")}</p><h2 class="h2">{T("Three <i>steps</i>", "Tre <i>passaggi</i>")}</h2></div><div class="ways">{s}</div></div></section>'
     body += f'<section class="sec tint"><div class="wrap two-col"><div class="lh"><p class="kick">{T("For the desk", "Per il banco")}</p><h2 class="h2">{T("Terms <i>and materials</i>", "Condizioni <i>e materiali</i>")}</h2></div><div class="rh">{ledger(rows)}</div></div></section>'
     body += cta(i, T("Write to the <i>partner line</i>", "Scrivi alla <i>linea partner</i>"), T("WhatsApp [number]", "WhatsApp [numero]"), link("experiences", i), T("The sea menu", "La carta del mare"))
-    return shell(i, "partners", T("Concierge & partners", "Concierge e partner"), T("How hotels and concierges book a private boat day with Almar for their guests.", "Come hotel e concierge prenotano con Almar una giornata in barca per i loro ospiti."), body)
+    return shell(i, "partners", T("Concierge &amp; partners", "Concierge e partner"), T("How hotels and concierges book a private boat day with Almar for their guests.", "Come hotel e concierge prenotano con Almar una giornata in barca per i loro ospiti."), body)
 
 def experience(i):
     T = lambda en, it: (en, it)[i]
@@ -316,7 +316,7 @@ def experience(i):
             f'<figure class="xp-pc"><img id="band" class="xp-band" src="{M}{P["pl"]}" alt="{T("The bathing platform of the Aprea 36", "La plancetta bagno dell’Aprea 36")}"></figure>'
             f'<div class="xp" id="xp"><p class="state">{T("Loading the trip…", "Carico l’uscita…")}</p></div></div>')
     return shell(i, "experience", T("Experience", "Esperienza"), T("A private boat day from Marina di Forio, Ischia.", "Una giornata in barca privata da Marina di Forio, Ischia."),
-                 body, '\n<script type="module" src="/js/experience.js"></script>')
+                 body, '\n<script type="module" src="/js/experience.js?v=2"></script>')
 
 PAGES = {"fleet": fleet, "journal": journal, "ischia": ischia, "amalfi": amalfi, "cup": cup, "about": about,
          "faq": faq, "partners": partners, "experience": experience}

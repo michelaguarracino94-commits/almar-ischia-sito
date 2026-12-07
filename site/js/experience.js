@@ -2,7 +2,7 @@
 import { fetchServiceBySlug } from "/js/wix/services.js";
 import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
 import { text, price, duration, esc, numeralFor } from "/js/it.js";
-import { lunchOptions } from "/js/lunch.js";
+import { lunchOptions } from "/js/lunch.js?v=2";
 import { routeMap } from "/js/map.js";
 
 const lang = document.body.dataset.lang === "it" ? "it" : "en";
