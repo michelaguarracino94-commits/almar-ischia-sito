@@ -93,19 +93,19 @@ const transferIT = (place) => "<p>Transfer privato tra Forio, o il molo del tuo 
 export const IT = {
   "ischia-round-the-island": {
     name: "Ischia, il giro dell’isola", tag: "Giornata intera · 09:00–16:00 · quattro bagni",
-    desc: "<p>Tutta l’isola, in senso antiorario, con le soste lunghe sul lato tranquillo. Sette ore bastano per quattro bagni, il pranzo e il rientro prima che cali la luce.</p><p><em>L’ordine cambia con il vento: il lato ovest non è sempre quello calmo. Prima il mare, poi il programma.</em></p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.500 · giugno e settembre € 2.000 · luglio e agosto € 2.300. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tasse di sbarco e biglietti d’ingresso.</p>" + BOARD_IT
+    desc: "<p>Tutta l’isola, in senso antiorario, con le soste lunghe sul lato tranquillo. Sette ore bastano per quattro bagni, il pranzo e il rientro prima che cali la luce.</p><p><em>L’ordine cambia con il vento: il lato ovest non è sempre quello calmo. Prima il mare, poi il programma.</em></p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.500 · giugno e settembre € 2.000 · luglio e agosto € 2.300. Pranzo a bordo, se lo desideri: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tasse di sbarco e biglietti d’ingresso.</p>" + BOARD_IT
   },
   "ischia-and-procida": {
     name: "Ischia e Procida", tag: "Giornata intera · due isole",
-    desc: "<p>Due isole in una giornata: la costa di Ischia, poi la breve traversata fino a Procida e i suoi porticcioli visti dal mare. [Percorso, orari e soste — da confermare]</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.700 · giugno e settembre € 2.200 · luglio e agosto € 2.500. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tasse di sbarco, ormeggio a Procida, biglietti d’ingresso.</p>" + BOARD_IT
+    desc: "<p>Due isole in una giornata: la costa di Ischia, poi la breve traversata fino a Procida e i suoi porticcioli visti dal mare. [Percorso, orari e soste — da confermare]</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.700 · giugno e settembre € 2.200 · luglio e agosto € 2.500. Pranzo a bordo, se lo desideri: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tasse di sbarco, ormeggio a Procida, biglietti d’ingresso.</p>" + BOARD_IT
   },
   "capri": {
     name: "Capri", tag: "Giornata intera · 08:30–17:30 · tre ore a terra",
-    desc: "<p>Una traversata, non un giro turistico: mare aperto all’andata e al ritorno, i Faraglioni visti dal basso e tre ore sull’isola mentre ti aspettiamo alla boa.</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.950 · giugno e settembre € 2.600 · luglio e agosto € 3.000. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tassa di sbarco a Capri e ormeggi a terra, funicolare, biglietti d’ingresso.</p>" + BOARD_IT
+    desc: "<p>Una traversata, non un giro turistico: mare aperto all’andata e al ritorno, i Faraglioni visti dal basso e tre ore sull’isola mentre ti aspettiamo alla boa.</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.950 · giugno e settembre € 2.600 · luglio e agosto € 3.000. Pranzo a bordo, se lo desideri: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tassa di sbarco a Capri e ormeggi a terra, funicolare, biglietti d’ingresso.</p>" + BOARD_IT
   },
   "amalfi-and-positano": {
     name: "La Costiera: Amalfi e Positano", tag: "Giornata intera · 08:30–17:30 · la Costiera Amalfitana",
-    desc: "<p>La più lunga: il Golfo alle prime luci, poi la costiera vista come va vista, dal mare. Positano alla boa, Amalfi a terra, il fiordo di Furore al ritorno.</p><p><em>Dove sbarcare lo scegli tu.</em></p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 2.300 · giugno e settembre € 3.050 · luglio e agosto € 3.500. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> sbarchi e ormeggi a terra, ingresso alla Grotta dello Smeraldo.</p>" + BOARD_IT
+    desc: "<p>La più lunga: il Golfo alle prime luci, poi la costiera vista come va vista, dal mare. Positano alla boa, Amalfi a terra, il fiordo di Furore al ritorno.</p><p><em>Dove sbarcare lo scegli tu.</em></p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 2.300 · giugno e settembre € 3.050 · luglio e agosto € 3.500. Pranzo a bordo, se lo desideri: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> sbarchi e ormeggi a terra, ingresso alla Grotta dello Smeraldo.</p>" + BOARD_IT
   },
   "sorrento": {
     name: "Sorrento", tag: "Giornata intera · la penisola sorrentina",
@@ -113,7 +113,7 @@ export const IT = {
   },
   "ventotene": {
     name: "Ventotene", tag: "Giornata intera · le isole Pontine",
-    desc: "<p>In mare aperto fino a Ventotene, nelle isole Pontine: un’isola piccola, un porto romano scavato nella roccia e una lunga navigata all’andata e al ritorno. [Percorso, orari e tempo a terra — da confermare]</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 2.300 · giugno e settembre € 3.050 · luglio e agosto € 3.500. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> sbarco e ormeggio a Ventotene, biglietti d’ingresso.</p>" + BOARD_IT
+    desc: "<p>In mare aperto fino a Ventotene, nelle isole Pontine: un’isola piccola, un porto romano scavato nella roccia e una lunga navigata all’andata e al ritorno. [Percorso, orari e tempo a terra — da confermare]</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 2.300 · giugno e settembre € 3.050 · luglio e agosto € 3.500. Pranzo a bordo, se lo desideri: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> sbarco e ormeggio a Ventotene, biglietti d’ingresso.</p>" + BOARD_IT
   },
   "ischia-half-day": {
     name: "Ischia, mezza giornata", tag: "14:00–17:30 o 09:30–13:00 · due bagni",

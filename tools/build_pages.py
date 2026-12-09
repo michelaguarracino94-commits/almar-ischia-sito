@@ -24,7 +24,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "2", "1"
+CSSV, JSV = "3", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -76,7 +76,7 @@ def shell(i, page, title, desc, body, extra_js=""):
 <p class="foot-word">Almar</p>
 <nav aria-label="{T("Footer", "Piè di pagina")}">{foot}</nav>
 <p class="small">Marina di Forio, Ischia</p>
-</footer>{extra_js}
+</footer><script>(()=>{{const d=document.querySelector("details.nav");if(!d)return;document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&d.open){{d.open=false;d.querySelector("summary").focus()}}}});document.addEventListener("click",e=>{{if(d.open&&!d.contains(e.target))d.open=false}})}})();</script>{extra_js}
 </body>
 </html>
 """
@@ -229,12 +229,12 @@ def amalfi(i):
     stops = [("p2", T("At anchor", "Alla boa"), "Positano", T("[Two lines on Positano seen from the boat, to write]", "[Due righe su Positano vista dalla barca, da scrivere]")),
              ("am", T("Ashore, for lunch on land", "A terra, per pranzare sulla terraferma"), "Amalfi", T("[Two lines, to write]", "[Due righe, da scrivere]")),
              (None, T("On the way back", "Sulla via del ritorno"), T("The Furore fjord", "Il fiordo di Furore"), T("[Two lines, to write]", "[Due righe, da scrivere]"))]
-    cards = "".join(f'<article class="leg-card">{("<figure class=wp>" + img(k, n) + "<figcaption>" + n + "</figcaption></figure>") if k else "<div class=wp-empty>" + T("[Photo]", "[Foto]") + "</div>"}<p class="kick">{w}</p><h3 class="h3">{n}</h3><p class="ph-note">{t}</p></article>' for k, w, n, t in stops)
+    cards = "".join(f'<article class="leg-card">{("<figure class=wp>" + img(k, n) + "</figure>") if k else "<div class=wp-empty>" + T("[Photo]", "[Foto]") + "</div>"}<p class="kick">{w}</p><h3 class="h3">{n}</h3><p class="ph-note">{t}</p></article>' for k, w, n, t in stops)
     body = intro(i, [(T("Destinations", "Destinazioni"), link("journal", i)), (T("The Amalfi Coast", "La Costiera Amalfitana"), None)],
                  T("From Forio, across the gulf", "Da Forio, attraverso il Golfo"), T("The Amalfi Coast, <i>from the water</i>", "La Costiera Amalfitana, <i>dal mare</i>"),
                  T("[Two or three lines on why the coast is worth the crossing, in Almar’s voice]", "[Due o tre righe su perché la costiera vale la traversata, con la voce di Almar]"),
                  [("po", "Positano"), ("am", "Amalfi"), ("p2", T("from the water", "dal mare"))])
-    body += (f'<section class="sec"><div class="wrap"><div class="lh" style="text-align:center"><h2 class="h2">{T("The stops of a typical day", "Le tappe di una giornata tipo")}</h2>'
+    body += (f'<section class="sec"><div class="wrap"><div class="lh"><h2 class="h2">{T("The stops of a typical day", "Le tappe di una giornata tipo")}</h2>'
              f'<p class="small">{T("The order follows the sea.", "L’ordine lo decide il mare.")}</p></div><div class="legs">{cards}</div></div></section>')
     body += onmenu(i, [("amalfi-and-positano", T("Amalfi and Positano", "Amalfi e Positano"), T("08:30–17:30 · ashore at Positano or Amalfi · boarding at Marina di Forio or your hotel’s jetty", "08:30–17:30 · a terra a Positano o Amalfi · imbarco a Marina di Forio o al molo del tuo hotel"))])
     body += qa([(T("What if the sea is rough on the day?", "E se quel giorno il mare è mosso?"), T("If the weather doesn’t allow the trip, we let you know within 24 hours of departure, before you pay the balance, and either move the trip to another date, subject to availability, or refund you.", "Se il meteo non permette l’uscita, ti avvisiamo entro le 24 ore prima della partenza, prima del saldo, e ripianifichiamo l’uscita, salvo disponibilità, oppure ti rimborsiamo.")),
