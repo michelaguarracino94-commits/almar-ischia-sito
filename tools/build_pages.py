@@ -24,7 +24,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "15", "1"
+CSSV, JSV = "2", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -35,9 +35,19 @@ def link(page, i, q=""):
 def xp(slug, i):  # link to the booking page of one trip
     return link("experience", i, "?slug=" + slug)
 
+NAV = [  # (page key, EN label, IT label)
+    ("experiences", "Experiences", "Le uscite"), ("fleet", "The boat", "La barca"), ("journal", "Destinations", "Destinazioni"),
+    ("ischia", "Ischia", "Ischia"), ("amalfi", "The Amalfi Coast", "La Costiera Amalfitana"), ("cup", "America’s Cup", "America’s Cup"),
+    ("about", "About", "Chi siamo"), ("faq", "Questions", "Domande"), ("partners", "Concierge &amp; partners", "Concierge e partner")]
+
 def shell(i, page, title, desc, body, extra_js=""):
     lang = ("en", "it")[i]
-    return f'''<!doctype html>
+    T = lambda en, it: (en, it)[i]
+    cur = lambda k: ' aria-current="page"' if k == page else ""
+    nav = "".join(f'<a href="{link(k, i)}"{cur(k)}>{(en, it)[i]}</a>' for k, en, it in NAV)
+    other = NAMES[page][1 - i]
+    foot = "".join(f'<a href="{link(k, i)}">{(en, it)[i]}</a>' for k, en, it in NAV)
+    return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -45,24 +55,31 @@ def shell(i, page, title, desc, body, extra_js=""):
 <meta name="robots" content="noindex">
 <title>{title} · Almar Ischia</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0f1f3d">
+<meta name="theme-color" content="#f4f1ec">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="/css/mare.css?v={CSSV}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Host+Grotesk:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/sabbia.css?v={CSSV}">
 </head>
-<body data-lang="{lang}" data-page="{page}" data-head="solid">
-<header id="head"></header>
+<body class="p-{page}">
+<a class="skip" href="#main">{T("Skip to content", "Vai al contenuto")}</a>
+<header class="bar">
+<div class="bar-l"><details class="nav"><summary>Menu</summary><nav aria-label="{T("Main", "Principale")}">{nav}</nav></details><a href="{other}" lang="{("it", "en")[i]}" hreflang="{("it", "en")[i]}">{T("IT", "EN")}</a></div>
+<a class="logo" href="{link("home", i)}" aria-label="Almar Ischia, home"><span>Almar</span><small>Ischia</small></a>
+<div class="bar-r"><a class="hide-s" href="{link("fleet", i)}"{cur("fleet")}>{T("The boat", "La barca")}</a><a class="btn" href="{link("experiences", i)}">{T("Book", "Prenota")}</a></div>
+</header>
 <main id="main">
 {body}
 </main>
-<footer id="foot"></footer>
-<script type="module" src="/js/layout-mare.js?v={JSV}"></script>
-<script type="module" src="/js/pages.js?v={JSV}"></script>{extra_js}
+<footer class="foot">
+<p class="foot-word">Almar</p>
+<nav aria-label="{T("Footer", "Piè di pagina")}">{foot}</nav>
+<p class="small">Marina di Forio, Ischia</p>
+</footer>{extra_js}
 </body>
 </html>
-'''
+"""
 
 def crumb(i, items):
     home = f'<a href="{link("home", i)}">Home</a>'
@@ -70,12 +87,14 @@ def crumb(i, items):
     return '<nav class="crumb small" aria-label="Breadcrumb">' + " / ".join(parts) + "</nav>"
 
 def intro(i, crumbs, kicker, title, lede, photos, extra=""):
-    pcs = "".join(f'<figure class="pc pc{n + 1}">{img(k, cap, lazy=False)}<figcaption>{cap}</figcaption></figure>' for n, (k, cap) in enumerate(photos))
-    stack = f'<div class="stack" aria-hidden="false">{pcs}</div>' if photos else ""
-    bg = extra if "intro-gulf" in extra else ""
-    extra = "" if bg else extra
-    return (f'<section class="page-intro{" solo" if not photos else ""}">{bg}<div class="txt">{crumb(i, crumbs)}'
-            f'<h1 class="display">{title}</h1><p class="lede">{lede}</p>{extra}</div>{stack}</section>')
+    """A photograph across the page with the title on it, or, with no photograph, the title centred on sand."""
+    if photos:
+        k, cap = photos[0]
+        head = (f'<section class="phero"><img src="{M}{P[k]}" alt="{cap}" fetchpriority="high">'
+                f'<div class="in">{crumb(i, crumbs)}<h1>{title}</h1></div></section>')
+    else:
+        head = f'<section class="phead">{crumb(i, crumbs)}<h1>{title}</h1></section>'
+    return head + (f'<section class="plede"><p>{lede}</p></section>' if lede else "")
 
 def two(kicker, h2, paras, cls=""):
     ps = "".join(f"<p>{p}</p>" for p in paras)
@@ -190,9 +209,9 @@ def ischia(i):
           f'Partiamo da Forio, sull’isola. Nessuna traversata all’alba: la prima ora è già nei posti per cui sei venuto. Una giornata si abbina bene a <a href="{xp("ischia-and-procida", i)}">Procida</a>.'),
         T('In 2022, Travel + Leisure readers voted Ischia the World’s Best Island in the World’s Best Awards. <a href="https://www.prnewswire.com/news-releases/travel--leisure-announces-its-2022-worlds-best-awards-revealing-the-top-cities-islands-hotels-cruise-lines-airlines--more-301584878.html" rel="noopener">Source</a>',
           'Nel 2022 i lettori di Travel + Leisure hanno votato Ischia miglior isola del mondo nei World’s Best Awards. <a href="https://www.prnewswire.com/news-releases/travel--leisure-announces-its-2022-worlds-best-awards-revealing-the-top-cities-islands-hotels-cruise-lines-airlines--more-301584878.html" rel="noopener">Fonte</a>')])
-    body += (f'<section class="sec route-sec"><div class="wrap route-grid"><div class="route-map"><svg data-route="ischia-round-the-island" role="img" aria-label="{T("Map of the route round Ischia", "Mappa del giro di Ischia")}"></svg>'
-             f'<p class="hand">{T("The order changes with the wind. Sea first, plan second.", "L’ordine cambia con il vento. Prima il mare, poi il programma.")}</p></div>'
-             f'<div><p class="kick">{T("Round the island", "Il giro dell’isola")}</p><h2 class="h2">{T("Nine stops, <i>anticlockwise</i>", "Nove tappe, <i>in senso antiorario</i>")}</h2><ol class="stops">{li}</ol></div></div></section>')
+    body += (f'<section class="sec stops-sec"><div class="wrap two-col"><div class="lh"><h2 class="h2">{T("Nine stops, anticlockwise", "Nove tappe, in senso antiorario")}</h2>'
+             f'<p>{T("The order changes with the wind. Sea first, plan second.", "L’ordine cambia con il vento. Prima il mare, poi il programma.")}</p></div>'
+             f'<ol class="stops">{li}</ol></div></section>')
     body += two(T("Good to know", "Da sapere"), T("Dolphins, lunch <i>and the sea</i>", "Delfini, pranzo <i>e mare</i>"), [
         T("The deep water north of the island, above the Cuma canyon, is a feeding ground for dolphins and other cetaceans. Meeting them is a matter of luck and sea conditions, never a promise, and we keep a respectful distance.",
           "Le acque profonde a nord dell’isola, sopra il canyon di Cuma, sono un’area di pesca per delfini e altri cetacei. Incontrarli dipende dalla fortuna e dalle condizioni del mare, non è mai una promessa, e manteniamo una distanza rispettosa."),
@@ -215,9 +234,8 @@ def amalfi(i):
                  T("From Forio, across the gulf", "Da Forio, attraverso il Golfo"), T("The Amalfi Coast, <i>from the water</i>", "La Costiera Amalfitana, <i>dal mare</i>"),
                  T("[Two or three lines on why the coast is worth the crossing, in Almar’s voice]", "[Due o tre righe su perché la costiera vale la traversata, con la voce di Almar]"),
                  [("po", "Positano"), ("am", "Amalfi"), ("p2", T("from the water", "dal mare"))])
-    body += (f'<section class="sec route-sec"><div class="wrap"><div class="lh"><p class="kick">{T("Along the way", "Lungo la rotta")}</p><h2 class="h2">{T("The stops of <i>a typical day</i>", "Le tappe di <i>una giornata tipo</i>")}</h2>'
-             f'<p class="small">{T("The order follows the sea.", "L’ordine lo decide il mare.")}</p></div>'
-             f'<div class="amalfi-grid"><div class="route-map"><svg data-route="amalfi-and-positano" role="img" aria-label="{T("Map of the route to the Amalfi Coast", "Mappa della rotta verso la Costiera")}"></svg></div><div class="legs">{cards}</div></div></div></section>')
+    body += (f'<section class="sec"><div class="wrap"><div class="lh" style="text-align:center"><h2 class="h2">{T("The stops of a typical day", "Le tappe di una giornata tipo")}</h2>'
+             f'<p class="small">{T("The order follows the sea.", "L’ordine lo decide il mare.")}</p></div><div class="legs">{cards}</div></div></section>')
     body += onmenu(i, [("amalfi-and-positano", T("Amalfi and Positano", "Amalfi e Positano"), T("08:30–17:30 · ashore at Positano or Amalfi · boarding at Marina di Forio or your hotel’s jetty", "08:30–17:30 · a terra a Positano o Amalfi · imbarco a Marina di Forio o al molo del tuo hotel"))])
     body += qa([(T("What if the sea is rough on the day?", "E se quel giorno il mare è mosso?"), T("If the weather doesn’t allow the trip, we let you know within 24 hours of departure, before you pay the balance, and either move the trip to another date, subject to availability, or refund you.", "Se il meteo non permette l’uscita, ti avvisiamo entro le 24 ore prima della partenza, prima del saldo, e ripianifichiamo l’uscita, salvo disponibilità, oppure ti rimborsiamo.")),
                 (T("And lunch?", "E il pranzo?"), T("You choose: lunch on board, at €200 per boat, or a stop at a restaurant on the route, where the bill is paid by guests. You pick the table, or we suggest one.", "Scegli tu: pranzo a bordo, a 200 € a barca, oppure una sosta in un ristorante lungo il percorso, con il conto a carico degli ospiti. Il tavolo lo scegli tu, o te lo suggeriamo noi.")),
@@ -319,6 +337,79 @@ def experience(i):
                  body, '\n<script type="module" src="/js/experience.js?v=2"></script>')
 
 
+def home(i):
+    T = lambda en, it: (en, it)[i]
+    X = lambda slug: xp(slug, i)
+    def day(slug, h, p, k, alt, cap):
+        return (f'<a class="day" href="{X(slug)}"><h3>{h}</h3><p>{p}</p>'
+                f'<figure>{img(k, alt)}<figcaption>{cap}</figcaption></figure></a>')
+    days = "".join([
+        day("capri", "Capri", T("Open sea, the Faraglioni from below, three hours on the island while we wait offshore.", "Mare aperto, i Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa."), "ca", T("The Faraglioni off Capri", "I Faraglioni di Capri"), "Capri"),
+        day("ischia-and-procida", "Procida", T("The coast of Ischia, then Procida’s little harbours from the water. In the evening, dinner at the Corricella.", "La costa di Ischia, poi i porticcioli di Procida visti dal mare. La sera, la cena alla Corricella."), "pr", "Marina Corricella, Procida", "Procida"),
+        day("amalfi-and-positano", T("The Amalfi Coast", "La Costiera"), T("Moored off Positano, Amalfi ashore, the fjord of Furore on the way back.", "Positano alla boa, Amalfi a terra, il fiordo di Furore al ritorno."), "po", T("Positano from the water", "Positano dal mare"), T("Amalfi Coast", "Costiera")),
+        day("the-sunset", T("The sunset", "Il tramonto"), T("A cove, while the sun goes down behind Punta Imperatore. About three hours.", "Una caletta, mentre il sole scende dietro Punta Imperatore. Circa tre ore."), "su", T("The sun pad on the bow of the Aprea 36", "Il prendisole a prua dell’Aprea 36"), T("Sunset", "Tramonto")),
+    ])
+    mosaic = "".join(f'<img class="m{n}" src="{M}{P[k]}" alt="{a}" loading="lazy">' for n, (k, a) in enumerate([
+        ("he", T("The helm under the canopy", "Il timone sotto il tendalino")), ("ck", T("The cockpit under the canopy", "Il pozzetto sotto il tendalino")),
+        ("so", T("The sofa at the stern", "Il divano a poppa")), ("cb", T("The cabin", "La cabina")), ("di", T("The dinette", "La dinette"))], 1))
+    body = f"""<section class="hero">
+<img src="{M}{P["pl"]}" alt="{T("The stern bathing platform of the Aprea 36, open sea ahead", "La plancetta di poppa dell’Aprea 36, davanti il mare aperto")}" fetchpriority="high">
+<h1>{T("The Gulf of Naples,<br>from the sea", "Il Golfo di Napoli,<br>dal mare")}</h1>
+<p class="where">Marina di Forio · Ischia</p>
+</section>
+<section class="intro">
+<h2>{T("From Forio,<br>the west side of Ischia", "Da Forio,<br>il lato ovest di Ischia")}</h2>
+<p>{T("Almar is a boat company based in Marina di Forio. Private days on a Fratelli Aprea, with our skipper on board: one party at a time, up to ten guests.", "Almar è una società di barche con base a Marina di Forio. Giornate private su un Fratelli Aprea, con il nostro skipper a bordo: un solo gruppo alla volta, fino a dieci ospiti.")}</p>
+<p>{T("Forio faces west. The sunset happens on this side of the island, and so does the quiet stretch of coast the full day is built around.", "Forio guarda a ovest. Il tramonto si vede da questo lato dell’isola, e da qui parte il tratto di costa tranquillo su cui è costruita la giornata intera.")}</p>
+<p class="word" aria-hidden="true">Almar</p>
+</section>
+<section class="split">
+<div class="split-txt">
+<h2>{T("Round<br>the island", "Il giro<br>dell’isola")}</h2>
+<p class="lead">{T("We leave from Forio, on the island itself. No crossing before breakfast: the first hour of the day is already spent at the places you came for.", "Partiamo da Forio, sull’isola. Nessuna traversata all’alba: la prima ora è già nei posti per cui sei venuto.")}</p>
+<p>{T("Punta Imperatore and its lighthouse. Sorgeto, where hot springs run into the sea. Sant’Angelo, the old fishing village. The Maronti, the island’s longest beach. The Castello Aragonese on its islet. The order changes with the wind: sea first, plan second.", "Punta Imperatore e il suo faro. Sorgeto, dove l’acqua termale sgorga in mare. Sant’Angelo, l’antico borgo di pescatori. I Maronti, la spiaggia più lunga dell’isola. Il Castello Aragonese sul suo isolotto. L’ordine cambia con il vento: prima il mare, poi il programma.")}</p>
+<p class="meta">{T("09:00–16:00 · four swims · from €1,500 per boat", "09:00–16:00 · quattro bagni · da 1.500 € a barca")}</p>
+<a class="link" href="{X("ischia-round-the-island")}">{T("Choose the date", "Scegli la data")}</a>
+</div>
+<figure class="split-img">{img("sa", T("Sant’Angelo from the water", "Sant’Angelo visto dal mare"))}</figure>
+</section>
+<section class="days">
+<h2>{T("The other days", "Le altre giornate")}</h2>
+<div class="days-row">{days}</div>
+<a class="link center" href="{link("experiences", i)}">{T("All the days and prices", "Tutte le uscite e i prezzi")}</a>
+</section>
+<section class="split rev lunch">
+<figure class="split-img">{img("tg", T("The table and galley below deck", "Il tavolo e la cucina sottocoperta"))}</figure>
+<div class="split-txt">
+<h2>{T("Lunch,<br>your way", "Il pranzo,<br>scegli tu")}</h2>
+<p class="lead">{T("On board, at anchor: always fish, with the fresh catch of the day. Or ashore, at the table you choose, or one we suggest.", "A bordo, alla boa: sempre pesce, con il pescato fresco del giorno. Oppure a terra, al tavolo che scegli tu, o che ti suggeriamo noi.")}</p>
+<p class="meta">{T("Lunch on board €200 per boat · ashore the bill is the guests’", "Pranzo a bordo 200 € a barca · a terra il conto è degli ospiti")}</p>
+</div>
+</section>
+<section class="boat">
+<div class="boat-head">
+<h2>Fratelli Aprea,<br>Sorrento 36</h2>
+<p>{T("Below deck, a cabin with a double berth, the galley and the dinette. Above, the canopy over the cockpit, the sun pad on the bow and the bathing platform with its ladder at the stern.", "Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette. Sopra, il tendalino sul pozzetto, il prendisole a prua e la plancetta bagno con la scaletta a poppa.")}</p>
+<a class="link" href="{link("fleet", i)}">{T("The boat", "La barca")}</a>
+</div>
+<div class="mosaic">{mosaic}</div>
+</section>
+<section class="close">
+<h2>{T("Before you book", "Prima di prenotare")}</h2>
+<p>{T("A 30% deposit confirms the day, the balance is due 24 hours before. If the sea says no, we tell you within 24 hours of departure, before the balance: we pick another date, subject to availability, or refund you.", "Un acconto del 30% conferma la giornata, il saldo è 24 ore prima. Se il mare non lo permette te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, o ti rimborsiamo.")}</p>
+<div class="close-acts"><a class="btn" href="{link("experiences", i)}">{T("Book a day", "Prenota una giornata")}</a><span class="wa">WhatsApp {T("[number]", "[numero]")}</span></div>
+</section>"""
+    return shell(i, "home", T("The Gulf of Naples, from the sea", "Il Golfo di Napoli, dal mare"),
+                 T("Private boat days from Marina di Forio, Ischia: round the island, Capri, Procida, the Amalfi Coast, the sunset.", "Giornate private in barca da Marina di Forio, Ischia: il giro dell’isola, Capri, Procida, la Costiera Amalfitana, il tramonto."), body)
+
+def experiences(i):
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    import build_carta
+    T = lambda en, it: (en, it)[i]
+    return shell(i, "experiences", T("The sea menu", "La carta del mare"), T("Every private boat day from Marina di Forio, with times and prices.", "Tutte le giornate in barca private da Marina di Forio, con orari e prezzi."),
+                 build_carta.menu_body(i), '\n<script type="module" src="/js/carta-menu.js?v=4"></script>')
+
 RENAME = {"The boat, line by line": "On board", "La barca, riga per riga": "A bordo",
           "Who you’ll sail with": "On board", "Con chi navighi": "A bordo",
           "Three steps": "Booking for a guest", "Tre passaggi": "Prenotare per un ospite",
@@ -330,6 +421,7 @@ def clean(html, key):
     and no numbers on options that are not a sequence."""
     html = re.sub(r'<p class="kick">[^<]*</p>(<h2 class="h2">)', r"\1", html)
     html = re.sub(r'(<h2 class="h2">)(.*?)(</h2>)', lambda m: m[1] + re.sub(r"</?i>", "", m[2]) + m[3], html)
+    html = re.sub(r'(<h1[^>]*>)(.*?)(</h1>)', lambda m: m[1] + re.sub(r"</?i>", "", m[2]) + m[3], html)
     for a, b in RENAME.items():
         html = html.replace(f'<h2 class="h2">{a}</h2>', f'<h2 class="h2">{b}</h2>')
     html = re.sub(r'<section class="sec closing">.*?</section>\n?', "", html, flags=re.S)
@@ -339,7 +431,7 @@ def clean(html, key):
         html = html.replace('<h2 class="h2">Questions and answers</h2>', "").replace('<h2 class="h2">Domande e risposte</h2>', "")
     return html
 
-PAGES = {"fleet": fleet, "journal": journal, "ischia": ischia, "amalfi": amalfi, "cup": cup, "about": about,
+PAGES = {"home": home, "experiences": experiences, "fleet": fleet, "journal": journal, "ischia": ischia, "amalfi": amalfi, "cup": cup, "about": about,
          "faq": faq, "partners": partners, "experience": experience}
 
 if __name__ == "__main__":

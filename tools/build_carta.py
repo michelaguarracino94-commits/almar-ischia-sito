@@ -25,7 +25,7 @@ I=[("full",[
  ("Il tramonto","una caletta tutta per noi mentre il sole scende dietro Punta Imperatore","circa 18:00–21:00","400")),
 ("dinner-in-procida","pr",("Dinner in Procida","into the Corricella at dusk; we wait offshore while you dine","from 18:30","500"),
  ("Cena a Procida","alla Corricella all’imbrunire; restiamo alla boa mentre ceni","dalle 18:30","500"))])]
-L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea <i>menu</i>",
+L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea menu",
  intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
  full="Full days",half="Half days and evenings",from_="from",cur="€",
  pair="With a full day",pairs=[("Lunch on board, at anchor","200 per boat"),("Lunch ashore: you choose the table, or we suggest one","the bill is yours")],
@@ -34,7 +34,7 @@ L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia
  fine=["Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.",
        "A 30% deposit confirms the day, the balance is due 24 hours before. If the sea says no, we tell you at least 24 hours ahead: we pick another date or refund you."],
  book="Plan your own day",wa="Write to us",bookh="experience.html?slug=your-own-day"),
- "it":dict(file="esperienze.html",other="experiences.html",title="Almar Ischia · La carta del mare",kicker="Marina di Forio · Ischia",h="La carta <i>del mare</i>",
+ "it":dict(file="esperienze.html",other="experiences.html",title="Almar Ischia · La carta del mare",kicker="Marina di Forio · Ischia",h="La carta del mare",
  intro="Giornate private sul nostro Fratelli Aprea, un solo gruppo a bordo, fino a dieci ospiti.",
  full="Giornate intere",half="Mezze giornate e sera",from_="da",cur="€",
  pair="Con le giornate intere",pairs=[("Pranzo a bordo, alla boa","200 a barca"),("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi","il conto è vostro")],
@@ -46,8 +46,8 @@ L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia
 def price(v,l,i):
     if v.startswith("["): return f'<span class="pr ph">{v}</span>'
     return f'<span class="pr"><small>{l["from_"]}</small> {l["cur"]}{"" if i else ""} {v.replace(".",",") if i==0 else v}</span>'
-for lang,l in L.items():
-    i=0 if lang=="en" else 1
+def menu_body(i):
+    lang=("en","it")[i]; l=L[lang]
     exp="experience.html" if lang=="en" else "esperienza.html"
     cols={"full":"","half":"","pair":""}
     for key,items in I:
@@ -64,24 +64,7 @@ for lang,l in L.items():
     pc=f'<figure class="menu-pc" id="menu-pc"><img src="{M}{P["sa"]}" alt="" width="400" height="300"><figcaption>{"Sant’Angelo"}</figcaption></figure>'
     secs=f'<div class="menu-cols"><div class="col">{cols["full"]}</div><div class="col">{cols["half"]}{cols["pair"]}</div><div class="col">{pc}{tr}{off}</div></div>'
     fine="".join(f"<p>{x}</p>" for x in l["fine"])
-    html=f'''<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{l["title"]}</title>
-<meta name="theme-color" content="#0f1f3d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="/css/mare.css?v=15">
-</head>
-<body data-lang="{lang}" data-page="experiences" data-head="solid" class="menu-page">
-<header id="head"></header>
-<main id="main" class="table">
-<svg class="table-gulf" id="table-gulf" aria-hidden="true"></svg>
-<article class="menu wide">
+    return f'''<div class="table"><article class="menu">
 <header class="menu-head">
 <h1>{l["h"]}</h1>
 <p class="menu-intro">{l["intro"]}</p>
@@ -89,14 +72,6 @@ for lang,l in L.items():
 {secs}
 <footer class="menu-foot">
 <div class="fine"><p class="sign">Almar · Marina di Forio, Ischia</p>{fine}</div>
-<div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><a class="more" href="#" data-wa>{l["wa"]}</a></div>
+<div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><span class="wa">WhatsApp {("[number]","[numero]")[i]}</span></div>
 </footer>
-</article>
-</main>
-<footer id="foot"></footer>
-<script type="module" src="/js/layout-mare.js?v=1"></script>
-<script type="module" src="/js/carta-menu.js?v=3"></script>
-</body>
-</html>
-'''
-    open("anteprima/"+l["file"],"w").write(html)
+</article></div>'''

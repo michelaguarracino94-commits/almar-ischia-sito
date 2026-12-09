@@ -1,13 +1,4 @@
-// "The sea menu": the Gulf drawn faintly on the night-blue table, and a postcard of the place being read.
-import { contours } from "/js/layout-mare.js";
-
-const svg = document.getElementById("table-gulf");
-if (svg) {
-  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  svg.innerHTML = contours(svg, [450, 300, 1500, 800], "#0f1f3d", "#24406f", "#132a52", "#b08d5766");
-}
-
-// The postcard in the third column shows the place of the line being pointed at or focused.
+// The sea menu: the photograph in the third column follows the line being pointed at or focused.
 const pc = document.getElementById("menu-pc");
 const img = pc && pc.querySelector("img"), cap = pc && pc.querySelector("figcaption");
 function show(a) {
