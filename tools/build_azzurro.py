@@ -18,3 +18,5 @@ if __name__ == "__main__":
     for p in PAGES:
         open(os.path.join(DST, p), "w").write(apply(p, open(os.path.join(SRC, p)).read()))
     print(len(PAGES), "pages")
+    import build_carta_azzurro  # the sea menu has its own layout in azzurro
+    build_carta_azzurro.main()
