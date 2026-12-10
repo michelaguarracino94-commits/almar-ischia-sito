@@ -1,7 +1,7 @@
 {
  "all": [
   ["s", "family=Libre+Caslon+Display&", "family=Marcellus&family=Pinyon+Script&family=Libre+Caslon+Display&"],
-  ["s", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">\n<link rel=\"stylesheet\" href=\"/css/azzurro.css?v=4\">"],
+  ["s", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">\n<link rel=\"stylesheet\" href=\"/css/azzurro.css?v=5\">"],
   ["s", "<span>Almar</span>", "<i class=\"segno sole\" aria-hidden=\"true\"></i><span>Almar</span>"],
   ["s", "<p class=\"foot-word\">", "<i class=\"segno sole\" aria-hidden=\"true\"></i>\n<p class=\"foot-word\">"],
   ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=ischia-round-the-island\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno spirale\" aria-hidden=\"true\"></i><span class=\"dn\">"],

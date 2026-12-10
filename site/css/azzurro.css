@@ -93,3 +93,6 @@ h1,h2,h3{letter-spacing:.04em;line-height:1.05}
 .cm-head{padding-bottom:64px}.cm-big-sun{--s:84px;top:-36px;right:14px}.cm-big-sea{--s:110px;bottom:-60px}
 }
 @media(prefers-reduced-motion:reduce){.cm-it .segno{transition:none}}
+.cm-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1240px;margin:44px auto 0}
+.cm-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--sky)}
+@media(max-width:800px){.cm-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}

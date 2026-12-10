@@ -2,7 +2,7 @@
 large drawings crossing the section edges, a navy band for transfers and your own day."""
 import os, sys, json, re
 sys.path.insert(0, os.path.dirname(__file__))
-from build_pages import shell
+from build_pages import shell, M, P
 from build_carta import I, L, price
 from build_azzurro import apply
 OUT = os.path.join(os.path.dirname(__file__), "..", "site", "anteprima", "azzurro")
@@ -26,10 +26,16 @@ def body(i):
             "".join(f'<li><span class="cm-n sm">{a}</span><span class="cm-t">{b}</span></li>' for a, b in l["pairs"]) + "</ul></section>")
     nav = " · ".join(f'<a href="#{k}">{l[k]}</a>' for k in ("full", "half", "pair")) + f' · <a href="#band">{l["tr"]}</a>'
     fine = "".join(f"<p>{x}</p>" for x in l["fine"])
+    T = lambda en, it: (en, it)[i]
+    strip = "".join(f'<img src="{M}{P[k]}" alt="{a}" loading="lazy" decoding="async">' for k, a in [
+        ("fa", T("The Faraglioni, Capri", "I Faraglioni, Capri")), ("pd", T("Marina Corricella, Procida", "Marina Corricella, Procida")),
+        ("ps", "Positano"), ("as", "Amalfi"), ("cs", T("The Castello Aragonese, Ischia", "Il Castello Aragonese, Ischia")),
+        ("vt", T("Santo Stefano, off Ventotene", "Santo Stefano, davanti a Ventotene"))])
     return f"""<section class="cm-head">
 <h1>{l["h"]}</h1>
 <p class="cm-intro">{l["intro"]}</p>
 <nav class="cm-nav" aria-label="{("Menu sections", "Sezioni della carta")[i]}">{nav}</nav>
+<div class="cm-strip">{strip}</div>
 </section>
 <section class="cm">
 {seg("sole", "cm-big cm-big-sun")}

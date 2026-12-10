@@ -1,7 +1,5 @@
 M="https://static.wixstatic.com/media/600071_"
-P={"sa":"d11d0ff45f0a489a855cbd57091ef05d~mv2.jpg","pr":"773b9d27570d455d9427e138182e0282~mv2.jpg","ca":"ab686b83b7f5433f8c888082783a00ed~mv2.jpeg",
-"po":"850812dd077e42309af45a6321c138a7~mv2.jpg","ma":"dcb00431503c4634ae7dbf2881be57d1~mv2.jpg","ip":"b413a6ac5b774fa6804cabf94e669b6d~mv2.jpg",
-"su":"1e09839c21c24aacb6ff6c811724af08~mv2.jpg","he":"8de8596c22e249acb96c30e1ce26ab89~mv2.jpeg","pl":"0d5838a374234dc6a0ec09842c5f9e18~mv2.jpg"}
+from build_pages_photos import P  # one list of photos for every builder
 # slug, photo, (name, line, time, price) per lang
 I=[("full",[
 ("ischia-round-the-island","sa",("Ischia, round the island","Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese","09:00–16:00 · four swims","1.500"),
@@ -14,7 +12,7 @@ I=[("full",[
  ("Amalfi e Positano","il Golfo alle prime luci, Positano alla boa, Amalfi a terra, il fiordo di Furore","08:30–17:30","2.300")),
 ("sorrento",None,("Sorrento","across the Gulf, the town on its cliffs seen from the sea, then time ashore","[hours]","[price]"),
  ("Sorrento","attraverso il Golfo, il paese sulle falesie visto dal mare, poi il tempo a terra","[orari]","[prezzo]")),
-("ventotene",None,("Ventotene","open sea to the Pontine islands, and a Roman harbour cut into the rock","[hours]","2.300"),
+("ventotene","vt",("Ventotene","open sea to the Pontine islands, and a Roman harbour cut into the rock","[hours]","2.300"),
  ("Ventotene","in mare aperto fino alle isole Pontine, e un porto romano scavato nella roccia","[orari]","2.300"))]),
 ("half",[
 ("ischia-half-day","pl",("Ischia, half a day","the west side of the island, two swims","14:00–17:30 or 09:30–13:00","[price]"),
@@ -23,7 +21,7 @@ I=[("full",[
  ("Sant’Angelo e Ischia Ponte","i mesi tranquilli: il giro dell’isola, un’ora a terra in ciascuno","aprile, maggio, ottobre, novembre","[prezzo]")),
 ("the-sunset","su",("The sunset","a cove to ourselves while the sun goes down behind Punta Imperatore","about 18:00–21:00","400"),
  ("Il tramonto","una caletta tutta per noi mentre il sole scende dietro Punta Imperatore","circa 18:00–21:00","400")),
-("dinner-in-procida","pr",("Dinner in Procida","into the Corricella at dusk; we wait offshore while you dine","from 18:30","500"),
+("dinner-in-procida","pc",("Dinner in Procida","into the Corricella at dusk; we wait offshore while you dine","from 18:30","500"),
  ("Cena a Procida","alla Corricella all’imbrunire; restiamo alla boa mentre ceni","dalle 18:30","500"))])]
 L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea menu",
  intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
