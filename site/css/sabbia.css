@@ -294,3 +294,16 @@ p{margin:0 0 1em}
 @media(max-width:800px){.bar{padding:0 14px;gap:8px}.bar-l{gap:14px}.nav summary{font-size:0;gap:0}.logo span{font-size:20px}.logo small{font-size:10px}.bar .btn{padding:0 14px}}
 @media(min-width:801px){.wall:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.wall:has(>:nth-child(5):last-child)>*{grid-column:span 2}.wall:has(>:nth-child(5):last-child)>:nth-child(-n+2){grid-column:span 3}.wall:has(>:nth-child(5):last-child)>:nth-child(-n+2) img{aspect-ratio:5/4}.wall:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.wall:has(>:nth-child(odd):last-child)>:first-child{grid-column:1/-1}.wall:has(>:nth-child(odd):last-child)>:first-child img{aspect-ratio:3/2}}
+/* Home: the favourites, an index in four columns, no photos */
+.fav{padding:clamp(80px,10vw,130px) var(--pad)}
+.fav>h2{color:var(--earth);text-align:center;font-size:clamp(34px,4.2vw,62px);margin-bottom:clamp(36px,4.5vw,60px)}
+.fav ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line)}
+.fav li{border-right:1px solid var(--line)}
+.fav a{display:grid;grid-template-rows:auto 1fr auto auto;align-items:center;justify-items:center;height:100%;padding:6px clamp(16px,2vw,32px) 10px;text-align:center;text-decoration:none;color:inherit}
+.fav a:hover .fav-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.fav-r{font:italic 400 16px/1 var(--serif);color:var(--earth)}
+.fav-n{margin:16px 0 14px;font:400 clamp(22px,2vw,30px)/1.1 var(--disp);text-transform:uppercase;color:var(--earth2);text-wrap:balance}
+.fav-t{font-size:15px;color:var(--muted)}
+.fav-p{margin-top:2px;font:400 16px/1.4 var(--serif);color:var(--earth2)}
+.fav .link.center{margin-top:clamp(40px,5vw,60px)}
+@media(max-width:800px){.fav ul{grid-template-columns:repeat(2,minmax(0,1fr));border-left:0}.fav li{border-right:0;border-top:1px solid var(--line)}.fav li:nth-child(odd){border-right:1px solid var(--line)}.fav a{padding:22px 10px}}

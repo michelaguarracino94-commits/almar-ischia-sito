@@ -24,7 +24,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "3", "1"
+CSSV, JSV = "4", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -340,15 +340,15 @@ def experience(i):
 def home(i):
     T = lambda en, it: (en, it)[i]
     X = lambda slug: xp(slug, i)
-    def day(slug, h, p, k, alt, cap):
-        return (f'<a class="day" href="{X(slug)}"><h3>{h}</h3><p>{p}</p>'
-                f'<figure>{img(k, alt)}<figcaption>{cap}</figcaption></figure></a>')
-    days = "".join([
-        day("capri", "Capri", T("Open sea, the Faraglioni from below, three hours on the island while we wait offshore.", "Mare aperto, i Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa."), "ca", T("The Faraglioni off Capri", "I Faraglioni di Capri"), "Capri"),
-        day("ischia-and-procida", "Procida", T("The coast of Ischia, then Procida’s little harbours from the water. In the evening, dinner at the Corricella.", "La costa di Ischia, poi i porticcioli di Procida visti dal mare. La sera, la cena alla Corricella."), "pr", "Marina Corricella, Procida", "Procida"),
-        day("amalfi-and-positano", T("The Amalfi Coast", "La Costiera"), T("Moored off Positano, Amalfi ashore, the fjord of Furore on the way back.", "Positano alla boa, Amalfi a terra, il fiordo di Furore al ritorno."), "po", T("Positano from the water", "Positano dal mare"), T("Amalfi Coast", "Costiera")),
-        day("the-sunset", T("The sunset", "Il tramonto"), T("A cove, while the sun goes down behind Punta Imperatore. About three hours.", "Una caletta, mentre il sole scende dietro Punta Imperatore. Circa tre ore."), "su", T("The sun pad on the bow of the Aprea 36", "Il prendisole a prua dell’Aprea 36"), T("Sunset", "Tramonto")),
-    ])
+    favs = "".join(
+        f'<li><a href="{X(slug)}"><span class="fav-r">{r}</span><span class="fav-n">{T(*n)}</span>'
+        f'<span class="fav-t">{T(*t)}</span><span class="fav-p">{T("from €" + pr.replace(".", ",") + " per boat", "da " + pr + " € a barca")}</span></a></li>'
+        for r, (slug, n, t, pr) in zip(("I", "II", "III", "IV"), [
+            ("ischia-and-procida", ("Ischia and Procida", "Ischia e Procida"), ("two islands", "due isole"), "1.700"),
+            ("capri", ("Capri", "Capri"), ("08:30–17:30", "08:30–17:30"), "1.950"),
+            ("amalfi-and-positano", ("Amalfi and Positano", "Amalfi e Positano"), ("08:30–17:30", "08:30–17:30"), "2.300"),
+            ("the-sunset", ("The sunset", "Il tramonto"), ("about 18:00–21:00", "circa 18:00–21:00"), "400"),
+        ]))
     mosaic = "".join(f'<img class="m{n}" src="{M}{P[k]}" alt="{a}" loading="lazy">' for n, (k, a) in enumerate([
         ("he", T("The helm under the canopy", "Il timone sotto il tendalino")), ("ck", T("The cockpit under the canopy", "Il pozzetto sotto il tendalino")),
         ("so", T("The sofa at the stern", "Il divano a poppa")), ("cb", T("The cabin", "La cabina")), ("di", T("The dinette", "La dinette"))], 1))
@@ -373,9 +373,9 @@ def home(i):
 </div>
 <figure class="split-img">{img("sa", T("Sant’Angelo from the water", "Sant’Angelo visto dal mare"))}</figure>
 </section>
-<section class="days">
-<h2>{T("The other days", "Le altre giornate")}</h2>
-<div class="days-row">{days}</div>
+<section class="fav">
+<h2>{T("The favourites", "Le più amate")}</h2>
+<ul>{favs}</ul>
 <a class="link center" href="{link("experiences", i)}">{T("All the days and prices", "Tutte le uscite e i prezzi")}</a>
 </section>
 <section class="split rev lunch">
