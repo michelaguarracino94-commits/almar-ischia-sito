@@ -13,7 +13,7 @@ NAMES = {  # file name per language
  "partners": ("partners.html", "partner.html"), "ischia": ("ischia.html", "isola-d-ischia.html"),
  "cup": ("americas-cup.html", "coppa-america.html"),
 }
-CSSV, JSV = "4", "1"
+CSSV, JSV = "5", "1"
 
 def img(k, alt, cls="", lazy=True):
     return f'<img src="{M}{P[k]}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>'
@@ -190,7 +190,7 @@ def ischia(i):
                  T("The island, <i>from the water</i>", "L’isola, <i>vista dal mare</i>"),
                  T("Home water. The spots we know best, in the order a day round the island meets them: anticlockwise from Forio.",
                    "Il nostro mare. Gli spot che conosciamo meglio, nell’ordine in cui li incontra un giro dell’isola: in senso antiorario, da Forio."),
-                 [("ip", "Ischia Ponte"), ("cs", T("the Castello", "il Castello")), ("sa", "Sant’Angelo")])
+                 [("ix", T("Ischia Ponte from the Castello", "Ischia Ponte vista dal Castello")), ("cc", T("the Castello from Cartaromana", "il Castello da Cartaromana")), ("sa", "Sant’Angelo")])
     body += two(T("Why Ischia", "Perché Ischia"), T("The quiet side <i>of the bay</i>", "Il lato tranquillo <i>del golfo</i>"), [
         T("Ischia is where the people of the bay go for a calm day: fewer boats than off Capri or the Amalfi Coast, clear water, and small harbours where lunch is still a long one. Some of the restaurants along the coast have thermal springs of their own.",
           "Ischia è dove chi vive nel golfo viene a passare una giornata di calma: meno barche che davanti a Capri o in Costiera, acqua limpida e porticcioli dove il pranzo dura ancora a lungo. Alcuni ristoranti lungo la costa hanno anche sorgenti termali proprie."),
@@ -217,7 +217,7 @@ def amalfi(i):
     T = lambda en, it: (en, it)[i]
     stops = [("p2", T("At anchor", "Alla boa"), "Positano", T("[Two lines on Positano seen from the boat, to write]", "[Due righe su Positano vista dalla barca, da scrivere]")),
              ("am", T("Ashore, for lunch on land", "A terra, per pranzare sulla terraferma"), "Amalfi", T("[Two lines, to write]", "[Due righe, da scrivere]")),
-             (None, T("On the way back", "Sulla via del ritorno"), T("The Furore fjord", "Il fiordo di Furore"), T("[Two lines, to write]", "[Due righe, da scrivere]"))]
+             ("fu", T("On the way back", "Sulla via del ritorno"), T("The Furore fjord", "Il fiordo di Furore"), T("[Two lines, to write]", "[Due righe, da scrivere]"))]
     cards = "".join(f'<article class="leg-card">{("<figure class=wp>" + img(k, n) + "</figure>") if k else "<div class=wp-empty>" + T("[Photo]", "[Foto]") + "</div>"}<p class="kick">{w}</p><h3 class="h3">{n}</h3><p class="ph-note">{t}</p></article>' for k, w, n, t in stops)
     body = intro(i, [(T("Destinations", "Destinazioni"), link("journal", i)), (T("The Amalfi Coast", "La Costiera Amalfitana"), None)],
                  T("From Forio, across the gulf", "Da Forio, attraverso il Golfo"), T("The Amalfi Coast, <i>from the water</i>", "La Costiera Amalfitana, <i>dal mare</i>"),
@@ -265,7 +265,7 @@ def about(i):
     T = lambda en, it: (en, it)[i]
     body = intro(i, [(T("About", "Chi siamo"), None)], "Marina di Forio · Ischia", T("Local, <i>by local</i>", "Local, <i>by local</i>"),
                  T("Almar is a boat company based in Marina di Forio, on the west side of Ischia.", "Almar è una società di barche con base a Marina di Forio, sul lato ovest di Ischia."),
-                 [("su", "Forio"), ("pl", T("the platform", "la plancetta")), ("he", T("the helm", "il timone"))])
+                 [("fs", T("The Soccorso church, Forio", "La chiesa del Soccorso, Forio")), ("pl", T("the platform", "la plancetta")), ("he", T("the helm", "il timone"))])
     body += two(T("Why Forio", "Perché Forio"), T("Forio <i>faces west</i>", "Forio <i>guarda a ovest</i>"), [
         T("The sunset happens on this side of the island, and so does the quiet stretch of coast the full day is built around.", "Il tramonto si vede da questo lato dell’isola, e da qui parte anche il tratto di costa tranquillo su cui è costruita la giornata intera."),
         T('<span class="ph-note">[Who is behind Almar, why boats, why Forio: two short paragraphs, written together]</span>', '<span class="ph-note">[Chi c’è dietro Almar, perché le barche, perché Forio: due paragrafi brevi, da scrivere insieme]</span>')])
@@ -350,6 +350,7 @@ def home(i):
 <h2>{T("From Forio,<br>the west side of Ischia", "Da Forio,<br>il lato ovest di Ischia")}</h2>
 <p>{T("Almar is a boat company based in Marina di Forio. Private days on a Fratelli Aprea, with our skipper on board: one party at a time, up to ten guests.", "Almar è una società di barche con base a Marina di Forio. Giornate private su un Fratelli Aprea, con il nostro skipper a bordo: un solo gruppo alla volta, fino a dieci ospiti.")}</p>
 <p>{T("Forio faces west. The sunset happens on this side of the island, and so does the quiet stretch of coast the full day is built around.", "Forio guarda a ovest. Il tramonto si vede da questo lato dell’isola, e da qui parte il tratto di costa tranquillo su cui è costruita la giornata intera.")}</p>
+<figure class="intro-pic"><img src="{M}{P["fs"]}" alt="{T("The Soccorso church, Forio", "La chiesa del Soccorso, Forio")}" loading="lazy" decoding="async"></figure>
 <p class="word" aria-hidden="true">Almar</p>
 </section>
 <section class="split">

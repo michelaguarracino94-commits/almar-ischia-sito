@@ -31,20 +31,27 @@ const F = {
   pl: ["0d5838a374234dc6a0ec09842c5f9e18", "The bathing platform of the Aprea 36", "La plancetta bagno dell’Aprea 36"],
   so: ["1051e4bfbfbf4c54b9a1319e8c9cdd49", "The sofa at the stern", "Il divano a poppa"],
   ck: ["b3e9ac7652ca4b8587feb1edbd7d95f3", "The cockpit under the canopy", "Il pozzetto sotto il tendalino"],
-  su: ["1e09839c21c24aacb6ff6c811724af08", "The sun pad on the bow", "Il prendisole a prua"]
+  su: ["1e09839c21c24aacb6ff6c811724af08", "The sun pad on the bow", "Il prendisole a prua"],
+  ct: ["e8e0658eea3441dbb8245157f6858364", "Citara beach at sunset, Forio", "La spiaggia di Citara al tramonto, Forio"],
+  cc: ["6503c4bc7e79487f8f351cbbf72bc566", "The Castello Aragonese from Cartaromana", "Il Castello Aragonese da Cartaromana"],
+  ix: ["ce714eed02f944c786151b26fa0f57c5", "Ischia Ponte from the Castello", "Ischia Ponte vista dal Castello"],
+  fu: ["636aa4dc6f274e4581b12911e3dd338f", "The Furore fjord", "Il fiordo di Furore"],
+  bp: ["d778a72ac5a94f98a2a96857ecded0ac", "Boats in a small harbour, Ischia", "Barche nel porticciolo, Ischia"],
+  lo: ["ad578374e2b842e292e7218db9fa09c0", "Straw umbrellas by the sea, Ischia", "Ombrelloni di paglia sul mare, Ischia"],
+  cg: ["b9ece4de28b245da9c6e0d86fcc395eb", "The harbour and its yellow houses, Ischia", "Il porto e le case gialle, Ischia"]
 };
 
 // Three photos per outing. Where there is no photo of the place yet (Sorrento, Ventotene), the boat fills in.
 const PHOTOS = {
-  "ischia-round-the-island": ["sa", "cs", "hm"],
-  "ischia-and-procida": ["cs", "pr", "pk"],
+  "ischia-round-the-island": ["sa", "cc", "bp"],
+  "ischia-and-procida": ["cc", "pr", "pk"],
   "capri": ["ca", "fa", "fh"],
-  "amalfi-and-positano": ["po", "am", "as"],
+  "amalfi-and-positano": ["po", "am", "fu"],
   "sorrento": ["pl", "so", "su"],
   "ventotene": ["vt", "pl", "so"],
-  "ischia-half-day": ["sa", "hm", "pl"],
-  "sant-angelo-and-ischia-ponte": ["sa", "cs", "hm"],
-  "the-sunset": ["su", "so", "ck"],
+  "ischia-half-day": ["lo", "cg", "pl"],
+  "sant-angelo-and-ischia-ponte": ["sa", "ix", "cs"],
+  "the-sunset": ["ct", "su", "so"],
   "dinner-in-procida": ["pc", "pv", "pp"]
 };
 

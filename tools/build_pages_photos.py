@@ -12,4 +12,8 @@ P = {
  "am": "3388bed303fa416aafa6b4060a1e5069~mv2.jpg",
  "pc": "daddb528b5a94c509d0503526f1b348d~mv2.jpg", "vt": "d641550de0364b57ac289f0ba57c8fee~mv2.jpg", "li": "b168e3354b034906acdd7d9b87656453~mv2.jpg",
  "fa": "ee13865c7112482f9556972eb2dc4f62~mv2.jpg", "pd": "f39747b0e36c4b2c9321e21a19ce9efc~mv2.jpg", "ps": "9973be9d5ede41e38066efc19fb54cb0~mv2.jpg", "as": "d92c5eb306ad4883b9d58bb234516180~mv2.jpg",
+ "fs": "557582cecb4a44388309e799884bf1c7~mv2.jpg", "ct": "e8e0658eea3441dbb8245157f6858364~mv2.jpg", "cc": "6503c4bc7e79487f8f351cbbf72bc566~mv2.jpg",
+ "ix": "ce714eed02f944c786151b26fa0f57c5~mv2.jpg", "fu": "636aa4dc6f274e4581b12911e3dd338f~mv2.jpg", "f2": "53fd51d6d41548e0b72bdff4076038f2~mv2.jpg",
+ "bs": "b057542ce16c4b4489dc6f180a6bb4fd~mv2.jpg", "cg": "b9ece4de28b245da9c6e0d86fcc395eb~mv2.jpg", "ge": "c96edbbd532d4c12b12c7a542843760d~mv2.jpg",
+ "bp": "d778a72ac5a94f98a2a96857ecded0ac~mv2.jpg", "lo": "ad578374e2b842e292e7218db9fa09c0~mv2.jpg",
 }

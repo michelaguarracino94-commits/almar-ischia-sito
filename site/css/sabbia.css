@@ -308,3 +308,5 @@ p{margin:0 0 1em}
 .fav .link.center{margin-top:clamp(40px,5vw,60px)}
 @media(max-width:800px){.fav ul{grid-template-columns:repeat(2,minmax(0,1fr));border-left:0}.fav li{border-right:0;border-top:1px solid var(--line)}.fav li:nth-child(odd){border-right:1px solid var(--line)}.fav a{padding:22px 10px}}
 .book .days{padding:0}
+.intro-pic{max-width:440px;margin:clamp(40px,5vw,64px) auto 0}
+.intro-pic img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sand2)}
