@@ -1,0 +1,4 @@
+/* The azzurro layouts in the sand-and-earth colours: loaded after azzurro.css in anteprima/sabbia-forme/ only. */
+:root{--sand:#f4f1ec;--sand2:#ebe5db;--sky:#e7e0d5;--earth:#7d4e32;--earth2:#5f3a24;--ink:#3b3430;--muted:#615953;--line:#d9cfc2}
+.foot,.cm-band{background:#4a2e1e;color:#eadfd3}
+.hero::after{background:linear-gradient(180deg,rgba(20,28,32,.35),rgba(20,28,32,0) 45%,rgba(20,28,32,.28))}
