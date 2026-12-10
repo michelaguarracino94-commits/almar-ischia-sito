@@ -1,0 +1,42 @@
+/* Almar · azzurro: ivory paper, cobalt ink, butter and powder-blue grounds, hand-drawn signs.
+   Loaded after sabbia.css; it only re-tunes tokens and adds the signs. */
+:root{
+  --sand:#f8f4ea;--sand2:#f1e7cb;--sky:#d6e7ef;--earth:#2459a6;--earth2:#1b4686;--ink:#22324a;--muted:#4f5e77;--line:#c6d2e0;
+  --disp:"Marcellus","Libre Caslon Display",Georgia,serif;--script:"Pinyon Script","Libre Caslon Text",cursive;
+}
+::selection{background:var(--earth);color:var(--sand)}
+h1,h2,h3{letter-spacing:.04em;line-height:1.05}
+.script{font-family:var(--script);text-transform:none;letter-spacing:0;font-weight:400}
+
+/* the signs: the drawings, recoloured by the text colour */
+.segno{display:inline-block;width:var(--s,48px);aspect-ratio:1;background:currentColor;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.segno.sole{--m:url(/img/segni/sole.svg)}.segno.limone{--m:url(/img/segni/limone.svg)}
+.segno.conchiglia{--m:url(/img/segni/conchiglia.svg)}.segno.onde{--m:url(/img/segni/onde.svg)}
+
+/* logo: the sun above the name */
+.logo{gap:2px}.logo .segno{--s:20px}.logo span{font-size:22px}
+.logo span{letter-spacing:.3em;margin-right:-.3em}
+.bar{background:var(--sand)}
+.btn{background:var(--earth);border-color:var(--earth)}
+
+/* hero: photo, ivory title, the second line in script */
+.hero h1 .script{display:block;font-size:1.05em;line-height:1;margin-top:.08em;text-transform:none}
+.hero::after{background:linear-gradient(180deg,rgba(16,32,58,.38),rgba(16,32,58,0) 48%,rgba(16,32,58,.3))}
+
+/* intro keeps ivory; the faint word becomes a drawn sun */
+.intro .word{display:none}
+.intro .segno{--s:72px;color:var(--earth);display:block;margin:0 auto 28px}
+.split{background:var(--sky)}
+.split.rev.lunch{background:var(--sand2)}
+
+/* the favourites: a sign in place of the roman numeral */
+.fav{background:var(--sand)}
+.fav .segno{--s:52px;color:var(--earth)}
+.fav li{border-color:var(--line)}.fav ul{border-color:var(--line)}
+
+.close{background:var(--sky)}
+.foot{background:var(--earth2);color:#dfe8f4}
+.foot-word{color:var(--sand);letter-spacing:.24em;margin-right:-.24em}
+.foot .segno{--s:64px;color:var(--sand);display:block;margin:0 auto 18px}
+@media(max-width:800px){.logo .segno{--s:15px}.logo span{font-size:19px}.intro .segno{--s:56px}.fav .segno{--s:40px}}
