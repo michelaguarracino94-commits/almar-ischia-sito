@@ -51,7 +51,7 @@ def shell(i, page, title, desc, body, extra_js=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Host+Grotesk:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="/css/sabbia.css?v={CSSV}">
 </head>
-<body class="p-{page}">
+<body class="p-{page}" data-lang="{lang}">
 <a class="skip" href="#main">{T("Skip to content", "Vai al contenuto")}</a>
 <header class="bar">
 <div class="bar-l"><details class="nav"><summary>Menu</summary><nav aria-label="{T("Main", "Principale")}">{nav}</nav></details><a href="{other}" lang="{("it", "en")[i]}" hreflang="{("it", "en")[i]}">{T("IT", "EN")}</a></div>

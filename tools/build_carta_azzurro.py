@@ -58,7 +58,7 @@ def main():
         desc = ("Every private boat day from Marina di Forio, with times and prices.", "Tutte le giornate in barca private da Marina di Forio, con orari e prezzi.")[i]
         h = shell(i, "experiences", l["h"], desc, body(i))
         h = apply(name, h)
-        h = h.replace('<body class="p-experiences">', '<body class="p-experiences p-cm">')
+        h = h.replace('<body class="p-experiences"', '<body class="p-experiences p-cm"')
         open(os.path.join(OUT, name), "w").write(h)
         print(name, len(h))
 
