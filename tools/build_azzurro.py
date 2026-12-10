@@ -6,7 +6,7 @@ SIGNS = ["onde", "conchiglia", "limone", "sole"]  # Ischia e Procida, Capri, Ama
 for src, dst, other, i in (("it.html", "azzurro-it.html", "azzurro-en.html", 1), ("index.html", "azzurro-en.html", "azzurro-it.html", 0)):
     h = open(src).read()
     h = h.replace(FONTS, "family=Marcellus&family=Pinyon+Script&" + FONTS)
-    h = re.sub(r'(<link rel="stylesheet" href="/css/sabbia.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="/css/azzurro.css?v=1">', h)
+    h = re.sub(r'(<link rel="stylesheet" href="/css/sabbia.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="/css/azzurro.css?v=2">', h)
     h = h.replace('<a class="logo" href="it.html"', f'<a class="logo" href="{dst}"').replace('<a class="logo" href="index.html"', f'<a class="logo" href="{dst}"')
     h = h.replace('<span>Almar</span>', '<i class="segno sole" aria-hidden="true"></i><span>Almar</span>', 1)
     h = re.sub(r'<a href="(index|it)\.html" lang="(en|it)" hreflang', f'<a href="{other}" lang="\\2" hreflang', h)

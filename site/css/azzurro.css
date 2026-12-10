@@ -40,3 +40,6 @@ h1,h2,h3{letter-spacing:.04em;line-height:1.05}
 .foot-word{color:var(--sand);letter-spacing:.24em;margin-right:-.24em}
 .foot .segno{--s:64px;color:var(--sand);display:block;margin:0 auto 18px}
 @media(max-width:800px){.logo .segno{--s:15px}.logo span{font-size:19px}.intro .segno{--s:56px}.fav .segno{--s:40px}}
+/* footer: the sea-bed pattern of small drawings behind the blue */
+.foot{background:var(--earth2) url(/img/segni/fondale.svg) 0 0/420px repeat}
+@media(max-width:800px){.foot{background-size:300px}}
