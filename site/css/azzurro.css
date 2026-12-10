@@ -40,3 +40,11 @@ h1,h2,h3{letter-spacing:.04em;line-height:1.05}
 .foot-word{color:var(--sand);letter-spacing:.24em;margin-right:-.24em}
 .foot .segno{--s:64px;color:var(--sand);display:block;margin:0 auto 18px}
 @media(max-width:800px){.logo .segno{--s:15px}.logo span{font-size:19px}.intro .segno{--s:56px}.fav .segno{--s:40px}}
+
+/* the rest of Almar's own drawings: one per outing, a few on the pages */
+.segno.spirale{--m:url(/img/segni/spirale.svg)}.segno.onda{--m:url(/img/segni/onda.svg)}.segno.stella{--m:url(/img/segni/stella.svg)}.segno.perla{--m:url(/img/segni/perla.svg)}.segno.ventaglio{--m:url(/img/segni/ventaglio.svg)}.segno.cavalluccio{--m:url(/img/segni/cavalluccio.svg)}.segno.limoni{--m:url(/img/segni/limoni.svg)}.segno.uva{--m:url(/img/segni/uva.svg)}.segno.telo{--m:url(/img/segni/telo.svg)}.segno.stella2{--m:url(/img/segni/stella2.svg)}.segno.granchio{--m:url(/img/segni/granchio.svg)}.segno.gelato{--m:url(/img/segni/gelato.svg)}
+.plate .segno{--s:34px;color:var(--earth);margin-bottom:6px}
+.lunch .segno{--s:60px;color:var(--earth);display:block;margin-bottom:22px}
+.qa details>.segno{--s:46px;color:var(--earth);display:block;margin:0 0 12px}
+.plede .segno{--s:60px;color:var(--earth);display:block;margin:0 auto 20px}
+@media(max-width:800px){.plate .segno{--s:28px}.lunch .segno,.plede .segno{--s:48px}}

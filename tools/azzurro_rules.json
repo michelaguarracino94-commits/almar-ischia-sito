@@ -1,0 +1,37 @@
+{
+ "all": [
+  ["s", "family=Libre+Caslon+Display&", "family=Marcellus&family=Pinyon+Script&family=Libre+Caslon+Display&"],
+  ["s", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">", "<link rel=\"stylesheet\" href=\"/css/sabbia.css?v=4\">\n<link rel=\"stylesheet\" href=\"/css/azzurro.css?v=4\">"],
+  ["s", "<span>Almar</span>", "<i class=\"segno sole\" aria-hidden=\"true\"></i><span>Almar</span>"],
+  ["s", "<p class=\"foot-word\">", "<i class=\"segno sole\" aria-hidden=\"true\"></i>\n<p class=\"foot-word\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=ischia-round-the-island\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno spirale\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=ischia-and-procida\"[^>]*>)(<span class=\"dn\">|<span class=\"fav-r\">[IV]+</span>)", "$1<i class=\"segno onde\" aria-hidden=\"true\"></i>$2"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=capri\"[^>]*>)(<span class=\"dn\">|<span class=\"fav-r\">[IV]+</span>)", "$1<i class=\"segno conchiglia\" aria-hidden=\"true\"></i>$2"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=amalfi-and-positano\"[^>]*>)(<span class=\"dn\">|<span class=\"fav-r\">[IV]+</span>)", "$1<i class=\"segno limoni\" aria-hidden=\"true\"></i>$2"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=sorrento\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno ventaglio\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=ventotene\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno cavalluccio\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=ischia-half-day\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno onda\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=sant-angelo-and-ischia-ponte\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno stella\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=the-sunset\"[^>]*>)(<span class=\"dn\">|<span class=\"fav-r\">[IV]+</span>)", "$1<i class=\"segno sole\" aria-hidden=\"true\"></i>$2"],
+  ["r", "(href=\"e[sx]perien[cz][ea]\\.html\\?slug=dinner-in-procida\"[^>]*>)<span class=\"dn\">", "$1<i class=\"segno perla\" aria-hidden=\"true\"></i><span class=\"dn\">"],
+  ["r", "<span class=\"fav-r\">[IV]+</span>", ""]
+ ],
+ "it.html": [
+  ["s", "<br>dal mare</h1>", "<br><span class=\"script\">dal mare</span></h1>"],
+  ["s", "<section class=\"intro\">\n<h2>", "<section class=\"intro\">\n<i class=\"segno sole\" aria-hidden=\"true\"></i>\n<h2>"],
+  ["s", "<h2>Il pranzo,", "<i class=\"segno uva\" aria-hidden=\"true\"></i>\n<h2>Il pranzo,"]
+ ],
+ "index.html": [
+  ["s", "<br>from the sea</h1>", "<br><span class=\"script\">from the sea</span></h1>"],
+  ["s", "<section class=\"intro\">\n<h2>", "<section class=\"intro\">\n<i class=\"segno sole\" aria-hidden=\"true\"></i>\n<h2>"],
+  ["s", "<h2>Lunch,", "<i class=\"segno uva\" aria-hidden=\"true\"></i>\n<h2>Lunch,"]
+ ],
+ "domande.html": [["s", "<summary>Il telo mare è compreso?</summary>", "<summary>Il telo mare è compreso?</summary><i class=\"segno telo\" aria-hidden=\"true\"></i>"]],
+ "faq.html": [["s", "<summary>Are beach towels included?</summary>", "<summary>Are beach towels included?</summary><i class=\"segno telo\" aria-hidden=\"true\"></i>"]],
+ "diario.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno stella2\" aria-hidden=\"true\"></i>"]],
+ "journal.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno stella2\" aria-hidden=\"true\"></i>"]],
+ "isola-d-ischia.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno granchio\" aria-hidden=\"true\"></i>"]],
+ "ischia.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno granchio\" aria-hidden=\"true\"></i>"]],
+ "costiera-amalfitana.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno gelato\" aria-hidden=\"true\"></i>"]],
+ "amalfi-coast.html": [["s", "<section class=\"plede\">", "<section class=\"plede\"><i class=\"segno gelato\" aria-hidden=\"true\"></i>"]]
+}

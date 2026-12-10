@@ -1,20 +1,20 @@
-"""Preview of the 'azzurro' direction: the built home pages re-dressed (cobalt, signs, sun logo)."""
-import re, os
-os.chdir(os.path.join(os.path.dirname(__file__), "..", "site", "anteprima"))
-FONTS = "family=Libre+Caslon+Display&"
-SIGNS = ["onde", "conchiglia", "limone", "sole"]  # Ischia e Procida, Capri, Amalfi (lemons), sunset
-for src, dst, other, i in (("it.html", "azzurro-it.html", "azzurro-en.html", 1), ("index.html", "azzurro-en.html", "azzurro-it.html", 0)):
-    h = open(src).read()
-    h = h.replace(FONTS, "family=Marcellus&family=Pinyon+Script&" + FONTS)
-    h = re.sub(r'(<link rel="stylesheet" href="/css/sabbia.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="/css/azzurro.css?v=3">', h)
-    h = h.replace('<a class="logo" href="it.html"', f'<a class="logo" href="{dst}"').replace('<a class="logo" href="index.html"', f'<a class="logo" href="{dst}"')
-    h = h.replace('<span>Almar</span>', '<i class="segno sole" aria-hidden="true"></i><span>Almar</span>', 1)
-    h = re.sub(r'<a href="(index|it)\.html" lang="(en|it)" hreflang', f'<a href="{other}" lang="\\2" hreflang', h)
-    h = h.replace("<br>dal mare</h1>", '<br><span class="script">dal mare</span></h1>').replace("<br>from the sea</h1>", '<br><span class="script">from the sea</span></h1>')
-    h = h.replace('<section class="intro">\n<h2>', '<section class="intro">\n<i class="segno sole" aria-hidden="true"></i>\n<h2>')
-    for n in SIGNS:
-        h = re.sub(r'<span class="fav-r">[IV]+</span>', f'<i class="segno {n}" aria-hidden="true"></i>', h, count=1)
-    h = h.replace('<p class="foot-word">', '<i class="segno sole" aria-hidden="true"></i>\n<p class="foot-word">')
-    h = h.replace("<title>", "<title>Azzurro · ", 1)
-    open(dst, "w").write(h)
-    print(dst, len(h))
+"""The azzurro preview: every built page re-dressed by tools/azzurro_rules.json into anteprima/azzurro/.
+The same rules run online (in the upload script), so the two copies always match."""
+import json, re, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "..", "site", "anteprima")
+DST = os.path.join(SRC, "azzurro")
+RULES = json.load(open(os.path.join(HERE, "azzurro_rules.json")))
+PAGES = sorted(f for f in os.listdir(SRC) if f.endswith(".html") and not f.startswith(("azzurro", "foto-", "menu-")))
+def apply(name, h):
+    for kind, a, b in RULES["all"] + RULES.get(name, []):
+        if kind == "s":
+            h = h.replace(a, b, 1) if a in ("<span>Almar</span>",) else h.replace(a, b)
+        else:
+            h = re.sub(a, b.replace("$1", r"\1").replace("$2", r"\2"), h)
+    return h
+if __name__ == "__main__":
+    os.makedirs(DST, exist_ok=True)
+    for p in PAGES:
+        open(os.path.join(DST, p), "w").write(apply(p, open(os.path.join(SRC, p)).read()))
+    print(len(PAGES), "pages")
