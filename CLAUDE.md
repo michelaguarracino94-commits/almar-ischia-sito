@@ -11,7 +11,7 @@ Sito di Almar Ischia (charter, tour e transfer da Marina di Forio). Leggi `docs/
 - I dati mancanti restano come [segnaposto tra parentesi quadre]: chiedi, non inventare prezzi, tempi, nomi o recensioni.
 - Lavoriamo per fasi e ogni fase si chiude con l'approvazione di Michela.
 - Michela non è tecnica: spiega in italiano semplice, senza gergo.
-- Direzione di design B «Editoriale elegante», senza animazioni, tranne dove Michela le chiede (il blocco «Local, by local» con le foto che scorrono). Token in `site/css/almar.css` (bg #FAF8F4, ink #121417, accento #7A5C2E; Cormorant Garamond + Jost).
+- Direzione di design B «Editoriale elegante», senza animazioni, tranne dove Michela le chiede (il blocco «Local, by local» con le foto che scorrono; le sezioni della home che entrano allo scorrimento). Token in `site/css/almar.css` (bg #FAF8F4, ink #121417, accento #7A5C2E; Cormorant Garamond + Jost).
 - Ogni modifica di testo va fatta in inglese e in italiano.
 
 ## Wix

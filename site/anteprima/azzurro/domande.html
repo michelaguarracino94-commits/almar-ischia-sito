@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="/css/sabbia.css?v=5">
 <link rel="stylesheet" href="/css/azzurro.css?v=8">
-<link rel="stylesheet" href="/css/editoriale.css?v=8">
+<link rel="stylesheet" href="/css/editoriale.css?v=10">
 </head>
 <body class="p-faq" data-lang="it">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -32,6 +32,6 @@
 <p class="foot-k">Naviga sul sito</p><nav aria-label="Piè di pagina"><a href="esperienze.html">Le uscite</a><a href="flotta.html">La barca</a><a href="diario.html">Destinazioni</a><a href="isola-d-ischia.html">Ischia</a><a href="costiera-amalfitana.html">La Costiera Amalfitana</a><a href="coppa-america.html">America’s Cup</a><a href="chi-siamo.html">Chi siamo</a><a href="domande.html">Domande</a><a href="partner.html">Concierge e partner</a></nav>
 <p class="small">Marina di Forio, Ischia</p>
 </footer><script>(()=>{const d=document.querySelector("details.nav");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false})})();</script>
-<script>(()=>{const s=document.querySelector(".lbl");if(!s||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.classList.add("wait");new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.remove("wait");o.disconnect()}},{threshold:.35}).observe(s)})();</script>
+<script>(()=>{const q=document.querySelectorAll(".split,.fav,.boat,.close,.lbl,.xa-foto");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.remove("wait");o.unobserve(x.target)}},{threshold:.2});q.forEach(s=>{s.classList.add("wait");o.observe(s)})})();</script>
 </body>
 </html>

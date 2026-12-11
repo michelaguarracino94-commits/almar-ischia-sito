@@ -26,7 +26,7 @@ OUTINGS = [
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500'
          '&family=Jost:wght@300;400;500&display=swap">')
 CSS_AFTER = re.compile(r'(<link rel="stylesheet" href="/css/azzurro\.css\?v=\d+">)')
-EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=8">'
+EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=10">'
 
 
 def apply(h, name):
@@ -82,10 +82,10 @@ def apply(h, name):
         for sec, sign in (('<section class="split">', "spirale"), ('<section class="boat">', "onda"), ('<section class="close">', "cavalluccio")):
             assert sec in h, (name, sec)
             h = h.replace(sec, sec + f'<i class="segno {sign} deco deco-{sign}" aria-hidden="true"></i>', 1)
-    # the title of the closing block rises in when it comes into view
-    js = ('<script>(()=>{const s=document.querySelector(".lbl");if(!s||!("IntersectionObserver" in window)||'
-          'matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.classList.add("wait");'
-          'new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.remove("wait");o.disconnect()}},{threshold:.35}).observe(s)})();</script>')
+    # chapters rise in when they come into view (photos settle, text slides over them)
+    js = ('<script>(()=>{const q=document.querySelectorAll(".split,.fav,.boat,.close,.lbl,.xa-foto");if(!q.length||!("IntersectionObserver" in window)||'
+          'matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){'
+          'x.target.classList.remove("wait");o.unobserve(x.target)}},{threshold:.2});q.forEach(s=>{s.classList.add("wait");o.observe(s)})})();</script>')
     h = h.replace("</body>", js + "\n</body>", 1)
     return h
 
