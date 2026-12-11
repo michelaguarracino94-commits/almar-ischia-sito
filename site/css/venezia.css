@@ -1,0 +1,59 @@
+/* Venezia: sezioni alternate bianco / azzurro, riquadri di testo che si appoggiano alle foto, disegni in ogni sezione */
+:root{--fr-line:color-mix(in srgb,var(--paper) 78%,transparent)}
+body{background:var(--paper)}
+.btn,.split-txt .link,.fav .link,.boat-head .link{display:inline-flex;align-items:center;min-height:0;padding:12px 22px;background:var(--btn);color:#fff!important;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.split-txt .link::after,.fav .link::after,.boat-head .link::after{content:""}
+.btn:hover,.split-txt .link:hover,.fav .link:hover,.boat-head .link:hover{background:var(--btn2)}
+/* titoli di fascia: maiuscolo spaziato */
+.fav>h2,.boat-head h2,.close h2{font:400 clamp(24px,2.4vw,36px)/1.25 var(--disp)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)!important}
+/* apertura: tre foto, riquadro bianco al centro */
+.hero .hero-side{display:none}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 2.3fr 1fr;gap:8px;padding:8px;background:var(--paper);height:clamp(560px,80vh,780px)}
+  .hero::after{display:none}
+  .hero img{position:relative;inset:auto;grid-row:1;height:100%;min-height:0}
+  .hero>img:first-child{grid-column:2}
+  .hero .hero-side{display:block}.hero .hero-side.l{grid-column:1}.hero .hero-side.r{grid-column:3}
+  .hero-logo{top:clamp(30px,6vh,70px);text-shadow:0 1px 18px rgba(0,0,0,.3)}
+  .hero h1{left:50%;top:auto;bottom:clamp(60px,10vh,110px);transform:translateX(-50%);max-width:none;width:min(520px,40vw);text-align:center;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);padding:30px 34px;font-size:clamp(28px,2.6vw,42px);line-height:1.1}
+  .hero h1 .script,.hero h1 i{color:var(--earth)!important}
+  .hero .where{left:50%;transform:translateX(-50%);bottom:24px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+}
+@media(max-width:899px){.hero h1{left:16px;right:16px;bottom:70px;top:auto;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);padding:22px;text-align:center;max-width:none}.hero h1 .script{color:var(--earth)!important}}
+/* Le più amate: fascia azzurra con cornice sottile */
+.fav{background:var(--sky);position:relative;padding:clamp(80px,9vw,120px) clamp(40px,6vw,96px)}
+.fav::before,.close::before{content:"";position:absolute;inset:clamp(26px,3.4vw,48px);border:1px solid var(--fr-line);pointer-events:none}
+.fav ul{border:0;gap:14px}
+.fav li{border:0;background:var(--paper)}
+.fav a{padding:26px 18px 24px}
+/* capitoli: riquadro color sabbia appoggiato alla foto */
+@media(min-width:900px){
+  .split,.split.rev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);height:auto;min-height:0;max-width:1120px;margin:0 auto;padding:clamp(80px,9vw,130px) 40px;background:var(--paper)!important;align-items:center}
+  .split.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .split .split-img{grid-column:2;height:clamp(440px,62vh,580px);align-self:center}
+  .split.rev .split-img{grid-column:1}
+  .split .split-txt{grid-column:1;grid-row:1;margin:56px -56px 0 0!important;background:var(--sand2);padding:clamp(36px,3.4vw,52px)}
+  .split.rev .split-txt{grid-column:2;margin:-56px 0 0 -56px!important;background:var(--sand2)}
+  .split-txt h2{font-size:clamp(32px,2.9vw,46px)!important;margin-bottom:16px}
+  .split .deco-spirale{left:-10px;bottom:auto;top:clamp(20px,3vw,50px);--s:clamp(110px,10vw,160px)}
+  .lunch .segno{top:-48px}
+}
+.split-txt .lead{font-style:italic;color:var(--earth)}
+@media(max-width:899px){.split .split-txt{background:var(--sand2);margin:-40px 16px 0;position:relative;z-index:2}.split,.split.rev{display:flex;flex-direction:column}.split .split-img{order:0}.split .split-txt{order:1}}
+/* la barca: titolo tra due linee */
+.boat{background:var(--paper)}
+.boat-head{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:clamp(60px,7vw,100px)}
+.boat-head h2{display:flex;align-items:center;gap:28px;width:100%;justify-content:center}
+.boat-head h2::before,.boat-head h2::after{content:"";flex:1;max-width:260px;height:1px;background:var(--line)}
+.boat-head .link{grid-column:1;justify-self:center;margin-top:6px}
+.boat .deco-onda{left:50%;right:auto;top:-30px;transform:translateX(-50%) rotate(6deg);--s:clamp(100px,9vw,140px)}
+/* prima di prenotare: fascia azzurra con cornice sottile */
+.close{max-width:none;background:var(--sky);border:0;position:relative;padding:clamp(90px,10vw,140px) clamp(40px,8vw,140px)}
+.close::before{inset:clamp(26px,3.4vw,48px) max(20px,calc(50% - 460px))}
+.close .deco-cavalluccio{top:auto;bottom:-40px;left:max(10px,calc(50% - 560px));--s:clamp(110px,10vw,170px)}
+.close p{color:var(--ink)}
+.lbl-s{--s:clamp(54px,5vw,76px);color:var(--sand);display:block;margin:0 auto 18px}
+.foot{border-top-color:var(--paper)}
+.fav .link.center{display:table;margin-left:auto;margin-right:auto}
+.close .deco-cavalluccio{bottom:auto;top:clamp(40px,5vw,70px)}
+@media(max-width:899px){.split,.split.rev{background:var(--paper)!important;padding:48px 0}.split .split-img,.split.rev .split-img{order:0!important}.split .split-txt,.split.rev .split-txt{order:1!important}}
