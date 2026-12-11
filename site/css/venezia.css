@@ -109,3 +109,5 @@ html,body{overflow-x:clip}
 .lbl-k,.lbl-p{opacity:1}
 .lbl::after{background:color-mix(in srgb,var(--deep) 62%,transparent)}
 .foot .small{opacity:1}
+.split-txt{position:relative}.split-txt>.card-s{position:absolute;top:clamp(26px,3vw,46px);right:clamp(26px,3vw,46px);--s:clamp(80px,7.5vw,116px);margin:0}
+.split-txt>.card-s{color:var(--earth)}
