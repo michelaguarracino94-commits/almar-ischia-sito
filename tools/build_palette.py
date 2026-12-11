@@ -1,6 +1,6 @@
 """Three more previews from the azzurro pages, one per palette (ardesia, cipria, acqua),
 Colours plus the Venice-style layout (venezia.css): alternating white/sky sections, text cards resting on photos, a drawing in every section. The same step runs online."""
-import os, glob, re
+import os, glob, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
@@ -43,6 +43,7 @@ def photos(h, name):
     h = re.sub(r'(poster="https://static\.wixstatic\.com/media/600071_[0-9a-f]{32}~mv2\.jpe?g)"', r'\1/v1/fit/w_1600,h_1600,q_80/f.jpg"', h)
     h = h.replace("uscita-azzurra.js?v=5", "uscita-azzurra.js?v=7")
     return SIZED.sub(sized, h)
+COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
     h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<link rel="stylesheet" href="/css/caratteri.css?v=1">\n</head>')
@@ -64,6 +65,8 @@ def apply(h, p, name=""):
         k, ar = MAPPA[name]
         h = re.sub(r'(<section class="plede">.*?</section>)', r'\1<section class="mappa"><figure class="mm-fig" data-map="' + k + '" style="aspect-ratio:' + ar + '"></figure></section>', h, count=1, flags=re.S)
         h = h.replace("</body>", '<script type="module" src="/js/doodle-map.js?v=2"></script>\n</body>', 1)
+    for a, b in COPY.get(name, []):  # draft copy for Michela's review (Amalfi Coast page)
+        h = h.replace(a, b, 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":
