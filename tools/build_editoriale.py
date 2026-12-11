@@ -74,6 +74,11 @@ def apply(h, name):
                 '<span>Almar</span><small>Ischia</small></div>')
         h = re.sub(r'(<section class="hero">\n<img [^>]*>)', lambda m: m.group(1) + "\n" + logo, h, count=1)
         assert 'class="hero-logo"' in h, name
+        # the favourites take the place of the intro, which goes
+        intro = re.search(r'<section class="intro">.*?</section>\n?', h, re.S)
+        fav = re.search(r'<section class="fav">.*?</section>\n?', h, re.S)
+        assert intro and fav and intro.start() < fav.start(), name
+        h = h[:intro.start()] + fav.group(0) + h[intro.end():fav.start()] + h[fav.end():]
         for sec, sign in (('<section class="split">', "spirale"), ('<section class="boat">', "onda"), ('<section class="close">', "cavalluccio")):
             assert sec in h, (name, sec)
             h = h.replace(sec, sec + f'<i class="segno {sign} deco deco-{sign}" aria-hidden="true"></i>', 1)
