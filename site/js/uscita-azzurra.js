@@ -133,6 +133,11 @@ function dress() {
     row.innerHTML = keys.map((k, n) => '<img src="' + M + F[k][0] + '~mv2.jpg/v1/fit/w_1400,h_1400,q_85/foto.jpg" alt="' + T(F[k][1], F[k][2]) + '"' +
       (n ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">').join("");
     page.parentNode.insertBefore(row, page);
+    // same height for the three photos, each shown whole: its width follows its own proportions
+    row.querySelectorAll("img").forEach(i => {
+      const fit = () => { i.style.flexGrow = (i.naturalWidth / i.naturalHeight).toFixed(3); };
+      if (i.complete && i.naturalWidth) fit(); else i.addEventListener("load", fit);
+    });
   }
   document.body.classList.add("xa");
   more();

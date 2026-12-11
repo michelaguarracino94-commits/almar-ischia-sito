@@ -115,3 +115,7 @@ html,body{overflow-x:clip}
 /* foto intere nelle gallerie: niente tagli */
 .xa-foto img,.wall .wp img{aspect-ratio:auto!important;height:auto}
 .wall{align-items:start}
+/* schede delle uscite: tre foto in fila alla stessa altezza, intere */
+.xa-foto{display:flex!important;align-items:flex-start;gap:clamp(8px,1vw,14px);max-width:1180px}
+.xa-foto img{flex:1 1 0;width:0;min-width:0;height:auto;margin:0!important}
+@media(max-width:700px){.xa-foto{flex-direction:column}.xa-foto img{width:100%;flex:none!important}}

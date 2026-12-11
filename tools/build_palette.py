@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
 V = "2"
-V2 = "12"
+V2 = "13"
 V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
@@ -41,7 +41,7 @@ def photos(h, name):
         alt = "Una casa sul mare, Ischia" if name == "esperienze.html" else "A house on the sea, Ischia"
         h = re.sub(r'600071_8c7c243211d5445080e2a785ff50b089~mv2\.jpg" alt="[^"]*"', '600071_142e72b574d848d2a743199d1c6c39cc~mv2.jpg" alt="' + alt + '"', h, count=1)
     h = re.sub(r'(poster="https://static\.wixstatic\.com/media/600071_[0-9a-f]{32}~mv2\.jpe?g)"', r'\1/v1/fit/w_1600,h_1600,q_80/f.jpg"', h)
-    h = h.replace("uscita-azzurra.js?v=5", "uscita-azzurra.js?v=6")
+    h = h.replace("uscita-azzurra.js?v=5", "uscita-azzurra.js?v=7")
     return SIZED.sub(sized, h)
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
