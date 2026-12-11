@@ -55,6 +55,50 @@ const PHOTOS = {
   "dinner-in-procida": ["pc", "pv", "pp"]
 };
 
+// Previous / next and three other outings, so the pages lead into each other.
+const ORDER = [
+  ["ischia-round-the-island", "Ischia, round the island", "Ischia, il giro dell’isola"],
+  ["ischia-and-procida", "Ischia and Procida", "Ischia e Procida"],
+  ["capri", "Capri", "Capri"],
+  ["amalfi-and-positano", "Amalfi and Positano", "Amalfi e Positano"],
+  ["sorrento", "Sorrento", "Sorrento"],
+  ["ventotene", "Ventotene", "Ventotene"],
+  ["ischia-half-day", "Ischia, half a day", "Ischia, mezza giornata"],
+  ["sant-angelo-and-ischia-ponte", "Sant’Angelo and Ischia Ponte", "Sant’Angelo e Ischia Ponte"],
+  ["the-sunset", "The sunset", "Il tramonto"],
+  ["dinner-in-procida", "Dinner in Procida", "Cena a Procida"]
+];
+const DEST = {
+  "ischia-round-the-island": "ischia", "ischia-half-day": "ischia", "sant-angelo-and-ischia-ponte": "ischia", "the-sunset": "ischia",
+  "amalfi-and-positano": "amalfi"
+};
+
+function more() {
+  const at = ORDER.findIndex(o => o[0] === slug);
+  if (at < 0 || document.querySelector(".xa-more")) return;
+  const page = it ? "esperienza.html" : "experience.html";
+  const go = n => ORDER[(at + n + ORDER.length) % ORDER.length];
+  const name = o => T(o[1], o[2]);
+  const prev = go(-1);
+  const next = go(1);
+  const others = [go(2), go(3), go(4)];
+  let dest = "";
+  if (DEST[slug] === "ischia") dest = '<p class="xa-dest">' + T("This outing goes round ", "Questa uscita gira intorno a ") + '<a href="' + T("ischia.html", "isola-d-ischia.html") + '">' + T("Ischia, from the water", "Ischia, vista dal mare") + "</a></p>";
+  if (DEST[slug] === "amalfi") dest = '<p class="xa-dest">' + T("The stops of this day: ", "Le tappe di questa giornata: ") + '<a href="' + T("amalfi-coast.html", "costiera-amalfitana.html") + '">' + T("the Amalfi Coast, from the water", "la Costiera Amalfitana, dal mare") + "</a></p>";
+  const box = document.createElement("nav");
+  box.className = "xa-more";
+  box.setAttribute("aria-label", T("More outings", "Altre uscite"));
+  box.innerHTML =
+    '<div class="xa-pn"><a href="' + page + "?slug=" + prev[0] + '"><small>← ' + T("Previous outing", "Uscita precedente") + "</small><span>" + name(prev) + "</span></a>" +
+    '<a href="' + page + "?slug=" + next[0] + '"><small>' + T("Next outing", "Uscita successiva") + " →</small><span>" + name(next) + "</span></a></div>" +
+    dest +
+    '<h2 class="xa-h">' + T("The other <i>outings</i>", "Le altre <i>uscite</i>") + "</h2>" +
+    '<div class="xa-oth">' + others.map(o => '<a href="' + page + "?slug=" + o[0] + '"><i class="segno ' + (SIGN[o[0]] || "sole") + '" aria-hidden="true"></i><span>' + name(o) + "</span></a>").join("") + "</div>" +
+    '<a class="link" href="' + T("experiences.html", "esperienze.html") + '">' + T("The whole sea menu", "Tutta la carta del mare") + "</a>";
+  const pg = document.querySelector(".xpage");
+  pg.parentNode.insertBefore(box, pg.nextSibling);
+}
+
 const slug = new URLSearchParams(location.search).get("slug") || "";
 const xp = document.getElementById("xp");
 
@@ -83,6 +127,7 @@ function dress() {
     page.parentNode.insertBefore(row, page);
   }
   document.body.classList.add("xa");
+  more();
   return true;
 }
 

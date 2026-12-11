@@ -20,3 +20,5 @@ if __name__ == "__main__":
     print(len(PAGES), "pages")
     import build_carta_azzurro  # the sea menu has its own layout in azzurro
     build_carta_azzurro.main()
+    import build_editoriale  # rails, full-screen menu, closing "Local, by local" block
+    build_editoriale.main()
