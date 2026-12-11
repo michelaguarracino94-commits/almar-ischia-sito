@@ -26,7 +26,7 @@ OUTINGS = [
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500'
          '&family=Jost:wght@300;400;500&display=swap">')
 CSS_AFTER = re.compile(r'(<link rel="stylesheet" href="/css/azzurro\.css\?v=\d+">)')
-EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=6">'
+EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=7">'
 
 
 def apply(h, name):
@@ -60,8 +60,7 @@ def apply(h, name):
     r2 = ["ce714eed02f944c786151b26fa0f57c5", "d63acceb66444a50bfe1fffad806ca21", "537e4c340eca4825b9718d64f55ac874",
           "9a7e1ef578df4eadb418b7c269853fca", "b168e3354b034906acdd7d9b87656453", "ad578374e2b842e292e7218db9fa09c0"]
     row = lambda ids: "".join(f'<img src="{M}{x}~mv2.jpg/v1/fill/w_480,h_600,q_80/p.jpg" alt="" loading="lazy" decoding="async">' for x in ids * 2)
-    close = (f'<section class="lbl"><div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{row(r1)}</div>'
-             f'<div class="lbl-row r2">{row(r2)}</div></div><div class="lbl-in">'
+    close = (f'<section class="lbl"><div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{row(r1 + r2)}</div></div><div class="lbl-in">'
              f'<p class="lbl-k">{T("From Marina di Forio", "Da Marina di Forio")}</p>'
              f'<h2 class="lbl-t">Local, <i>by local</i></h2>'
              f'<p class="lbl-p">{T("Ischia and the Gulf from the sea, with people who live here.", "Ischia e il Golfo visti dal mare, con chi ci vive.")}</p>'

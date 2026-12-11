@@ -126,3 +126,7 @@ main :is(h1,h2,h3) i{color:var(--earth)}
 .lbl.wait .lbl-t,.lbl.wait .lbl-k,.lbl.wait .lbl-p,.lbl.wait .lbl-b{opacity:0;transform:translateY(36px)}
 .lbl-p{transition-delay:.2s}.lbl-b{transition-delay:.35s}
 @media (prefers-reduced-motion:reduce){.lbl-row{animation:none}}
+/* one row of photographs only, the block as tall as the row */
+.lbl{min-height:clamp(420px,58vh,600px)}
+.lbl-ph{grid-template-rows:1fr}
+.lbl-row{animation-duration:140s}
