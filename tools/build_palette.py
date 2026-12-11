@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
 V = "2"
-V2 = "13"
+V2 = "15"
 V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
@@ -57,6 +57,13 @@ def apply(h, p, name=""):
     SP = '<i class="segno spirale deco deco-spirale" aria-hidden="true"></i>'
     if SP in h:  # spiral inside the card, in the empty corner beside the title
         h = h.replace(SP, '', 1).replace('<div class="split-txt">', '<div class="split-txt"><i class="segno spirale card-s" aria-hidden="true"></i>', 1)
+    MAPPA = {"diario.html": ("golfo", "1300/760"), "journal.html": ("golfo", "1300/760"),
+             "isola-d-ischia.html": ("ischia", "405/299"), "ischia.html": ("ischia", "405/299"),
+             "costiera-amalfitana.html": ("costiera", "1300/600"), "amalfi-coast.html": ("costiera", "1300/600")}
+    if name in MAPPA:  # hand-drawn map under the intro (js/doodle-map.js)
+        k, ar = MAPPA[name]
+        h = re.sub(r'(<section class="plede">.*?</section>)', r'\1<section class="mappa"><figure class="mm-fig" data-map="' + k + '" style="aspect-ratio:' + ar + '"></figure></section>', h, count=1, flags=re.S)
+        h = h.replace("</body>", '<script type="module" src="/js/doodle-map.js?v=2"></script>\n</body>', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":

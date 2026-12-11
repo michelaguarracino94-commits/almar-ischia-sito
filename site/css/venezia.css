@@ -119,3 +119,16 @@ html,body{overflow-x:clip}
 .xa-foto{display:flex!important;align-items:flex-start;gap:clamp(8px,1vw,14px);max-width:1180px}
 .xa-foto img{flex:1 1 0;width:0;min-width:0;height:auto;margin:0!important}
 @media(max-width:700px){.xa-foto{flex-direction:column}.xa-foto img{width:100%;flex:none!important}}
+/* mappe disegnate a mano nelle pagine delle destinazioni */
+.mappa{padding:clamp(8px,2vw,24px) clamp(16px,4vw,60px) clamp(40px,5vw,72px)}
+.mm-fig{max-width:1100px;margin:0 auto}
+.mm{display:block;width:100%;height:auto;overflow:visible}
+.mm-land{fill:none;stroke:var(--earth);stroke-width:var(--mm-sw);stroke-linejoin:round;stroke-linecap:round}
+.mm-wave{fill:none;stroke:var(--earth);stroke-width:2.4;stroke-linecap:round;opacity:.55;vector-effect:non-scaling-stroke}
+.mm-route{fill:none;stroke:var(--ink);stroke-width:calc(var(--mm-sw) * .85);stroke-linecap:round;stroke-dasharray:0 calc(var(--mm-sw) * 2.4)}
+.mm-back,.mm-faint{opacity:.45}
+.mm-stop{fill:var(--paper);stroke:var(--ink);stroke-width:calc(var(--mm-sw) * .7)}.mm-home{fill:var(--ink)}
+.mm-label{fill:var(--ink);font-family:var(--serif);font-style:italic;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.mm-boat{fill:var(--ink)}
+@media(max-width:700px){.mm-label{font-size:var(--mm-fs)}}
+@media(max-width:700px){.mm-t{display:none}}
