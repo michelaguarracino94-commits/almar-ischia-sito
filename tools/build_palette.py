@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
 V = "1"
-V2 = "4"
+V2 = "5"
 V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
@@ -24,6 +24,8 @@ def apply(h, p):
                          + '" data-clips="' + " ".join(vid(x) for x in CENTRE) + '"><source src="' + vid(CENTRE[0]) + '" type="video/mp4"></video>', h, count=1)
         h = h.replace('<div class="hero-logo">', SIDES + '\n<div class="hero-logo">', 1)
         h = h.replace('</section>', '</section>' + HERO_JS, 1)
+    if '<span aria-current="page">America’s Cup</span></nav><h1>' in h:
+        h = h.replace('</nav><h1>', '</nav><i class="segno barca" aria-hidden="true"></i><h1>', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return h
 if __name__ == "__main__":

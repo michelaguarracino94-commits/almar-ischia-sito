@@ -92,3 +92,5 @@ main .deco{animation-duration:11s}
 .boat{padding-top:clamp(24px,3vw,48px)}
 .split .deco,.boat .deco,.close .deco{z-index:4}
 @media(min-width:900px){.split .deco-spirale{top:0;left:-50px;--s:clamp(100px,9vw,130px)}}
+.segno.barca{--m:url(/img/segni/barca.svg)}
+.phead .segno.barca{--s:clamp(110px,10vw,160px);display:block;margin:0 auto 20px;color:var(--earth)}
