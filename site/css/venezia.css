@@ -112,3 +112,6 @@ html,body{overflow-x:clip}
 .split-txt{position:relative}.split-txt>.card-s{position:absolute;top:clamp(26px,3vw,46px);right:clamp(26px,3vw,46px);--s:clamp(80px,7.5vw,116px);margin:0}
 .split-txt>.card-s{color:var(--earth)}
 .split-txt>.card-s{top:calc(var(--s) * -.5)}
+/* foto intere nelle gallerie: niente tagli */
+.xa-foto img,.wall .wp img{aspect-ratio:auto!important;height:auto}
+.wall{align-items:start}

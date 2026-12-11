@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
 V = "2"
-V2 = "11"
+V2 = "12"
 V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
@@ -19,7 +19,31 @@ HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
 FONTS_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">'
 FONTS_NEW = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@300..600&display=swap">'
              '\n<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,401,501&display=swap">')
-def apply(h, p):
+M_ = "https://static.wixstatic.com/media/600071_"
+SWAPS = [  # photo fixes for the palette previews: no repeats on the same page, no low-resolution or vertical photos in wide bands
+    (M_ + '1e09839c21c24aacb6ff6c811724af08~mv2.jpg" alt="il prendisole" fetchpriority', M_ + '8de8596c22e249acb96c30e1ce26ab89~mv2.jpeg" alt="Il timone sotto il tendalino" fetchpriority'),
+    (M_ + '1e09839c21c24aacb6ff6c811724af08~mv2.jpg" alt="the sun pad" fetchpriority', M_ + '8de8596c22e249acb96c30e1ce26ab89~mv2.jpeg" alt="The helm under the canopy" fetchpriority'),
+    (M_ + '557582cecb4a44388309e799884bf1c7~mv2.jpg" alt="La chiesa del Soccorso, Forio" fetchpriority', M_ + '0d5838a374234dc6a0ec09842c5f9e18~mv2.jpg" alt="La plancetta di poppa dell’Aprea 36, davanti il mare aperto" fetchpriority'),
+    (M_ + '557582cecb4a44388309e799884bf1c7~mv2.jpg" alt="The Soccorso church, Forio" fetchpriority', M_ + '0d5838a374234dc6a0ec09842c5f9e18~mv2.jpg" alt="The stern bathing platform of the Aprea 36, open sea ahead" fetchpriority'),
+    (M_ + '3388bed303fa416aafa6b4060a1e5069~mv2.jpg" alt="Amalfi" loading', M_ + 'd92c5eb306ad4883b9d58bb234516180~mv2.jpg" alt="Amalfi" loading'),  # vertical photos for the vertical cards
+    (M_ + '44784a392bbf4ab897f13f7f06b7f471~mv2.jpg" alt="Positano" loading', M_ + '537e4c340eca4825b9718d64f55ac874~mv2.jpg" alt="Positano" loading'),
+    (M_ + '537e4c340eca4825b9718d64f55ac874~mv2.jpg" alt="Positano" fetchpriority', M_ + '3388bed303fa416aafa6b4060a1e5069~mv2.jpg" alt="Amalfi" fetchpriority'),
+    (M_ + '8c7c243211d5445080e2a785ff50b089~mv2.jpg" alt="Il Castello Aragonese, Ischia" loading="lazy" decoding="async"><figcaption', None),
+]
+SIZED = re.compile(r'(<img [^>]*?src="https://static\.wixstatic\.com/media/600071_[0-9a-f]{32}~mv2\.jpe?g)("[^>]*>)')
+def sized(m):
+    w = 2400 if "fetchpriority" in m.group(2) else 1400
+    return m.group(1) + "/v1/fit/w_%d,h_%d,q_82/f.jpg" % (w, w) + m.group(2)
+def photos(h, name):
+    for a, b in SWAPS:
+        if b and a in h: h = h.replace(a, b, 1)
+    if name in ("esperienze.html", "experiences.html"):  # the castle is already on the destinations page
+        alt = "Una casa sul mare, Ischia" if name == "esperienze.html" else "A house on the sea, Ischia"
+        h = re.sub(r'600071_8c7c243211d5445080e2a785ff50b089~mv2\.jpg" alt="[^"]*"', '600071_142e72b574d848d2a743199d1c6c39cc~mv2.jpg" alt="' + alt + '"', h, count=1)
+    h = re.sub(r'(poster="https://static\.wixstatic\.com/media/600071_[0-9a-f]{32}~mv2\.jpe?g)"', r'\1/v1/fit/w_1600,h_1600,q_80/f.jpg"', h)
+    h = h.replace("uscita-azzurra.js?v=5", "uscita-azzurra.js?v=6")
+    return SIZED.sub(sized, h)
+def apply(h, p, name=""):
     assert h.count("</head>") == 1
     h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<link rel="stylesheet" href="/css/caratteri.css?v=1">\n</head>')
     h = h.replace(FONTS_OLD, FONTS_NEW, 1)
@@ -34,11 +58,11 @@ def apply(h, p):
     if SP in h:  # spiral inside the card, in the empty corner beside the title
         h = h.replace(SP, '', 1).replace('<div class="split-txt">', '<div class="split-txt"><i class="segno spirale card-s" aria-hidden="true"></i>', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
-    return h
+    return photos(h, name)
 if __name__ == "__main__":
     for p in PALETTES:
         dst = os.path.join(HERE, "..", "site", "anteprima", p)
         os.makedirs(dst, exist_ok=True)
         for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.html")) if not x.endswith("video.html")):
-            open(os.path.join(dst, os.path.basename(f)), "w").write(apply(open(f).read(), p))
+            open(os.path.join(dst, os.path.basename(f)), "w").write(apply(open(f).read(), p, os.path.basename(f)))
         print(p, len(os.listdir(dst)), "pages")

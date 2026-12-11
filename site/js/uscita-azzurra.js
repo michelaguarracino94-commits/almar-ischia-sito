@@ -42,19 +42,23 @@ const F = {
   s1: ["769577dc331c401d8c1e7efdeaa25f11", "The beach and the little harbour, Sorrento", "La spiaggia e il porticciolo, Sorrento"],
   s2: ["41cbd116c99b4f1fb9c333bfbad25830", "A bathing pier over the sea, Sorrento", "Un pontile sul mare, Sorrento"],
   s3: ["3f367857deeb44d0b8e48eee66c1b3ef", "The cliffs of Sorrento at sunset", "Le falesie di Sorrento al tramonto"],
-  s4: ["f22de2d0cb474ab98858fb522bc41a7f", "The bathing piers below the cliffs, Sorrento", "I pontili sotto le falesie, Sorrento"]
+  s4: ["f22de2d0cb474ab98858fb522bc41a7f", "The bathing piers below the cliffs, Sorrento", "I pontili sotto le falesie, Sorrento"],
+  lh: ["ef4527307caa4e85b1d502f9da5361e7", "The lighthouse, Ventotene", "Il faro, Ventotene"],
+  ma: ["dcb00431503c4634ae7dbf2881be57d1", "The Maronti beach, Ischia", "La spiaggia dei Maronti, Ischia"],
+  tg: ["18de9cce040d455cb776c57b50831c76", "Table and galley", "Il tavolo e la cucina"],
+  bt: ["bd0fac23be01497fac62a3b4d9263abd", "Fratelli Aprea, Sorrento 36", "Fratelli Aprea, Sorrento 36"]
 };
 
 // Three photos per outing. Where there is no photo of the place yet (Ventotene), the boat fills in.
 const PHOTOS = {
   "ischia-round-the-island": ["sa", "cc", "bp"],
-  "ischia-and-procida": ["cc", "pr", "pk"],
+  "ischia-and-procida": ["cg", "pr", "pk"],
   "capri": ["ca", "fa", "fh"],
   "amalfi-and-positano": ["po", "am", "fu"],
   "sorrento": ["s3", "s1", "s4"],
-  "ventotene": ["vt", "pl", "so"],
-  "ischia-half-day": ["lo", "cg", "pl"],
-  "sant-angelo-and-ischia-ponte": ["sa", "ix", "cs"],
+  "ventotene": ["vt", "lh", "bt"],
+  "ischia-half-day": ["lo", "ck", "tg"],
+  "sant-angelo-and-ischia-ponte": ["ma", "ix", "cs"],
   "the-sunset": ["ct", "su", "so"],
   "dinner-in-procida": ["pc", "pv", "pp"]
 };
