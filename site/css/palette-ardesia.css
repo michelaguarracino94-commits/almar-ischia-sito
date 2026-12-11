@@ -1,5 +1,5 @@
 /* Ardesia: avorio, azzurro polvere, ardesia */
-:root{--sand:#fbf7ef;--sand2:#e7eef1;--sky:#d5e3e9;--earth:#557880;--earth2:#44646b;--ink:#2d393d;--muted:#66767a;--line:#d8e1e3;--deep:#4d6b73;
---paper:#fdf9f2;--frame:#5a7d86;--pat:#b8cedb;--card:#5a7d86;--card-ink:#fdf9f2;--btn:#5a7d86;--btn2:#47666e}
+:root{--sand:#fbf7ef;--sand2:#e7eef1;--sky:#d5e3e9;--earth:#4a6970;--earth2:#3e595f;--ink:#2d393d;--muted:#576568;--line:#d8e1e3;--deep:#4d6b73;
+--paper:#fdf9f2;--frame:#5a7d86;--pat:#b8cedb;--card:#5a7d86;--card-ink:#fdf9f2;--btn:#587a83;--btn2:#47666e}
 .foot{background:#3f5a61}
 .btn{background:var(--btn);border-color:var(--btn)}.btn:hover{background:var(--btn2)}

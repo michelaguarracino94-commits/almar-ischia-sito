@@ -1,7 +1,7 @@
 /* Venezia: sezioni alternate bianco / azzurro, riquadri di testo che si appoggiano alle foto, disegni in ogni sezione */
 :root{--fr-line:color-mix(in srgb,var(--paper) 78%,transparent)}
 body{background:var(--paper)}
-.btn,.split-txt .link,.fav .link,.boat-head .link{display:inline-flex;align-items:center;min-height:0;padding:12px 22px;background:var(--btn);color:#fff!important;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.btn,.split-txt .link,.fav .link,.boat-head .link{display:inline-flex;align-items:center;min-height:0;padding:12px 22px;background:var(--btn);color:var(--btn-ink,#fff)!important;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
 .split-txt .link::after,.fav .link::after,.boat-head .link::after{content:""}
 .btn:hover,.split-txt .link:hover,.fav .link:hover,.boat-head .link:hover{background:var(--btn2)}
 /* titoli di fascia: maiuscolo spaziato */
@@ -94,3 +94,18 @@ main .deco{animation-duration:11s}
 @media(min-width:900px){.split .deco-spirale{top:0;left:-50px;--s:clamp(100px,9vw,130px)}}
 .segno.barca{--m:url(/img/segni/barca.svg)}
 .phead .segno.barca{--s:clamp(110px,10vw,160px);display:block;margin:0 auto 20px;color:var(--earth)}
+/* rifinitura */
+html,body{overflow-x:clip}
+.fav-t,.fav-p,.split-txt .meta{font-weight:400;color:var(--ink)}
+.fav-p{white-space:nowrap}
+.boat{padding-bottom:clamp(48px,5vw,72px)}
+@media(max-width:899px){
+  .split .split-txt,.split.rev .split-txt{margin:-48px 16px 0!important}
+  .split.wait .split-txt,.split.rev.wait .split-txt{transform:translateY(40px)}
+  .boat-head h2::before,.boat-head h2::after{display:none}
+  .fav-p{font-size:14px}
+}
+.foot,.foot a,.foot p,.foot-k{color:var(--sand)!important;opacity:1}
+.lbl-k,.lbl-p{opacity:1}
+.lbl::after{background:color-mix(in srgb,var(--deep) 62%,transparent)}
+.foot .small{opacity:1}
