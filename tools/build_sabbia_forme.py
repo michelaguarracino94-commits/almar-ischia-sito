@@ -4,8 +4,8 @@ import os, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 DST = os.path.join(HERE, "..", "site", "anteprima", "sabbia-forme")
-A = '<link rel="stylesheet" href="/css/azzurro.css?v=7">'
-B = A + '\n<link rel="stylesheet" href="/css/sabbia-colori.css?v=2">'
+A = '<link rel="stylesheet" href="/css/azzurro.css?v=8">'
+B = A + '\n<link rel="stylesheet" href="/css/sabbia-colori.css?v=3">'
 def apply(h):
     assert h.count(A) == 1
     return h.replace(A, B)

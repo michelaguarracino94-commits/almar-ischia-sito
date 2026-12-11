@@ -38,16 +38,20 @@ const F = {
   fu: ["636aa4dc6f274e4581b12911e3dd338f", "The Furore fjord", "Il fiordo di Furore"],
   bp: ["d778a72ac5a94f98a2a96857ecded0ac", "Boats in a small harbour, Ischia", "Barche nel porticciolo, Ischia"],
   lo: ["ad578374e2b842e292e7218db9fa09c0", "Straw umbrellas by the sea, Ischia", "Ombrelloni di paglia sul mare, Ischia"],
-  cg: ["b9ece4de28b245da9c6e0d86fcc395eb", "The harbour and its yellow houses, Ischia", "Il porto e le case gialle, Ischia"]
+  cg: ["b9ece4de28b245da9c6e0d86fcc395eb", "The harbour and its yellow houses, Ischia", "Il porto e le case gialle, Ischia"],
+  s1: ["769577dc331c401d8c1e7efdeaa25f11", "The beach and the little harbour, Sorrento", "La spiaggia e il porticciolo, Sorrento"],
+  s2: ["41cbd116c99b4f1fb9c333bfbad25830", "A bathing pier over the sea, Sorrento", "Un pontile sul mare, Sorrento"],
+  s3: ["3f367857deeb44d0b8e48eee66c1b3ef", "The cliffs of Sorrento at sunset", "Le falesie di Sorrento al tramonto"],
+  s4: ["f22de2d0cb474ab98858fb522bc41a7f", "The bathing piers below the cliffs, Sorrento", "I pontili sotto le falesie, Sorrento"]
 };
 
-// Three photos per outing. Where there is no photo of the place yet (Sorrento, Ventotene), the boat fills in.
+// Three photos per outing. Where there is no photo of the place yet (Ventotene), the boat fills in.
 const PHOTOS = {
   "ischia-round-the-island": ["sa", "cc", "bp"],
   "ischia-and-procida": ["cc", "pr", "pk"],
   "capri": ["ca", "fa", "fh"],
   "amalfi-and-positano": ["po", "am", "fu"],
-  "sorrento": ["pl", "so", "su"],
+  "sorrento": ["s3", "s1", "s4"],
   "ventotene": ["vt", "pl", "so"],
   "ischia-half-day": ["lo", "cg", "pl"],
   "sant-angelo-and-ischia-ponte": ["sa", "ix", "cs"],

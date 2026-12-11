@@ -26,7 +26,7 @@ OUTINGS = [
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500'
          '&family=Jost:wght@300;400;500&display=swap">')
 CSS_AFTER = re.compile(r'(<link rel="stylesheet" href="/css/azzurro\.css\?v=\d+">)')
-EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=4">'
+EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=6">'
 
 
 def apply(h, name):
@@ -54,10 +54,18 @@ def apply(h, name):
     k = h.index("</nav>", j)
     h = h[:k] + '<p class="nav-tag">Local, <i>by local</i> · Marina di Forio</p>' + h[k:]
 
-    close = (f'<section class="lbl"><p class="lbl-k">{T("From Marina di Forio", "Da Marina di Forio")}</p>'
+    M = "https://static.wixstatic.com/media/600071_"
+    r1 = ["557582cecb4a44388309e799884bf1c7", "e8e0658eea3441dbb8245157f6858364", "6503c4bc7e79487f8f351cbbf72bc566",
+          "daddb528b5a94c509d0503526f1b348d", "f19874adaf8d41bbb50abd360c13e9f4", "636aa4dc6f274e4581b12911e3dd338f"]
+    r2 = ["ce714eed02f944c786151b26fa0f57c5", "d63acceb66444a50bfe1fffad806ca21", "537e4c340eca4825b9718d64f55ac874",
+          "9a7e1ef578df4eadb418b7c269853fca", "b168e3354b034906acdd7d9b87656453", "ad578374e2b842e292e7218db9fa09c0"]
+    row = lambda ids: "".join(f'<img src="{M}{x}~mv2.jpg/v1/fill/w_480,h_600,q_80/p.jpg" alt="" loading="lazy" decoding="async">' for x in ids * 2)
+    close = (f'<section class="lbl"><div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{row(r1)}</div>'
+             f'<div class="lbl-row r2">{row(r2)}</div></div><div class="lbl-in">'
+             f'<p class="lbl-k">{T("From Marina di Forio", "Da Marina di Forio")}</p>'
              f'<h2 class="lbl-t">Local, <i>by local</i></h2>'
              f'<p class="lbl-p">{T("Ischia and the Gulf from the sea, with people who live here.", "Ischia e il Golfo visti dal mare, con chi ci vive.")}</p>'
-             f'<a class="lbl-b" href="{cta}">{T("Plan your day", "Organizza la tua giornata")} <span aria-hidden="true">→</span></a></section>\n')
+             f'<a class="lbl-b" href="{cta}">{T("Plan your day", "Organizza la tua giornata")} <span aria-hidden="true">→</span></a></div></section>\n')
     h = h.replace('<footer class="foot">', close + '<footer class="foot">', 1)
     foot_nav = '<nav aria-label="Piè di pagina">' if it else '<nav aria-label="Footer">'
     assert foot_nav in h, name
@@ -70,7 +78,11 @@ def apply(h, name):
         for sec, sign in (('<section class="split">', "spirale"), ('<section class="boat">', "onda"), ('<section class="close">', "cavalluccio")):
             assert sec in h, (name, sec)
             h = h.replace(sec, sec + f'<i class="segno {sign} deco deco-{sign}" aria-hidden="true"></i>', 1)
-    h = h.replace('<section class="lbl">', '<section class="lbl"><i class="segno sole lbl-s" aria-hidden="true"></i>', 1)
+    # the title of the closing block rises in when it comes into view
+    js = ('<script>(()=>{const s=document.querySelector(".lbl");if(!s||!("IntersectionObserver" in window)||'
+          'matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.classList.add("wait");'
+          'new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.remove("wait");o.disconnect()}},{threshold:.35}).observe(s)})();</script>')
+    h = h.replace("</body>", js + "\n</body>", 1)
     return h
 
 

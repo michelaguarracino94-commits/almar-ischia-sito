@@ -1,3 +1,4 @@
+/* pastel, magazine palette: --deep is the soft dark for menu, closing chapter and footer */
 /* Almar · editorial layer, after azzurro.css (and sabbia-colori.css in sabbia-forme).
    Type: Cormorant Garamond for titles and the italic second voice, Jost for text.
    Palette by role, whatever the colours: paper (--sand) for reading, a soft ground (--sky / --sand2)
@@ -15,7 +16,7 @@ p{color:var(--ink)}
 .small,.ph-note{color:var(--muted)}
 
 /* the full-screen menu */
-.nav[open] nav{position:fixed;inset:0;width:auto;max-width:none;margin:0;z-index:60;background:var(--ink);border:0;box-shadow:none;
+.nav[open] nav{position:fixed;inset:0;width:auto;max-width:none;margin:0;z-index:60;background:var(--deep);border:0;box-shadow:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12vh 6vw 8vh;overflow:auto;text-align:center}
 .nav[open] nav>a{font:500 clamp(30px,3.6vw,52px)/1.12 var(--disp);color:var(--sand);padding:2px 0;background:none;text-transform:none;letter-spacing:.01em}
 .nav[open] nav>a:hover,.nav[open] nav>a[aria-current]{background:none;color:var(--sand);font-style:italic}
@@ -29,7 +30,7 @@ p{color:var(--ink)}
 .nav[open] summary{position:relative;z-index:70;color:var(--sand)}
 
 /* the closing chapter, the same on every page */
-.lbl{background:var(--ink);color:var(--sand);text-align:center;padding:clamp(80px,10vw,140px) var(--pad)}
+.lbl{background:var(--deep);color:var(--sand);text-align:center;padding:clamp(80px,10vw,140px) var(--pad)}
 .lbl-k{margin:0 0 16px;font:400 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);opacity:.8}
 .lbl-t{font:500 clamp(54px,8vw,124px)/.95 var(--disp);text-transform:uppercase;color:var(--sand);margin:0}
 .lbl-t i{color:var(--sky);text-transform:none}
@@ -84,7 +85,7 @@ p{color:var(--ink)}
 main :is(h1,h2,h3):not(.hero *):not(.phero *){color:var(--ink)!important}
 main :is(h1,h2,h3) i{color:var(--earth)}
 /* closing chapter and footer are one dark block, as in a book's last page */
-.foot{background:var(--ink);color:var(--sand);border-top:1px solid rgba(255,255,255,.12)}
+.foot{background:var(--deep);color:var(--sand);border-top:1px solid rgba(255,255,255,.12)}
 .foot .small{color:var(--sand);opacity:.75}
 /* the blur on the bar would trap the full-screen menu inside it */
 .bar{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -111,3 +112,17 @@ main :is(h1,h2,h3) i{color:var(--earth)}
 .xa-oth .segno{--s:96px}
 .lbl-s{display:block;--s:clamp(80px,8vw,120px);margin:0 auto 26px;color:var(--sky)}
 @media (max-width:700px){.deco{display:none}.hero-logo span{letter-spacing:.24em;margin-right:-.24em}}
+/* Local, by local: photographs of the places slide slowly behind the title (the one place that moves) */
+.lbl{overflow:hidden;min-height:clamp(560px,78vh,800px);display:grid;place-items:center;padding:clamp(70px,8vw,110px) var(--pad)}
+.lbl-ph{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:12px;padding:12px 0}
+.lbl-row{display:flex;gap:12px;width:max-content;height:100%;animation:lbl-move 90s linear infinite}
+.lbl-row.r2{animation-direction:reverse;animation-duration:110s}
+.lbl-row img{height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+@keyframes lbl-move{to{transform:translateX(-50%)}}
+.lbl::after{content:"";position:absolute;inset:0;z-index:1;background:color-mix(in srgb,var(--deep) 52%,transparent)}
+.lbl-in{position:relative;z-index:2}
+.lbl-t{text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.lbl-t,.lbl-k,.lbl-p,.lbl-b{transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.lbl.wait .lbl-t,.lbl.wait .lbl-k,.lbl.wait .lbl-p,.lbl.wait .lbl-b{opacity:0;transform:translateY(36px)}
+.lbl-p{transition-delay:.2s}.lbl-b{transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.lbl-row{animation:none}}

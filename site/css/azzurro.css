@@ -1,7 +1,7 @@
 /* Almar · azzurro: ivory paper, cobalt ink, butter and powder-blue grounds, hand-drawn signs.
    Loaded after sabbia.css; it only re-tunes tokens and adds the signs. */
 :root{
-  --sand:#f8f4ea;--sand2:#f1e7cb;--sky:#d6e7ef;--earth:#2459a6;--earth2:#1b4686;--ink:#22324a;--muted:#4f5e77;--line:#c6d2e0;
+  --sand:#f5f0e8;--sand2:#efe5cf;--sky:#dce6ec;--earth:#5e7891;--earth2:#4a6178;--ink:#2f2d2b;--muted:#6e6a64;--line:#ddd5c8;--deep:#46515b;
   --disp:"Marcellus","Libre Caslon Display",Georgia,serif;--script:"Pinyon Script","Libre Caslon Text",cursive;
 }
 ::selection{background:var(--earth);color:var(--sand)}
