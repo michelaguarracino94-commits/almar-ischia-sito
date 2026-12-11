@@ -26,7 +26,7 @@ OUTINGS = [
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500'
          '&family=Jost:wght@300;400;500&display=swap">')
 CSS_AFTER = re.compile(r'(<link rel="stylesheet" href="/css/azzurro\.css\?v=\d+">)')
-EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=7">'
+EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=8">'
 
 
 def apply(h, name):

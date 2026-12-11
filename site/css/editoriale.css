@@ -130,3 +130,5 @@ main :is(h1,h2,h3) i{color:var(--earth)}
 .lbl{min-height:clamp(420px,58vh,600px)}
 .lbl-ph{grid-template-rows:1fr}
 .lbl-row{animation-duration:140s}
+/* a band of page colour between the photographs and the footer */
+.foot{border-top:clamp(18px,2.4vw,32px) solid var(--sand)}
