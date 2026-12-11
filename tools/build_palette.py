@@ -5,13 +5,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
 PALETTES = ["ardesia", "cipria", "acqua"]
 V = "1"
-M = "https://static.wixstatic.com/media/600071_"
-SIDES = ('<img class="hero-side l" src="' + M + 'e8e0658eea3441dbb8245157f6858364~mv2.jpg/v1/fill/w_700,h_1100,q_80/citara.jpg" alt="" aria-hidden="true">'
-         '<img class="hero-side r" src="' + M + '6503c4bc7e79487f8f351cbbf72bc566~mv2.jpg/v1/fill/w_700,h_1100,q_80/cartaromana.jpg" alt="" aria-hidden="true">')
+V2 = "2"
+V_ = "https://video.wixstatic.com/video/600071_"
+def vid(i): return V_ + i + "/720p/mp4/file.mp4"
+# boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
+CENTRE = ["822543a2184949d8b04ef7e83958833b", "3c138e336c45498681b1ae01aeb95dee", "6fe7775adab741ccad05b719232bd6d6", "9922cfa0e3b1402884e1adb6dc64657e"]
+SIDES = ('<video class="hero-side l" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="' + vid("196c0279cbd3469da652a9525498aee0") + '" type="video/mp4"></video>'
+         '<video class="hero-side r" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="' + vid("74ae797cd12f4ca7ac1f2cce9150eee3") + '" type="video/mp4"></video>')
+HERO_JS = ('<script>(()=>{const v=document.querySelector(".hero-v");if(!v)return;const all=[...document.querySelectorAll(".hero video")];'
+           'if(matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>{x.removeAttribute("autoplay");x.pause()});return}'
+           'const c=v.dataset.clips.split(" ");let i=0;v.addEventListener("ended",()=>{i=(i+1)%c.length;v.src=c[i];v.play().catch(()=>{})})})();</script>')
+HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
 def apply(h, p):
     assert h.count("</head>") == 1
-    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V}">\n</head>')
-    h = h.replace('<div class="hero-logo">', SIDES + '\n<div class="hero-logo">', 1)
+    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n</head>')
+    if '<div class="hero-logo">' in h:
+        h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted playsinline preload="auto" poster="' + m.group(1) + '" aria-label="' + m.group(2)
+                         + '" data-clips="' + " ".join(vid(x) for x in CENTRE) + '"><source src="' + vid(CENTRE[0]) + '" type="video/mp4"></video>', h, count=1)
+        h = h.replace('<div class="hero-logo">', SIDES + '\n<div class="hero-logo">', 1)
+        h = h.replace('</section>', '</section>' + HERO_JS, 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return h
 if __name__ == "__main__":

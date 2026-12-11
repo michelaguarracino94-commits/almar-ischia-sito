@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/azzurro.css?v=8">
 <link rel="stylesheet" href="/css/editoriale.css?v=10">
 <link rel="stylesheet" href="/css/palette-cipria.css?v=1">
-<link rel="stylesheet" href="/css/venezia.css?v=1">
+<link rel="stylesheet" href="/css/venezia.css?v=2">
 </head>
 <body class="p-home" data-lang="it">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -27,12 +27,12 @@
 <a class="rail-r" href="esperienze.html"><span class="rail-c" aria-hidden="true">→</span><span class="rail-t">Organizza la tua giornata</span></a>
 <main id="main">
 <section class="hero">
-<img src="https://static.wixstatic.com/media/600071_0d5838a374234dc6a0ec09842c5f9e18~mv2.jpg" alt="La plancetta di poppa dell’Aprea 36, davanti il mare aperto" fetchpriority="high">
-<img class="hero-side l" src="https://static.wixstatic.com/media/600071_e8e0658eea3441dbb8245157f6858364~mv2.jpg/v1/fill/w_700,h_1100,q_80/citara.jpg" alt="" aria-hidden="true"><img class="hero-side r" src="https://static.wixstatic.com/media/600071_6503c4bc7e79487f8f351cbbf72bc566~mv2.jpg/v1/fill/w_700,h_1100,q_80/cartaromana.jpg" alt="" aria-hidden="true">
+<video class="hero-v" autoplay muted playsinline preload="auto" poster="https://static.wixstatic.com/media/600071_0d5838a374234dc6a0ec09842c5f9e18~mv2.jpg" aria-label="La plancetta di poppa dell’Aprea 36, davanti il mare aperto" data-clips="https://video.wixstatic.com/video/600071_822543a2184949d8b04ef7e83958833b/720p/mp4/file.mp4 https://video.wixstatic.com/video/600071_3c138e336c45498681b1ae01aeb95dee/720p/mp4/file.mp4 https://video.wixstatic.com/video/600071_6fe7775adab741ccad05b719232bd6d6/720p/mp4/file.mp4 https://video.wixstatic.com/video/600071_9922cfa0e3b1402884e1adb6dc64657e/720p/mp4/file.mp4"><source src="https://video.wixstatic.com/video/600071_822543a2184949d8b04ef7e83958833b/720p/mp4/file.mp4" type="video/mp4"></video>
+<video class="hero-side l" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://video.wixstatic.com/video/600071_196c0279cbd3469da652a9525498aee0/720p/mp4/file.mp4" type="video/mp4"></video><video class="hero-side r" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://video.wixstatic.com/video/600071_74ae797cd12f4ca7ac1f2cce9150eee3/720p/mp4/file.mp4" type="video/mp4"></video>
 <div class="hero-logo"><i class="segno sole" aria-hidden="true"></i><span>Almar</span><small>Ischia</small></div>
 <h1>Il Golfo di Napoli,<br><span class="script">dal mare</span></h1>
 <p class="where">Marina di Forio · Ischia</p>
-</section>
+</section><script>(()=>{const v=document.querySelector(".hero-v");if(!v)return;const all=[...document.querySelectorAll(".hero video")];if(matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>{x.removeAttribute("autoplay");x.pause()});return}const c=v.dataset.clips.split(" ");let i=0;v.addEventListener("ended",()=>{i=(i+1)%c.length;v.src=c[i];v.play().catch(()=>{})})})();</script>
 <section class="fav">
 <h2>Le più amate</h2>
 <ul><li><a href="esperienza.html?slug=ischia-and-procida"><i class="segno onde" aria-hidden="true"></i><span class="fav-n">Ischia e Procida</span><span class="fav-t">due isole</span><span class="fav-p">da 1.700 € a barca</span></a></li><li><a href="esperienza.html?slug=capri"><i class="segno conchiglia" aria-hidden="true"></i><span class="fav-n">Capri</span><span class="fav-t">08:30–17:30</span><span class="fav-p">da 1.950 € a barca</span></a></li><li><a href="esperienza.html?slug=amalfi-and-positano"><i class="segno limoni" aria-hidden="true"></i><span class="fav-n">Amalfi e Positano</span><span class="fav-t">08:30–17:30</span><span class="fav-p">da 2.300 € a barca</span></a></li><li><a href="esperienza.html?slug=the-sunset"><i class="segno sole" aria-hidden="true"></i><span class="fav-n">Il tramonto</span><span class="fav-t">circa 18:00–21:00</span><span class="fav-p">da 400 € a barca</span></a></li></ul>
