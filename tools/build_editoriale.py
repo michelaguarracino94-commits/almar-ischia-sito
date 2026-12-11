@@ -26,7 +26,7 @@ OUTINGS = [
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500'
          '&family=Jost:wght@300;400;500&display=swap">')
 CSS_AFTER = re.compile(r'(<link rel="stylesheet" href="/css/azzurro\.css\?v=\d+">)')
-EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=3">'
+EDIT = '<link rel="stylesheet" href="/css/editoriale.css?v=4">'
 
 
 def apply(h, name):
@@ -62,6 +62,15 @@ def apply(h, name):
     foot_nav = '<nav aria-label="Piè di pagina">' if it else '<nav aria-label="Footer">'
     assert foot_nav in h, name
     h = h.replace(foot_nav, f'<p class="foot-k">{T("Explore the site", "Naviga sul sito")}</p>' + foot_nav, 1)
+    if name in ("index.html", "it.html"):
+        logo = ('<div class="hero-logo"><i class="segno sole" aria-hidden="true"></i>'
+                '<span>Almar</span><small>Ischia</small></div>')
+        h = re.sub(r'(<section class="hero">\n<img [^>]*>)', lambda m: m.group(1) + "\n" + logo, h, count=1)
+        assert 'class="hero-logo"' in h, name
+        for sec, sign in (('<section class="split">', "spirale"), ('<section class="boat">', "onda"), ('<section class="close">', "cavalluccio")):
+            assert sec in h, (name, sec)
+            h = h.replace(sec, sec + f'<i class="segno {sign} deco deco-{sign}" aria-hidden="true"></i>', 1)
+    h = h.replace('<section class="lbl">', '<section class="lbl"><i class="segno sole lbl-s" aria-hidden="true"></i>', 1)
     return h
 
 
