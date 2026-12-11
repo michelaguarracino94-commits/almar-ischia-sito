@@ -1,0 +1,6 @@
+/* Caratteri scelti da Michela: Bebas Neue per i titoli, Gambetta per corsivi e citazioni, Figtree per i testi */
+:root{--disp:"Bebas Neue",Impact,sans-serif;--serif:"Gambetta",Georgia,serif;--script:"Gambetta",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+body{font-weight:400}
+h1,h2,h3,.fav-n,.hero-logo span,.foot-word,.logo span,.nav[open] nav>a{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:.04em!important;line-height:.95}
+h1 i,h2 i,h3 i,h1 .script,.hero h1 .script,.lbl-t i{font-family:var(--serif)!important;font-style:italic;text-transform:none;letter-spacing:0!important}
+.hero-logo span,.foot-word{letter-spacing:.16em!important;margin-right:-.16em}

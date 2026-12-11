@@ -16,9 +16,13 @@ HERO_JS = ('<script>(()=>{const v=document.querySelector(".hero-v");if(!v)return
            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>{x.removeAttribute("autoplay");x.pause()});return}'
            'const c=v.dataset.clips.split(" ");let i=0;v.addEventListener("ended",()=>{i=(i+1)%c.length;v.src=c[i];v.play().catch(()=>{})})})();</script>')
 HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
+FONTS_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">'
+FONTS_NEW = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@300..600&display=swap">'
+             '\n<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,401,501&display=swap">')
 def apply(h, p):
     assert h.count("</head>") == 1
-    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<script src="/js/font-prova.js?v=1"></script>\n</head>')
+    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<link rel="stylesheet" href="/css/caratteri.css?v=1">\n</head>')
+    h = h.replace(FONTS_OLD, FONTS_NEW, 1)
     if '<div class="hero-logo">' in h:
         h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted playsinline preload="auto" poster="' + m.group(1) + '" aria-label="' + m.group(2)
                          + '" data-clips="' + " ".join(vid(x) for x in CENTRE) + '"><source src="' + vid(CENTRE[0]) + '" type="video/mp4"></video>', h, count=1)
