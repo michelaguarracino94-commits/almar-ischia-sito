@@ -18,7 +18,7 @@ HERO_JS = ('<script>(()=>{const v=document.querySelector(".hero-v");if(!v)return
 HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
 def apply(h, p):
     assert h.count("</head>") == 1
-    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n</head>')
+    h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<script src="/js/font-prova.js?v=1"></script>\n</head>')
     if '<div class="hero-logo">' in h:
         h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted playsinline preload="auto" poster="' + m.group(1) + '" aria-label="' + m.group(2)
                          + '" data-clips="' + " ".join(vid(x) for x in CENTRE) + '"><source src="' + vid(CENTRE[0]) + '" type="video/mp4"></video>', h, count=1)
