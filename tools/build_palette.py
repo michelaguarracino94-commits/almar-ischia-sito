@@ -11,10 +11,11 @@ V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
 CENTRE = ["822543a2184949d8b04ef7e83958833b", "3c138e336c45498681b1ae01aeb95dee", "6fe7775adab741ccad05b719232bd6d6", "9922cfa0e3b1402884e1adb6dc64657e"]
-SIDES = ('<video class="hero-side l" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="' + vid("196c0279cbd3469da652a9525498aee0") + '" type="video/mp4"></video>'
-         '<video class="hero-side r" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="' + vid("74ae797cd12f4ca7ac1f2cce9150eee3") + '" type="video/mp4"></video>')
+SIDES = ('<video class="hero-side l" muted loop playsinline preload="none" aria-hidden="true"><source src="' + vid("196c0279cbd3469da652a9525498aee0") + '" type="video/mp4"></video>'
+         '<video class="hero-side r" muted loop playsinline preload="none" aria-hidden="true"><source src="' + vid("74ae797cd12f4ca7ac1f2cce9150eee3") + '" type="video/mp4"></video>')
 HERO_JS = ('<script>(()=>{const v=document.querySelector(".hero-v");if(!v)return;const all=[...document.querySelectorAll(".hero video")];'
            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>{x.removeAttribute("autoplay");x.pause()});return}'
+           'document.querySelectorAll(".hero-side").forEach(x=>{if(getComputedStyle(x).display!=="none"){x.preload="auto";x.play().catch(()=>{})}});'
            'const c=v.dataset.clips.split(" ");let i=0;v.addEventListener("ended",()=>{i=(i+1)%c.length;v.src=c[i];v.play().catch(()=>{})})})();</script>')
 HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
 FONTS_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">'
@@ -83,7 +84,7 @@ def apply(h, p, name=""):
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=7">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=8">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":

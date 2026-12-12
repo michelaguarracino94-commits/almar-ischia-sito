@@ -99,3 +99,10 @@ main .sec{padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
 }
 /* gallerie: righe più basse, centrate */
 .wall{justify-content:center}
+
+/* audit: comandi comodi da toccare e testi minimi leggibili */
+a[hreflang]{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px}
+.foot nav a{padding-top:5px;padding-bottom:5px}
+.xa-head .label,.book .label,#xp .label{font-size:13px}
+#xp .link,.book .link{font-size:13px}
+.book small,#xp small{font-size:13px}
