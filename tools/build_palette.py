@@ -53,6 +53,12 @@ FIXES = [
     ("Organizza la tua giornata", "Prenota una giornata"), ("Plan your day", "Book a day"),
     ("/js/experience.js?v=2", "/js/experience-uscita.js?v=2"),
 ]
+DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
+        "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
+WALL_JS = ('<script>document.querySelectorAll(".wall").forEach(w=>{const ps=[...w.querySelectorAll(":scope>.wp")],n=ps.length,'
+           'per=innerWidth<700?2:(n==4?2:3);ps.forEach((p,k)=>{if(k%per==per-1&&k<n-1)p.after(Object.assign(document.createElement("i"),{className:"wall-br"}));'
+           'const i=p.querySelector("img"),f=()=>{p.style.flex=(i.naturalWidth/i.naturalHeight).toFixed(3)+" 1 0"};'
+           'i.complete&&i.naturalWidth?f():i.addEventListener("load",f)})})</script>')
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
@@ -73,7 +79,11 @@ def apply(h, p, name=""):
     for a, b in FIXES:
         h = h.replace(a, b)
     h = re.sub(r'<span class="fav-p">[^<]*</span>', '', h)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=2">', 1)
+    if name in DRAW and '<section class="plede"><i class="segno' not in h:
+        h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
+    if 'class="wall"' in h:
+        h = h.replace("</body>", WALL_JS + "\n</body>", 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=4">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":

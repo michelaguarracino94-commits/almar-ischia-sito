@@ -49,3 +49,28 @@
   #xp .desc{order:4}
   #xp>*:not(.xp-text):not(.book){order:5}
 }
+
+/* niente fascia bianca tra «Local, by local» e il piè di pagina */
+.foot{border-top:0}
+
+/* disegni nuovi, tutti dal foglio di Almar */
+.segno.salvagente{--m:url(/img/segni/salvagente.svg)}.segno.ostrica{--m:url(/img/segni/ostrica.svg)}
+.segno.anemone{--m:url(/img/segni/anemone.svg)}.segno.conchiglietta{--m:url(/img/segni/conchiglietta.svg)}
+
+/* briciole di pane sopra le foto: bianche, leggibili */
+.phero .crumb,.phero .crumb a{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* gallerie: foto intere, stessa altezza per riga, nessun buco */
+.wall{display:flex!important;flex-wrap:wrap;gap:clamp(10px,1.2vw,18px);align-items:flex-start}
+.wall::after{display:none}.wall-br{flex-basis:100%;height:0}
+.wall>.wp{flex:1 1 260px;min-width:0;margin:0;transform:none!important}
+.wall .wp img{width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain}
+
+/* «In carta» e «Ischia in barca»: disegno sopra il nome, tutto centrato come nella carta del mare */
+.minicard li a{justify-items:center;text-align:center}
+.minicard li a .segno{--s:40px;margin:0 auto 6px;color:var(--earth)}
+.minicard .dn{font:400 clamp(19px,1.6vw,22px)/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em}
+
+/* carta del mare: più leggibile sugli schermi grandi */
+.cm-l{font-size:18px}.cm-t{font-size:15px}
+@media(min-width:1400px){.cm-cols{max-width:1200px}}
