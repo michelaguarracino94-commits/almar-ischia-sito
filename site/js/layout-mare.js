@@ -40,26 +40,24 @@ const cur = (k) => (k === page || (page === "experience" && k === "experiences")
 
 const head = document.getElementById("head");
 if (head) {
-  head.classList.add("site-head");
-  if (b.dataset.head === "solid") head.classList.add("solid");
+  head.className = "sh";
+  const A = (k, txt, cls) => '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + p(k) + '"' + cur(k) + ">" + txt + "</a>";
   head.innerHTML =
-    '<div class="bar"><a class="brand" href="' + p("home") + '" aria-label="Almar Ischia"><b>ALMAR</b><small>ISCHIA · FORIO</small></a>' +
-    '<nav id="site-nav" aria-label="Main">' +
-    '<a href="' + p("experiences") + '"' + cur("experiences") + ">" + t.exp + "</a>" +
-    '<a href="' + p("fleet") + '"' + cur("fleet") + ">" + t.fleet + "</a>" +
-    '<a href="' + p("journal") + '"' + cur("journal") + ">" + t.dest + "</a>" +
-    '<a href="' + p("cup") + '"' + cur("cup") + ">" + t.cup + "</a>" +
-    '<a href="' + p("about") + '"' + cur("about") + ">" + t.about + "</a>" +
-    '<a class="lang" href="' + other + '" hreflang="' + (i ? "en" : "it") + '" lang="' + (i ? "en" : "it") + '">' + t.other + "</a>" +
-    '<button class="menu-toggle close" type="button" aria-label="' + t.close + '"><span aria-hidden="true"></span></button>' +
-    "</nav>" +
-    '<button class="menu-toggle open" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="' + t.menu + '"><span aria-hidden="true"></span></button></div>';
-  const nav = head.querySelector("nav"), openBtn = head.querySelector(".open"), closeBtn = head.querySelector(".close");
-  const set = (on) => { nav.classList.toggle("open", on); openBtn.setAttribute("aria-expanded", on ? "true" : "false"); };
-  openBtn.addEventListener("click", () => set(true));
-  closeBtn.addEventListener("click", () => { set(false); openBtn.focus(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); openBtn.focus(); } });
+    '<nav id="site-nav" aria-label="Main">' + A("experiences", t.exp) + A("fleet", t.fleet) + A("journal", t.dest) + A("cup", t.cup, "m") + A("about", t.about, "m") +
+    '<a class="nav-cta m" href="' + p("experiences") + '">' + t.reserve + "</a></nav>" +
+    '<a class="brand" href="' + p("home") + '" aria-label="Almar Ischia"><b>ALMAR</b><small>ISCHIA</small></a>' +
+    '<div class="tools">' + A("cup", t.cup, "d") + A("about", t.about, "d") +
+    '<a href="' + other + '" hreflang="' + (i ? "en" : "it") + '" lang="' + (i ? "en" : "it") + '">' + t.other + "</a>" +
+    '<a class="btn" href="' + p("experiences") + '">' + t.reserve + "</a></div>" +
+    '<button class="sh-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="' + t.menu + '"><span class="sh-bars" aria-hidden="true"></span></button>';
+  const nav = head.querySelector("nav"), btn = head.querySelector(".sh-toggle");
+  const set = (on) => { nav.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+  btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+  addEventListener("resize", () => { if (innerWidth > 980) set(false); });
 }
+// Pages that do not link the shared stylesheet themselves (the previews) get it here.
+if (!document.querySelector('link[href*="refine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/refine.css?v=2"; document.head.appendChild(l); }
 
 // The Gulf, as depth lines only: the quiet signature of the footer.
 export function contours(svg, vb, ground, line, landFill, edge) {
