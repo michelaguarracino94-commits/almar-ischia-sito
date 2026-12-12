@@ -71,7 +71,7 @@ FIXES = [
     ("[Lingue parlate a bordo: da confermare]", "Sì: a bordo si parla italiano e inglese."),
     ("[Languages spoken on board: to confirm]", "Yes: we speak Italian and English on board."),
     ('<p class="foot-word">Almar</p>', '<p class="foot-word">Almar</p>\n<p class="foot-sea">Can’t wait to <i>sea</i> you</p>'),
-    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=6"),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=7"),
 ]
 DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
         "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
@@ -172,6 +172,10 @@ ROUND3 = [
     ("imbarco a Marina di Forio o al molo del tuo hotel", "imbarco a Marina di Forio o al molo del tuo hotel, anche nel Golfo"),
     ("boarding at Marina di Forio or your hotel’s jetty", "boarding at Marina di Forio or your hotel’s jetty, anywhere in the Gulf"),
     ('<p class="cm-always-n">Il pranzo lo scegli tu:', '<p class="cm-always-n">Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo. Il pranzo lo scegli tu:'),
+    ("<p>Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette.", "<p>Fino a 10 ospiti, un solo gruppo alla volta. Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette."),
+    ("<p>Below deck, a cabin with a double berth, the galley and the dinette.", "<p>Up to 10 guests, one party at a time. Below deck, a cabin with a double berth, the galley and the dinette."),
+    ("Skipper a bordo, un solo gruppo alla volta.</p>", "Skipper a bordo, un solo gruppo alla volta, fino a 10 persone.</p>"),
+    ("Skipper on board, one group at a time.</p>", "Skipper on board, one group at a time, up to 10 people.</p>"),
     ('<p class="cm-always-n">Lunch is your choice:', '<p class="cm-always-n">Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf. Lunch is your choice:'),
 ]
 def new_direction(h, name):

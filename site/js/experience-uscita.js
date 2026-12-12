@@ -12,7 +12,7 @@ const lang = document.body.dataset.lang === "it" ? "it" : "en";
 const locale = lang === "it" ? "it-IT" : "en-GB";
 const L = lang === "it" ? {
   loading: "Carico l’uscita…", missing: "Questa uscita non è in carta.", back: "Torna alle esperienze", error: "La pagina non si è caricata. Ricarica, o scrivici su WhatsApp.",
-  notes: "Note di bordo", incl: "A bordo è incluso", excl: "Non incluso", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o il molo del tuo hotel, a Ischia e in tutto il Golfo", boat: "Barca intera", vat: "IVA inclusa",
+  notes: "Note di bordo", incl: "A bordo è incluso", excl: "Non incluso", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o il molo del tuo hotel, a Ischia e in tutto il Golfo", boat: "Barca intera", vat: "IVA inclusa", guests: "Ospiti", guestsV: "Fino a 10, un solo gruppo alla volta",
   pick: "Scegli il giorno", hour: "Partenza", none: "Nessuna partenza libera in questa settimana.", next: "Prima data libera", prev: "Settimana precedente", nextW: "Settimana successiva",
   details: "I tuoi dati", book: "Prenota", request: "Invia la richiesta", sending: "Invio…",
   doneReq: "Richiesta inviata", doneReqP: "La richiesta è arrivata. Ti rispondiamo per confermare la data.",
@@ -20,7 +20,7 @@ const L = lang === "it" ? {
   ask: "Chiedi su WhatsApp", lunch: "Il pranzo, scegli tu", lunchPick: "Come pranzate?", msg: "Messaggio (facoltativo)", lunchNeed: "Scegli come pranzare per inviare la richiesta."
 } : {
   loading: "Loading the trip…", missing: "This trip isn’t on the menu.", back: "Back to experiences", error: "The page didn’t load. Refresh, or write to us on WhatsApp.",
-  notes: "Notes on board", incl: "Included on board", excl: "Not included", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty, on Ischia and across the Gulf", boat: "Whole boat", vat: "VAT included",
+  notes: "Notes on board", incl: "Included on board", excl: "Not included", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty, on Ischia and across the Gulf", boat: "Whole boat", vat: "VAT included", guests: "Guests", guestsV: "Up to 10, one party at a time",
   pick: "Choose the day", hour: "Departure", none: "No free departures this week.", next: "First free date", prev: "Previous week", nextW: "Next week",
   details: "Your details", book: "Book", request: "Send the request", sending: "Sending…",
   doneReq: "Request sent", doneReqP: "Your request has reached us. We’ll reply to confirm the date.",
@@ -179,6 +179,7 @@ async function main() {
     '<dl class="facts">' +
     (duration(service, lang) ? "<div><dt>" + (slug.indexOf("transfer-") === 0 ? L.cross : L.time) + "</dt><dd>" + esc(duration(service, lang)) + "</dd></div>" : "") +
     (slug !== "your-own-day" ? "<div><dt>" + L.board + "</dt><dd>" + esc(L.boardV) + "</dd></div>" : "") +
+    "<div><dt>" + L.guests + "</dt><dd>" + esc(L.guestsV) + "</dd></div>" +
     (price(service, lang) && slug.indexOf("transfer-") !== 0 && slug !== "your-own-day" ? '<div class="fact-price"><dt>' + L.boat + "</dt><dd>" + esc(price(service, lang)) + (/\d/.test(price(service, lang)) ? " · " + L.vat : "") + "</dd></div>" : "") +
     "</dl>" +
     inc.html +
