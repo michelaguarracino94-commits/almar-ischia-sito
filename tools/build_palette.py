@@ -3,7 +3,7 @@ Colours plus the Venice-style layout (venezia.css): alternating white/sky sectio
 import os, glob, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
-PALETTES = ["ardesia", "cipria", "acqua", "mare", "retro", "riviera", "corallo", "scoglio", "avorio", "navy", "ghiaccio", "oceano"]
+PALETTES = ["ardesia", "cipria", "acqua", "mare", "retro", "riviera", "corallo", "scoglio", "avorio", "navy", "ghiaccio", "oceano", "capri"]
 V = "2"
 V2 = "16"
 V_ = "https://video.wixstatic.com/video/600071_"
