@@ -106,3 +106,7 @@ a[hreflang]{display:inline-flex;align-items:center;justify-content:center;min-wi
 .xa-head .label,.book .label,#xp .label{font-size:13px}
 #xp .link,.book .link{font-size:13px}
 .book small,#xp small{font-size:13px}
+
+/* testi 12 dicembre: «Can't wait to sea you» nel piè di pagina; Chi siamo senza il riquadro «For dreamers» */
+.foot-sea{font:italic 400 clamp(20px,2vw,28px)/1.25 var(--serif);margin:-6px 0 26px;text-transform:none;letter-spacing:0}
+.facts3:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}

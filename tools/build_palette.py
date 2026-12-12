@@ -52,7 +52,26 @@ FIXES = [
     ("Lunch on board €200 per boat · ashore the bill is the guests’", "On board or ashore: the details are on each outing"),
     (">Scegli la data<", ">Prenota questa giornata<"), (">Choose the date<", ">Book this day<"),
     ("Organizza la tua giornata", "Prenota una giornata"), ("Plan your day", "Book a day"),
-    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=2"),
+    # 12 December text review (Michela's answers in the review doc)
+    ("circa 18:00–21:00", "18:30–21:30"), ("about 18:00–21:00", "18:30–21:30"),
+    (">Il lato ovest<", ">Il giro completo, due bagni<"), (">The west side<", ">The full round, two swims<"),
+    ("il lato ovest dell’isola, due bagni", "il giro completo dell’isola, due bagni"),
+    ("the west side of the island, two swims", "the full round of the island, two swims"),
+    ("<div><dt>Lunghezza</dt><dd>[—]</dd></div><div><dt>Motori</dt><dd>[—]</dd></div><div><dt>Velocità di crociera</dt><dd>[—]</dd></div><div><dt>Bagno, doccia</dt><dd>[da confermare]</dd></div>",
+     "<div><dt>Lunghezza</dt><dd>10,9 m (36 piedi)</dd></div>"),
+    ("<div><dt>Length</dt><dd>[—]</dd></div><div><dt>Engines</dt><dd>[—]</dd></div><div><dt>Cruising speed</dt><dd>[—]</dd></div><div><dt>Toilet, shower</dt><dd>[to confirm]</dd></div>",
+     "<div><dt>Length</dt><dd>10.9 m (36 ft)</dd></div>"),
+    ('<p class="ph-note">[Due o tre righe su com’è passarci una giornata, scritte a partire dalla barca vera, non dalla scheda tecnica]</p>',
+     '<p class="lead">Un gozzo sorrentino fatto per stare in mare tutto il giorno: l’ombra del tendalino sul pozzetto, il prendisole a prua e la plancetta per scendere in acqua direttamente da poppa.</p>'),
+    ('<p class="ph-note">[Two or three lines on what a day on board is like, written from the real boat, not from a spec sheet]</p>',
+     '<p class="lead">A Sorrento gozzo built for whole days at sea: shade under the canopy in the cockpit, the sun pad at the bow, and the bathing platform to slip into the water straight from the stern.</p>'),
+    ('<div><p class="kick">For dreamers</p><p class="ph-note">[Cosa vuol dire “for dreamers” per Almar: un paragrafo, con parole tue]</p></div>', ""),
+    ('<div><p class="kick">For dreamers</p><p class="ph-note">[What “for dreamers” means for Almar: one paragraph, in your words]</p></div>', ""),
+    ("parla [lingue]", "parla italiano e inglese"), ("speaks [languages]", "speaks Italian and English"),
+    ("[Lingue parlate a bordo: da confermare]", "Sì: a bordo si parla italiano e inglese."),
+    ("[Languages spoken on board: to confirm]", "Yes: we speak Italian and English on board."),
+    ('<p class="foot-word">Almar</p>', '<p class="foot-word">Almar</p>\n<p class="foot-sea">Can’t wait to <i>sea</i> you</p>'),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=3"),
 ]
 DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
         "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
@@ -84,7 +103,7 @@ def apply(h, p, name=""):
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=8">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=9">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":

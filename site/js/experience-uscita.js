@@ -66,6 +66,57 @@ function mapHTML(slug) {
   return '<figure class="route"><p class="label">' + (lang === "it" ? "Il percorso" : "The route") + "</p>" + svg + legendHTML(slug) + '<figcaption class="note">' + esc(cap) + "</figcaption></figure>";
 }
 
+
+// Preview only: Michela's text review of 12 December 2026, applied on top of the Bookings/it.js texts
+// (the live site keeps its texts until she approves them for publication).
+const REWORK = {
+  "amalfi-and-positano": {
+    it: { name: "Amalfi e Positano", first: "La più lunga: il Golfo alle prime luci, poi la Costiera vista come va vista, dal mare. I bagni lungo la costa e davanti ad Amalfi e Positano, il fiordo di Furore al ritorno.",
+          swap: [["Dove sbarcare lo scegli tu.", "Se vuoi del tempo libero ad Amalfi o a Positano, lo sbarco non è compreso nel prezzo."]] },
+    en: { name: "Amalfi and Positano", first: "The long one: across the gulf at first light, then the coast seen the way it was meant to be seen. Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.",
+          swap: [["Where to land is yours to choose.", "If you’d like time ashore in Amalfi or Positano, landing is not included in the price."]] }
+  },
+  "ischia-and-procida": {
+    it: { first: "Due isole in una giornata: il giro completo di Ischia, poi la breve traversata fino a Procida e un bagno davanti alla Corricella." },
+    en: { first: "Two islands in one day: the full round of Ischia, then the short crossing to Procida and a swim off the Corricella." }
+  },
+  "ischia-half-day": {
+    it: { first: "Il giro completo dell’isola, come nella giornata intera, con meno soste: due bagni invece di quattro. Abbastanza breve da stare intorno a un pranzo a terra.", drop: ["Stesso percorso al mattino"] },
+    en: { first: "The full round of the island, as on the full day, with fewer stops: two swims instead of four. Short enough to fit around lunch ashore.", drop: ["Same route in the morning"] }
+  },
+  "sant-angelo-and-ischia-ponte": {
+    it: { swap: [["Disponibile ad aprile, maggio, ottobre e novembre. ", ""], ["Disponibile ad aprile, maggio, ottobre e novembre.", ""]] },
+    en: { swap: [["Available in April, May, October and November. ", ""], ["Available in April, May, October and November.", ""]] }
+  },
+  "the-sunset": {
+    it: { tag: "3 ore · partenza alle 18:30", drop: ["La partenza segue il tramonto"] },
+    en: { tag: "3 hours · out at 18:30", drop: ["Departure follows the sunset"] }
+  },
+  "dinner-in-procida": {
+    it: { swap: [["[Orario di rientro — da confermare]", "Rientro a fine cena, entro le 23:00; ore in più su richiesta."]] },
+    en: { swap: [["[Return time — to confirm]", "Back when dinner is over, by 23:00; extra hours on request."]] }
+  }
+};
+// Every outing: no seasonal price list (the "from" price is in the facts above), no second lunch paragraph
+// where the lunch box already explains it, no boarding line (it is in the facts).
+const DROP_ALL = ["Prezzo della barca", "Price for the boat", "Imbarco:", "Boarding:"];
+const DROP_LUNCH = ["Il pranzo, scegli tu", "Lunch, your choice"];
+function rework(t, slug, lang, hasLunchBox) {
+  const r = (REWORK[slug] || {})[lang] || {};
+  const out = Object.assign({}, t);
+  if (r.name) out.name = r.name;
+  if (r.tag) out.tag = r.tag;
+  let paras = (t.desc || "").match(/<p>[\s\S]*?<\/p>/g) || [];
+  const plain = (p) => p.replace(/<[^>]+>/g, "");
+  const drop = DROP_ALL.concat(hasLunchBox ? DROP_LUNCH : [], r.drop || []);
+  paras = paras.filter((p) => !drop.some((d) => plain(p).trim().indexOf(d) === 0));
+  if (r.first && paras.length) paras[0] = "<p>" + r.first + "</p>";
+  let desc = paras.join("");
+  for (const [a, b] of r.swap || []) desc = desc.split(a).join(b);
+  out.desc = desc.replace(/<p>\s*<\/p>/g, "");
+  return out;
+}
+
 async function main() {
   if (!slug) { root.innerHTML = '<p class="state">' + esc(L.missing) + ' <a href="' + LIST + '">' + esc(L.back) + "</a></p>"; return; }
   let service;
@@ -73,7 +124,7 @@ async function main() {
   catch (e) { root.innerHTML = '<p class="state">' + esc(L.error) + "</p>"; return; }
   if (!service) { root.innerHTML = '<p class="state">' + esc(L.missing) + ' <a href="' + LIST + '">' + esc(L.back) + "</a></p>"; return; }
 
-  const t = text(service, lang);
+  const t = rework(text(service, lang), service.slug, lang, !!lunchOptions(service.slug, lang));
   setMeta(t.name, t.desc);
   const numeral = numeralFor(service.slug);
   const lunch = lunchOptions(service.slug, lang);
@@ -101,7 +152,7 @@ async function main() {
   const box = document.getElementById("book");
   const store = createBookingFlowStore(service);
   let day = null, lastSig = "", choice = "", note = "", jumped = false;
-  const dep = [...(t.tag || "").matchAll(/(\d{2}:\d{2})\s*[–-]/g)].map((m) => m[1]);
+  const dep = [...(t.tag || "").matchAll(/(\d{2}:\d{2})\s*[–-]|(?:alle|at)\s+(\d{2}:\d{2})/g)].map((m) => m[1] || m[2]);
   const hasMsg = () => store.getState().formFields.some((f) => f.target === MSG);
   const writeMsg = () => {
     const line = lunch && choice ? lunch.find((x) => x.key === choice).line : "";
