@@ -71,7 +71,7 @@ FIXES = [
     ("[Lingue parlate a bordo: da confermare]", "Sì: a bordo si parla italiano e inglese."),
     ("[Languages spoken on board: to confirm]", "Yes: we speak Italian and English on board."),
     ('<p class="foot-word">Almar</p>', '<p class="foot-word">Almar</p>\n<p class="foot-sea">Can’t wait to <i>sea</i> you</p>'),
-    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=5"),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=6"),
 ]
 DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
         "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
@@ -152,13 +152,34 @@ LEGAL = {"it": '<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>[Ragion
 def footer_legal(h, lang):
     h = re.sub(r'<p class="foot-k">.*?</nav>\s*<p class="small">Marina di Forio, Ischia</p>', lambda m: LEGAL[lang], h, count=1, flags=re.S)
     return h.replace('</svg></a>\n', '</svg><span>@almar.ischia</span></a>\n', 1) if 'class="foot-ig"' in h else h
+
+# 12 December, after the impeccable check: one weather sentence everywhere, boarding across the whole Gulf
+W_IT = "Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."
+W_EN = "If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you."
+ROUND3 = [
+    ("Se il mare non lo permette te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, o ti rimborsiamo.", W_IT),
+    ("Se il mare non lo permette te lo diciamo almeno 24 ore prima: scegliamo un’altra data o ti rimborsiamo.", W_IT),
+    ("Se il meteo non permette l’uscita, ti avvisiamo entro le 24 ore prima della partenza, prima del saldo, e ripianifichiamo l’uscita, salvo disponibilità, oppure ti rimborsiamo.", W_IT),
+    ("If the sea says no, we tell you within 24 hours of departure, before the balance: we pick another date, subject to availability, or refund you.", W_EN),
+    ("If the sea says no, we tell you at least 24 hours ahead: we pick another date or refund you.", W_EN),
+    ("If the weather doesn’t allow the trip, we let you know within 24 hours of departure, before you pay the balance, and either move the trip to another date, subject to availability, or refund you.", W_EN),
+    ("Sì. Ogni uscita e ogni transfer parte da Marina di Forio o dal molo privato del tuo hotel, e ti riporta nello stesso punto.",
+     "Sì. Ogni uscita e ogni transfer parte da Marina di Forio o dal molo del tuo hotel, e ti riporta nello stesso punto: a Ischia e in tutto il Golfo, da Procida a Capri, Sorrento, Positano e Amalfi. [Tempi e condizioni per gli hotel fuori Ischia, da confermare]"),
+    ("Yes. Every trip and every transfer starts from Marina di Forio or from your hotel’s private jetty, and brings you back to the same place.",
+     "Yes. Every trip and every transfer starts from Marina di Forio or from your hotel’s jetty, and brings you back to the same place: on Ischia and across the Gulf, from Procida to Capri, Sorrento, Positano and Amalfi. [Times and terms for hotels outside Ischia, to confirm]"),
+    ("Andiamo a prendere gli ospiti al molo privato del tuo hotel o a Marina di Forio.", "Andiamo a prendere gli ospiti al molo del tuo hotel, a Ischia e in tutto il Golfo, o a Marina di Forio."),
+    ("We pick guests up at your hotel’s private jetty or at Marina di Forio.", "We pick guests up at your hotel’s jetty, on Ischia and across the Gulf, or at Marina di Forio."),
+    ("imbarco a Marina di Forio o al molo del tuo hotel", "imbarco a Marina di Forio o al molo del tuo hotel, anche nel Golfo"),
+    ("boarding at Marina di Forio or your hotel’s jetty", "boarding at Marina di Forio or your hotel’s jetty, anywhere in the Gulf"),
+    ('<p class="cm-always-n">Il pranzo lo scegli tu:', '<p class="cm-always-n">Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo. Il pranzo lo scegli tu:'),
+    ('<p class="cm-always-n">Lunch is your choice:', '<p class="cm-always-n">Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf. Lunch is your choice:'),
+]
 def new_direction(h, name):
     it = re.search(r'<html lang="it"', h) is not None
     lang = "it" if it else "en"
-    h = re.sub(r' · <span class="pr(?: ph)?">(?:<small>[^<]*</small>)?[^<]*</span>', "", h)
     h = h.replace('<span class="cm-t">200 a barca</span>', '<span class="cm-t">a prezzo fisso</span>').replace('<span class="cm-t">200 per boat</span>', '<span class="cm-t">at a fixed price</span>')
-    h = h.replace("<p>Prezzi a barca, IVA inclusa, skipper a bordo. I prezzi indicati valgono ad aprile, maggio, ottobre e novembre; giugno e settembre, luglio e agosto costano di più.</p>", "<p>Barca privata, skipper a bordo, un solo gruppo alla volta.</p>")
-    h = h.replace("<p>Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.</p>", "<p>A private boat, skipper on board, one group at a time.</p>")
+    h = h.replace("<p>Prezzi a barca, IVA inclusa, skipper a bordo. I prezzi indicati valgono ad aprile, maggio, ottobre e novembre; giugno e settembre, luglio e agosto costano di più.</p>", "<p>Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, un solo gruppo alla volta.</p>")
+    h = h.replace("<p>Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.</p>", "<p>Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, one group at a time.</p>")
     h = h.replace("con orari e prezzi.", "con orari e percorsi.").replace("with times and prices.", "with times and routes.")
     h = h.replace("a bordo, a 200 € a barca,", "a bordo, a prezzo fisso,").replace("pranzo a bordo, a 200 € a barca,", "pranzo a bordo, a prezzo fisso,")
     h = h.replace("on board, at €200 per boat,", "on board, at a fixed price,").replace("lunch on board, at €200 per boat,", "lunch on board, at a fixed price,")
@@ -168,7 +189,7 @@ def new_direction(h, name):
         h = h.replace('<section class="cm-fine">', always(lang) + "\n" + REQ[lang] + '\n<section class="cm-fine">', 1)
         h = h.replace('href="esperienza.html?slug=your-own-day">Prenota una giornata</a><span class="wa">', 'href="#richiesta">Prenota una giornata</a><span class="wa">')
         h = h.replace('href="experience.html?slug=your-own-day">Book a day</a><span class="wa">', 'href="#richiesta">Book a day</a><span class="wa">')
-        h = h.replace("</body>", '<script type="module" src="/js/richiesta.js?v=2"></script>\n</body>', 1)
+        h = h.replace("</body>", '<script type="module" src="/js/richiesta.js?v=3"></script>\n</body>', 1)
     if name in ("partner.html", "partners.html"):
         h = h.replace('<section class="sec tint">', MULTI[lang] + '<section class="sec tint">', 1)
     if name in ("it.html", "index.html"):
@@ -181,6 +202,7 @@ def new_direction(h, name):
         h = h.replace('<footer class="foot">', igp(lang) + '\n<footer class="foot">', 1)
     h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="Instagram @almar.ischia">' + IG_SVG + "</a>", 1)
     h = footer_legal(h, lang)
+    for x, y in ROUND3: h = h.replace(x, y)
     return h
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):

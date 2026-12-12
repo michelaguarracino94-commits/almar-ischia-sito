@@ -5,26 +5,26 @@ import { fetchServiceBySlug } from "/js/wix/services.js";
 import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
 import { text, price, duration, esc, numeralFor } from "/js/it.js";
 import { lunchOptions } from "/js/lunch.js?v=2";
-import { mountRequest } from "/js/richiesta.js?v=2";
+import { mountRequest } from "/js/richiesta.js?v=3";
 import { routeMap, routeInfo } from "/js/map.js";
 
 const lang = document.body.dataset.lang === "it" ? "it" : "en";
 const locale = lang === "it" ? "it-IT" : "en-GB";
 const L = lang === "it" ? {
   loading: "Carico l’uscita…", missing: "Questa uscita non è in carta.", back: "Torna alle esperienze", error: "La pagina non si è caricata. Ricarica, o scrivici su WhatsApp.",
-  notes: "Note di bordo", incl: "A bordo è incluso", excl: "Non incluso", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o molo del tuo hotel",
+  notes: "Note di bordo", incl: "A bordo è incluso", excl: "Non incluso", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o il molo del tuo hotel, a Ischia e in tutto il Golfo", boat: "Barca intera", vat: "IVA inclusa",
   pick: "Scegli il giorno", hour: "Partenza", none: "Nessuna partenza libera in questa settimana.", next: "Prima data libera", prev: "Settimana precedente", nextW: "Settimana successiva",
   details: "I tuoi dati", book: "Prenota", request: "Invia la richiesta", sending: "Invio…",
   doneReq: "Richiesta inviata", doneReqP: "La richiesta è arrivata. Ti rispondiamo per confermare la data.",
-  done: "Prenotazione fatta", doneP: "La prenotazione è registrata.", note: "Acconto del 30% alla conferma della prenotazione, saldo 24 ore prima della partenza.", weather: "Se il meteo non permette l’uscita, ti avvisiamo entro le 24 ore prima della partenza, prima del saldo, e ripianifichiamo l’uscita, salvo disponibilità, oppure ti rimborsiamo.", cross: "Percorrenza", trTitle: "Transfer privato", trH24: "Disponibile 24 ore su 24, nei due sensi, con i bagagli a bordo.", trQuote: "Preventivo su richiesta: scrivici data, orario e quanti siete.",
+  done: "Prenotazione fatta", doneP: "La prenotazione è registrata.", note: "Acconto del 30% alla conferma della prenotazione, saldo 24 ore prima della partenza.", weather: "Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo.", cross: "Percorrenza", trTitle: "Transfer privato", trH24: "Disponibile 24 ore su 24, nei due sensi, con i bagagli a bordo.", trQuote: "Preventivo su richiesta: scrivici data, orario e quanti siete.",
   ask: "Chiedi su WhatsApp", lunch: "Il pranzo, scegli tu", lunchPick: "Come pranzate?", msg: "Messaggio (facoltativo)", lunchNeed: "Scegli come pranzare per inviare la richiesta."
 } : {
   loading: "Loading the trip…", missing: "This trip isn’t on the menu.", back: "Back to experiences", error: "The page didn’t load. Refresh, or write to us on WhatsApp.",
-  notes: "Notes on board", incl: "Included on board", excl: "Not included", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty",
+  notes: "Notes on board", incl: "Included on board", excl: "Not included", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty, on Ischia and across the Gulf", boat: "Whole boat", vat: "VAT included",
   pick: "Choose the day", hour: "Departure", none: "No free departures this week.", next: "First free date", prev: "Previous week", nextW: "Next week",
   details: "Your details", book: "Book", request: "Send the request", sending: "Sending…",
   doneReq: "Request sent", doneReqP: "Your request has reached us. We’ll reply to confirm the date.",
-  done: "Booked", doneP: "Your booking is registered.", note: "30% deposit when the booking is confirmed, the balance 24 hours before departure.", weather: "If the weather doesn’t allow the trip, we let you know within 24 hours of departure, before you pay the balance, and either move the trip to another date, subject to availability, or refund you.", cross: "Crossing time", trTitle: "Private transfer", trH24: "Available 24 hours a day, either direction, luggage on board.", trQuote: "Quote on request: send us the date, the time and how many of you.",
+  done: "Booked", doneP: "Your booking is registered.", note: "30% deposit when the booking is confirmed, the balance 24 hours before departure.", weather: "If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you.", cross: "Crossing time", trTitle: "Private transfer", trH24: "Available 24 hours a day, either direction, luggage on board.", trQuote: "Quote on request: send us the date, the time and how many of you.",
   ask: "Ask on WhatsApp", lunch: "Lunch, your choice", lunchPick: "How would you like lunch?", msg: "Message (optional)", lunchNeed: "Choose how to have lunch to send the request."
 };
 const FIELD_IT = { first_name: "Nome", last_name: "Cognome", email: "Email", phone: "Telefono" };
@@ -179,6 +179,7 @@ async function main() {
     '<dl class="facts">' +
     (duration(service, lang) ? "<div><dt>" + (slug.indexOf("transfer-") === 0 ? L.cross : L.time) + "</dt><dd>" + esc(duration(service, lang)) + "</dd></div>" : "") +
     (slug !== "your-own-day" ? "<div><dt>" + L.board + "</dt><dd>" + esc(L.boardV) + "</dd></div>" : "") +
+    (price(service, lang) && slug.indexOf("transfer-") !== 0 && slug !== "your-own-day" ? '<div class="fact-price"><dt>' + L.boat + "</dt><dd>" + esc(price(service, lang)) + (/\d/.test(price(service, lang)) ? " · " + L.vat : "") + "</dd></div>" : "") +
     "</dl>" +
     inc.html +
     (lunch ? '<div><p class="label" style="margin-bottom:14px">' + esc(L.lunch) + '</p><div class="lunch">' + lunch.map((x) => '<div class="opt"><p class="label">' + esc(x.title) + "</p><p>" + esc(x.text) + "</p></div>").join("") + "</div></div>" : "") +

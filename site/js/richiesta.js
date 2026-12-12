@@ -29,7 +29,7 @@ const T = {
     waHi: "Ciao Almar, vorrei informazioni su:", waDate: "Data", waPeople: "Persone", waName: "Nome", req: "Campo da compilare", bad: "Controlla questo campo",
     done: "Richiesta inviata", doneP: "Grazie, l’abbiamo ricevuta. Ti rispondiamo per confermare disponibilità e dettagli.",
     fail: "La richiesta non è partita. Riprova tra poco, o scrivici su WhatsApp.",
-    note: "Non è una prenotazione: ti rispondiamo noi per confermare. Acconto del 30% alla conferma, saldo 24 ore prima."
+    note: "Non è una prenotazione: ti rispondiamo noi per confermare. Acconto del 30% alla conferma, saldo 24 ore prima. Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."
   },
   en: {
     title: "Request your day", exp: "Experience", full: "Full days", other: "Half days and evenings",
@@ -39,7 +39,7 @@ const T = {
     waHi: "Hello Almar, I’d like to know more about:", waDate: "Date", waPeople: "People", waName: "Name", req: "Please fill this in", bad: "Please check this",
     done: "Request sent", doneP: "Thank you, it has reached us. We’ll reply to confirm availability and details.",
     fail: "The request didn’t go through. Try again shortly, or write to us on WhatsApp.",
-    note: "This is not a booking yet: we reply to confirm. 30% deposit on confirmation, the balance 24 hours before."
+    note: "This is not a booking yet: we reply to confirm. 30% deposit on confirmation, the balance 24 hours before. If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you."
   }
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
