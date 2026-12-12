@@ -79,6 +79,17 @@ WALL_JS = ('<script>document.querySelectorAll(".wall").forEach(w=>{const ps=[...
            'per=innerWidth<700?2:(n==4?4:3);ps.forEach((p,k)=>{if(k%per==per-1&&k<n-1)p.after(Object.assign(document.createElement("i"),{className:"wall-br"}));'
            'const i=p.querySelector("img"),f=()=>{const r=i.naturalWidth/i.naturalHeight;p.style.flex=r.toFixed(3)+" 1 0";p.style.maxWidth=Math.round(r*(innerWidth<700?240:380))+"px"};'
            'i.complete&&i.naturalWidth?f():i.addEventListener("load",f)})})</script>')
+
+# 12 December: the home boat mosaic shows only the outside of the boat (Almar's own shoot)
+BOAT_OUT = [("m1", "600071_5c93f7542c5c4aa78c8d85bb2f39f8ba~mv2.jpg", "Il prendisole a prua e il tendalino", "The bow sun pad and the canopy"),
+            ("m2", "600071_d0e570f02259452b97574cc94e7cc699~mv2.jpg", "Il tricolore a poppa e la scia", "The Italian flag at the stern and the wake"),
+            ("m3", "600071_619adfc6cd55423baeca7241f4f59b0a~mv2.jpg", "La prua verso la costa", "The bow towards the coast"),
+            ("m4", "600071_dcc8c13757f0451181bdab0a6b66ce40~mv2.jpg", "La fiancata con la scritta Fratelli Aprea", "The side with the Fratelli Aprea name"),
+            ("m5", "600071_829aeea2bcc84096a19769e3077a2976~mv2.jpeg", "Il camminamento laterale", "The side deck")]
+def boat_mosaic(lang):
+    return '<div class="mosaic">' + "".join(
+        '<img class="%s" src="https://static.wixstatic.com/media/%s/v1/fit/w_1400,h_1400,q_82/f.jpg" alt="%s" loading="lazy">' % (c, i, it if lang == "it" else en)
+        for c, i, it, en in BOAT_OUT) + "</div>"
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
@@ -99,11 +110,13 @@ def apply(h, p, name=""):
     for a, b in FIXES:
         h = h.replace(a, b)
     h = re.sub(r'<span class="fav-p">[^<]*</span>', '', h)
+    if name in ("it.html", "index.html"):
+        h = re.sub(r'<div class="mosaic">.*?</div>', lambda m: boat_mosaic("it" if name == "it.html" else "en"), h, count=1, flags=re.S)
     if name in DRAW and '<section class="plede"><i class="segno' not in h:
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=9">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=10">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":
