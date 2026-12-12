@@ -123,13 +123,13 @@ def igp(lang):
           "Domande": "domande.html", "FAQ": "faq.html"}
     hl = "".join('<li><a href="%s"><span class="igp-ring"><i class="segno %s" aria-hidden="true"></i></span><span class="igp-hl-t">%s</span></a></li>' % (
         (("esperienza.html" if it else "experience.html") + "?slug=" + sl) if sl else pg[i if it else e], seg, i if it else e) for seg, i, e, sl in IG_HL)
-    grid = "".join('<a href="#" class="igp-post"><img src="https://static.wixstatic.com/media/%s~mv2.jpg/v1/fill/w_420,h_420,q_80/p.jpg" alt="" loading="lazy" decoding="async"></a>' % p for p in IG_PH)
+    grid = "".join('<a href="https://www.instagram.com/almar.ischia/" class="igp-post" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/%s~mv2.jpg/v1/fill/w_420,h_420,q_80/p.jpg" alt="" loading="lazy" decoding="async"></a>' % p for p in IG_PH)
     return ('<section class="igp" aria-label="Instagram"><div class="igp-in">'
             '<p class="label igp-k">Instagram</p><h2 class="igp-h">%s</h2>'
             '<div class="igp-card"><div class="igp-head"><span class="igp-av"><i class="segno sole" aria-hidden="true"></i></span>'
-            '<div class="igp-id"><p class="igp-handle">[nome profilo]</p><p class="igp-name">Almar Ischia</p>'
+            '<div class="igp-id"><p class="igp-handle">almar.ischia</p><p class="igp-name">Almar Ischia</p>'
             '<p class="igp-bio">Transfer &amp; sea experiences · Marina di Forio, Ischia<br>Can’t wait to <i>sea</i> you</p></div>'
-            '<a class="btn btn-solid igp-follow" href="#">%s</a></div>'
+            '<a class="btn btn-solid igp-follow" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">%s</a></div>'
             '<ul class="igp-hl">%s</ul><div class="igp-grid">%s</div></div></div></section>') % (
             "Il diario di bordo" if it else "The logbook", "Segui" if it else "Follow", hl, grid)
 ALWAYS = {
@@ -151,7 +151,7 @@ LEGAL = {"it": '<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>[Ragion
          "en": '<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>[Company name] · Registered office [address] · VAT no. [number] · REA [number]</p><p><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a> · © Almar Ischia</p></div>'}
 def footer_legal(h, lang):
     h = re.sub(r'<p class="foot-k">.*?</nav>\s*<p class="small">Marina di Forio, Ischia</p>', lambda m: LEGAL[lang], h, count=1, flags=re.S)
-    return h.replace('</svg></a>\n', '</svg><span>[@profilo Instagram]</span></a>\n', 1) if 'class="foot-ig"' in h else h
+    return h.replace('</svg></a>\n', '</svg><span>@almar.ischia</span></a>\n', 1) if 'class="foot-ig"' in h else h
 def new_direction(h, name):
     it = re.search(r'<html lang="it"', h) is not None
     lang = "it" if it else "en"
@@ -179,7 +179,7 @@ def new_direction(h, name):
             h = h.replace(old.group(0), '<h1 aria-label="%s">%s<br><span class="script" aria-hidden="true">%s</span></h1>' % (full, rot, tail), 1)
             h = h.replace("</body>", ROT_JS + "\n</body>", 1)
         h = h.replace('<footer class="foot">', igp(lang) + '\n<footer class="foot">', 1)
-    h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="#" aria-label="Instagram">' + IG_SVG + "</a>", 1)
+    h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="Instagram @almar.ischia">' + IG_SVG + "</a>", 1)
     h = footer_legal(h, lang)
     return h
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
