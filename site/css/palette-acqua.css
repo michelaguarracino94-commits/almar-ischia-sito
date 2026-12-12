@@ -1,5 +1,5 @@
 /* Acqua: bianco, acqua chiara, sabbia, nocciola */
 :root{--sand:#ffffff;--sand2:#f0e6da;--sky:#d4e1e2;--earth:#4c6769;--earth2:#405759;--ink:#2b2b2a;--muted:#62615e;--line:#e4e2dc;--deep:#537274;
---paper:#ffffff;--frame:#c4b193;--pat:#d4e1e2;--card:#f0e6da;--card-ink:#2b2b2a;--btn:#c4b193;--btn-ink:var(--ink);--btn2:#ab9776}
+--paper:#ffffff;--frame:#c4b193;--pat:#d4e1e2;--card:#f0e6da;--card-ink:#2b2b2a;--btn:#a8916b;--btn-ink:var(--ink);--btn2:#8f7a56}
 .foot{background:#4f6d70}
 .btn{background:var(--btn);border-color:var(--btn);color:var(--ink)!important}.btn:hover{background:var(--btn2)}

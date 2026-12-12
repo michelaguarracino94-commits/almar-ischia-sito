@@ -1,0 +1,51 @@
+/* Rifinitura delle anteprime acqua e navy (revisione del 12 dicembre 2026).
+   Caricato solo da anteprima/acqua e anteprima/navy, dopo venezia.css: le altre anteprime restano com'erano. */
+
+/* testi piccoli: pulsanti e piè di pagina più leggibili */
+.btn,.split-txt .link,.fav .link,.boat-head .link{font-size:13px;padding:14px 24px}
+.foot a,.foot p:not(.foot-word){font-size:13px}
+
+/* ingresso delle sezioni: più breve e più corto, così il testo non resta sbiadito mentre scorri */
+.split-txt,.fav li,.fav h2,.close>*{transition-duration:.6s}
+.split-img img,.boat img,.xa-foto img{transition-duration:.9s,.6s}
+.split.wait .split-txt{transform:translateX(-24px)}
+.split.rev.wait .split-txt{transform:translateX(24px)}
+.split.wait .split-img img{transform:scale(1.05)}
+.fav.wait h2,.fav.wait li{transform:translateY(16px)}
+.fav li:nth-child(2){transition-delay:.05s}.fav li:nth-child(3){transition-delay:.1s}.fav li:nth-child(4){transition-delay:.15s}
+.boat.wait img,.xa-foto.wait img{transform:translateY(18px)}
+.boat img:nth-of-type(2),.xa-foto img:nth-child(2){transition-delay:.06s}.boat img:nth-of-type(3),.xa-foto img:nth-child(3){transition-delay:.12s}
+.close.wait>*{transform:translateY(12px)}
+
+/* schermi grandi: capitoli più larghi e meno vuoto sopra e sotto */
+@media(min-width:1400px){
+  .split,.split.rev{max-width:1320px;padding-top:clamp(70px,5.5vw,100px);padding-bottom:clamp(70px,5.5vw,100px)}
+  .split .split-img{height:clamp(500px,64vh,640px)}
+}
+
+/* home sul telefono: la spirale sta nell'angolo del riquadro, non sopra la foto */
+@media(max-width:899px){
+  .split-txt>.card-s{top:18px;right:18px;--s:58px}
+  .split-txt h2{padding-right:64px}
+}
+
+/* pagina uscita: la spirale accanto al titolo, mai sopra */
+@media(max-width:800px){
+  .xa-head{padding-top:28px}
+  .xa-big{--s:64px;top:16px;bottom:auto;right:14px}
+  .xa-head .crumb{padding-right:72px;text-align:left}
+}
+
+/* pagina uscita sul telefono: una fila di foto da scorrere, poi subito durata, prezzo e calendario */
+@media(max-width:700px){
+  .xa-foto{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-top:24px;scrollbar-width:none}
+  .xa-foto::-webkit-scrollbar{display:none}
+  .xa-foto img{flex:0 0 auto!important;width:auto!important;height:62vw!important;max-height:360px;scroll-snap-align:start}
+  #xp{display:flex!important;flex-direction:column}
+  #xp .xp-text{display:contents}
+  #xp .facts{order:1;margin-bottom:8px}
+  #xp .book{order:2}
+  #xp .xp-text>div:not(.desc){order:3}
+  #xp .desc{order:4}
+  #xp>*:not(.xp-text):not(.book){order:5}
+}

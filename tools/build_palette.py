@@ -3,7 +3,8 @@ Colours plus the Venice-style layout (venezia.css): alternating white/sky sectio
 import os, glob, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "site", "anteprima", "azzurro")
-PALETTES = ["ardesia", "cipria", "acqua", "mare", "retro", "riviera", "corallo", "scoglio", "avorio", "navy", "ghiaccio", "oceano", "capri"]
+# 12 dicembre 2026: Michela keeps only acqua and navy; the other previews stay online as they are and are no longer rebuilt
+PALETTES = ["acqua", "navy"]
 V = "2"
 V2 = "16"
 V_ = "https://video.wixstatic.com/video/600071_"
@@ -43,6 +44,15 @@ def photos(h, name):
     h = re.sub(r'(poster="https://static\.wixstatic\.com/media/600071_[0-9a-f]{32}~mv2\.jpe?g)"', r'\1/v1/fit/w_1600,h_1600,q_80/f.jpg"', h)
     h = h.replace("uscita-azzurra.js?v=5", "uscita-azzurra.js?v=7")
     return SIZED.sub(sized, h)
+# acqua and navy: fixes from the 12 December critique (no prices on the home page, one verb for booking)
+FIXES = [
+    (" · da 1.500 € a barca", ""), (" · from €1,500 per boat", ""),
+    ("Pranzo a bordo 200 € a barca · a terra il conto è degli ospiti", "A bordo o a terra: i dettagli in ogni uscita"),
+    ("Lunch on board €200 per boat · ashore the bill is the guests’", "On board or ashore: the details are on each outing"),
+    (">Scegli la data<", ">Prenota questa giornata<"), (">Choose the date<", ">Book this day<"),
+    ("Organizza la tua giornata", "Prenota una giornata"), ("Plan your day", "Book a day"),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=2"),
+]
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
@@ -60,6 +70,10 @@ def apply(h, p, name=""):
         h = h.replace(SP, '', 1).replace('<div class="split-txt">', '<div class="split-txt"><i class="segno spirale card-s" aria-hidden="true"></i>', 1)
     for a, b in COPY.get(name, []):  # draft copy for Michela's review (Amalfi Coast page)
         h = h.replace(a, b, 1)
+    for a, b in FIXES:
+        h = h.replace(a, b)
+    h = re.sub(r'<span class="fav-p">[^<]*</span>', '', h)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=2">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     return photos(h, name)
 if __name__ == "__main__":
