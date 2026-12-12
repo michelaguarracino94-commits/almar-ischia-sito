@@ -144,3 +144,46 @@ a[hreflang]{display:inline-flex;align-items:center;justify-content:center;min-wi
 .rot>span.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rot>span{transition:none}}
 .multi .lead{margin-top:0}
+.rq .rq-or,.rq .rq-wa{grid-column:1/-1}
+.rq-or{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;opacity:.7}
+.rq-or::before,.rq-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rq-wa{text-align:center;justify-content:center}
+/* incluso a bordo */
+.incl{margin:22px 0 6px;padding:22px 24px;background:var(--sand);color:var(--ink)}
+.incl ul,.incl-band{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 22px}
+.incl li,.incl-band li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35}
+.incl .segno,.incl-band .segno{--s:34px;flex:none;color:var(--earth);margin:0}
+.incl-no{margin:16px 0 0;font-size:13px;opacity:.8}
+#xp .incl{order:1}
+.cm-always{max-width:900px;margin:clamp(40px,6vw,72px) auto 0;padding:0 20px;text-align:center}
+.cm-always .incl-band{text-align:left;margin:24px auto 0;max-width:760px}
+.cm-always-n{max-width:620px;margin:22px auto 0;font-size:14px;opacity:.85}
+/* anteprima Instagram */
+.igp{padding:clamp(48px,7vw,88px) 20px}
+.igp-in{max-width:940px;margin:0 auto;text-align:center}
+.igp-h{margin:6px 0 28px}
+.igp-card{text-align:left;background:var(--paper,#fff);border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.igp-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.igp-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--earth)}
+.igp-av .segno{--s:54px;margin:0}
+.igp-handle{font-weight:600;margin:0}
+.igp-name{margin:2px 0 0;font-size:14px}
+.igp-bio{margin:6px 0 0;font-size:14px;opacity:.8}
+.igp-follow{width:auto!important;margin:0!important}
+.igp-hl{list-style:none;display:flex;gap:18px;overflow-x:auto;margin:26px 0 22px;padding:0 0 6px;scrollbar-width:none}
+.igp-hl::-webkit-scrollbar{display:none}
+.igp-hl a{display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;text-decoration:none;min-width:72px}
+.igp-ring{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--paper,#fff);background:var(--sand);color:var(--earth);transition:transform .2s}
+.igp-hl a:hover .igp-ring{transform:scale(1.05)}
+.igp-ring .segno{--s:38px;margin:0}
+.igp-hl-t{font-size:13px;white-space:nowrap}
+.igp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.igp-post{display:block;aspect-ratio:1;overflow:hidden}
+.igp-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.igp-post:hover img{transform:scale(1.04)}
+@media (max-width:600px){.igp-head{grid-template-columns:auto 1fr}.igp-follow{grid-column:1/-1}.igp-av{width:72px;height:72px}.igp-av .segno{--s:40px}}
+/* piè di pagina: Instagram e dati legali */
+.foot-ig{width:auto;gap:10px;text-decoration:none;font-size:14px;letter-spacing:.02em}
+.foot-legal{margin-top:6px}
+.foot .foot-legal p{font-size:13px;line-height:1.6;margin:4px 0;opacity:.85;text-transform:none;letter-spacing:.01em}
+.foot .foot-legal a{display:inline;padding:0;font-size:13px;text-transform:none;letter-spacing:.01em;color:inherit}

@@ -71,7 +71,7 @@ FIXES = [
     ("[Lingue parlate a bordo: da confermare]", "Sì: a bordo si parla italiano e inglese."),
     ("[Languages spoken on board: to confirm]", "Yes: we speak Italian and English on board."),
     ('<p class="foot-word">Almar</p>', '<p class="foot-word">Almar</p>\n<p class="foot-sea">Can’t wait to <i>sea</i> you</p>'),
-    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=4"),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=5"),
 ]
 DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
         "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
@@ -108,6 +108,50 @@ MULTI = {
           '<p>For dates, destination and number of guests, write to the partner line and we’ll put the proposal together with you.</p></div></div></section>'}
 REQ = {"it": '<section class="cm-req" id="richiesta"><h2>Richiedi la tua giornata</h2><p class="cm-req-p">Scegli l’uscita della carta o scrivici cosa hai in mente, con la data e quanti siete. Ti rispondiamo noi per confermare.</p><div data-richiesta></div></section>',
        "en": '<section class="cm-req" id="richiesta"><h2>Request your day</h2><p class="cm-req-p">Pick an outing from the menu or tell us what you have in mind, with the date and how many you are. We reply to confirm.</p><div data-richiesta></div></section>'}
+
+# 12 December, second round: Instagram profile preview on the home (drawings as highlight covers) and
+# «Sempre a bordo» on the experiences page (what every outing includes)
+IG_PH = ["600071_f19874adaf8d41bbb50abd360c13e9f4", "600071_5c93f7542c5c4aa78c8d85bb2f39f8ba", "600071_b168e3354b034906acdd7d9b87656453",
+         "600071_d0e570f02259452b97574cc94e7cc699", "600071_557582cecb4a44388309e799884bf1c7", "600071_619adfc6cd55423baeca7241f4f59b0a"]
+IG_HL = [("spirale", "Ischia", "Ischia", "ischia-round-the-island"), ("onde", "Procida", "Procida", "ischia-and-procida"),
+         ("conchiglia", "Capri", "Capri", "capri"), ("limoni", "Costiera", "Amalfi", "amalfi-and-positano"),
+         ("sole", "Tramonto", "Sunset", "the-sunset"), ("salvagente", "La barca", "The boat", None),
+         ("telo", "A bordo", "On board", None), ("ostrica", "Domande", "FAQ", None)]
+def igp(lang):
+    it = lang == "it"
+    pg = {"La barca": "flotta.html", "The boat": "fleet.html", "A bordo": "esperienze.html#a-bordo", "On board": "experiences.html#a-bordo",
+          "Domande": "domande.html", "FAQ": "faq.html"}
+    hl = "".join('<li><a href="%s"><span class="igp-ring"><i class="segno %s" aria-hidden="true"></i></span><span class="igp-hl-t">%s</span></a></li>' % (
+        (("esperienza.html" if it else "experience.html") + "?slug=" + sl) if sl else pg[i if it else e], seg, i if it else e) for seg, i, e, sl in IG_HL)
+    grid = "".join('<a href="#" class="igp-post"><img src="https://static.wixstatic.com/media/%s~mv2.jpg/v1/fill/w_420,h_420,q_80/p.jpg" alt="" loading="lazy" decoding="async"></a>' % p for p in IG_PH)
+    return ('<section class="igp" aria-label="Instagram"><div class="igp-in">'
+            '<p class="label igp-k">Instagram</p><h2 class="igp-h">%s</h2>'
+            '<div class="igp-card"><div class="igp-head"><span class="igp-av"><i class="segno sole" aria-hidden="true"></i></span>'
+            '<div class="igp-id"><p class="igp-handle">[nome profilo]</p><p class="igp-name">Almar Ischia</p>'
+            '<p class="igp-bio">Transfer &amp; sea experiences · Marina di Forio, Ischia<br>Can’t wait to <i>sea</i> you</p></div>'
+            '<a class="btn btn-solid igp-follow" href="#">%s</a></div>'
+            '<ul class="igp-hl">%s</ul><div class="igp-grid">%s</div></div></div></section>') % (
+            "Il diario di bordo" if it else "The logbook", "Segui" if it else "Follow", hl, grid)
+ALWAYS = {
+  "it": ("Sempre a bordo", "In ogni uscita, compreso nel prezzo.",
+         [("barca", "Skipper ed equipaggio"), ("onde", "Carburante e ormeggi"), ("telo", "Teli mare per ogni ospite"), ("limone", "Acqua, bibite e ghiaccio"),
+          ("uva", "Un aperitivo"), ("conchiglia", "Attrezzatura da snorkeling"), ("salvagente", "Assicurazione e diritti portuali")],
+         "Il pranzo lo scegli tu: a bordo, a prezzo fisso, o in un ristorante lungo il percorso."),
+  "en": ("Always on board", "On every outing, included in the price.",
+         [("barca", "Skipper and crew"), ("onde", "Fuel and moorings"), ("telo", "Beach towels for every guest"), ("limone", "Water, soft drinks and ice"),
+          ("uva", "An aperitivo"), ("conchiglia", "Snorkelling gear"), ("salvagente", "Insurance and harbour dues")],
+         "Lunch is your choice: on board, at a fixed price, or at a restaurant on the route.")}
+def always(lang):
+    t, sub, items, note = ALWAYS[lang]
+    return ('<section class="cm-always" id="a-bordo"><h2>%s</h2><p class="cm-req-p">%s</p><ul class="incl-band">%s</ul><p class="cm-always-n">%s</p></section>' % (
+        t, sub, "".join('<li><i class="segno %s" aria-hidden="true"></i><span>%s</span></li>' % (a, b) for a, b in items), note))
+
+# 12 December, footer: no site links; the Instagram address and the usual legal details instead
+LEGAL = {"it": '<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>[Ragione sociale] · Sede legale [indirizzo] · P. IVA [numero] · REA [numero]</p><p><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a> · © Almar Ischia</p></div>',
+         "en": '<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>[Company name] · Registered office [address] · VAT no. [number] · REA [number]</p><p><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a> · © Almar Ischia</p></div>'}
+def footer_legal(h, lang):
+    h = re.sub(r'<p class="foot-k">.*?</nav>\s*<p class="small">Marina di Forio, Ischia</p>', lambda m: LEGAL[lang], h, count=1, flags=re.S)
+    return h.replace('</svg></a>\n', '</svg><span>[@profilo Instagram]</span></a>\n', 1) if 'class="foot-ig"' in h else h
 def new_direction(h, name):
     it = re.search(r'<html lang="it"', h) is not None
     lang = "it" if it else "en"
@@ -121,10 +165,10 @@ def new_direction(h, name):
     h = re.sub(r'href="(esperienze|experiences)\.html"(\s*class="[^"]*")?>(\s*(?:Prenota|Book))', r'href="\1.html#richiesta"\2>\3', h)
     h = re.sub(r'(<a[^>]*?)href="(esperienze|experiences)\.html"([^>]*>\s*(?:Prenota|Book))', r'\1href="\2.html#richiesta"\3', h)
     if name in ("esperienze.html", "experiences.html"):
-        h = h.replace('<section class="cm-fine">', REQ[lang] + '\n<section class="cm-fine">', 1)
+        h = h.replace('<section class="cm-fine">', always(lang) + "\n" + REQ[lang] + '\n<section class="cm-fine">', 1)
         h = h.replace('href="esperienza.html?slug=your-own-day">Prenota una giornata</a><span class="wa">', 'href="#richiesta">Prenota una giornata</a><span class="wa">')
         h = h.replace('href="experience.html?slug=your-own-day">Book a day</a><span class="wa">', 'href="#richiesta">Book a day</a><span class="wa">')
-        h = h.replace("</body>", '<script type="module" src="/js/richiesta.js?v=1"></script>\n</body>', 1)
+        h = h.replace("</body>", '<script type="module" src="/js/richiesta.js?v=2"></script>\n</body>', 1)
     if name in ("partner.html", "partners.html"):
         h = h.replace('<section class="sec tint">', MULTI[lang] + '<section class="sec tint">', 1)
     if name in ("it.html", "index.html"):
@@ -134,7 +178,9 @@ def new_direction(h, name):
             rot = '<span class="rot" aria-hidden="true">' + "".join('<span%s>%s,</span>' % (' class="on"' if k == 0 else "", w) for k, w in enumerate(words)) + "</span>"
             h = h.replace(old.group(0), '<h1 aria-label="%s">%s<br><span class="script" aria-hidden="true">%s</span></h1>' % (full, rot, tail), 1)
             h = h.replace("</body>", ROT_JS + "\n</body>", 1)
+        h = h.replace('<footer class="foot">', igp(lang) + '\n<footer class="foot">', 1)
     h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="#" aria-label="Instagram">' + IG_SVG + "</a>", 1)
+    h = footer_legal(h, lang)
     return h
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
@@ -162,7 +208,7 @@ def apply(h, p, name=""):
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=11">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=13">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     h = new_direction(h, name)
     return photos(h, name)

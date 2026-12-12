@@ -5,6 +5,7 @@
 import { wixRequest } from "/js/wix/client.js";
 
 const FORM_ID = "c954b9f0-3467-481c-96e9-396ffdb065a0";
+const WA = "";   // Almar's WhatsApp number, digits only with country code (e.g. "39333..."): [numero WhatsApp]
 const FULL = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene"];
 const OUTINGS = [
   ["ischia-round-the-island", "Ischia, il giro dell’isola", "Ischia, round the island"],
@@ -24,7 +25,8 @@ const T = {
     title: "Richiedi la tua giornata", exp: "Esperienza", full: "Giornate intere", other: "Mezze giornate e sera",
     free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Con pranzo a bordo", without: "Senza pranzo a bordo",
     name: "Nome", email: "Email", phone: "Telefono", msg: "Messaggio", msgHint: "Facoltativo. Per una richiesta libera, raccontaci cosa hai in mente.",
-    send: "Invia la richiesta", sending: "Invio…", req: "Campo da compilare", bad: "Controlla questo campo",
+    send: "Invia la richiesta per email", sending: "Invio…", or: "oppure", wa: "Chiedi su WhatsApp",
+    waHi: "Ciao Almar, vorrei informazioni su:", waDate: "Data", waPeople: "Persone", waName: "Nome", req: "Campo da compilare", bad: "Controlla questo campo",
     done: "Richiesta inviata", doneP: "Grazie, l’abbiamo ricevuta. Ti rispondiamo per confermare disponibilità e dettagli.",
     fail: "La richiesta non è partita. Riprova tra poco, o scrivici su WhatsApp.",
     note: "Non è una prenotazione: ti rispondiamo noi per confermare. Acconto del 30% alla conferma, saldo 24 ore prima."
@@ -33,7 +35,8 @@ const T = {
     title: "Request your day", exp: "Experience", full: "Full days", other: "Half days and evenings",
     free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "With lunch on board", without: "Without lunch on board",
     name: "Name", email: "Email", phone: "Phone", msg: "Message", msgHint: "Optional. For something else, tell us what you have in mind.",
-    send: "Send the request", sending: "Sending…", req: "Please fill this in", bad: "Please check this",
+    send: "Send the request by email", sending: "Sending…", or: "or", wa: "Ask on WhatsApp",
+    waHi: "Hello Almar, I’d like to know more about:", waDate: "Date", waPeople: "People", waName: "Name", req: "Please fill this in", bad: "Please check this",
     done: "Request sent", doneP: "Thank you, it has reached us. We’ll reply to confirm availability and details.",
     fail: "The request didn’t go through. Try again shortly, or write to us on WhatsApp.",
     note: "This is not a booking yet: we reply to confirm. 30% deposit on confirmation, the balance 24 hours before."
@@ -70,6 +73,8 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     '<div class="rq-f rq-wide"><label for="' + id + 'x">' + esc(L.msg) + '</label><textarea id="' + id + 'x" name="messaggio" rows="3" maxlength="1000" aria-describedby="' + id + 'h"></textarea><p class="rq-h" id="' + id + 'h">' + esc(L.msgHint) + "</p></div>" +
     '<p class="rq-err" role="alert" hidden></p>' +
     '<button class="btn btn-solid" type="submit">' + esc(L.send) + "</button>" +
+    '<p class="rq-or"><span>' + esc(L.or) + "</span></p>" +
+    '<a class="btn rq-wa" href="#" target="_blank" rel="noopener">' + esc(L.wa) + "</a>" +
     '<p class="rq-note">' + esc(L.note) + "</p>" +
     "</form>";
 
@@ -98,6 +103,24 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     mark(input, ok ? "" : input.validity.valueMissing ? L.req : L.bad);
     return ok;
   };
+  // WhatsApp: the same request, already written, with whatever the guest has filled in so far
+  const waLink = form.querySelector(".rq-wa");
+  const waText = () => {
+    const v = Object.fromEntries(new FormData(form).entries());
+    const o = OUTINGS.find((x) => x[0] === v.esperienza);
+    const lines = [L.waHi + " " + (o ? nameOf(o) : "")];
+    if (o && FULL.includes(o[0]) && v.pranzo) lines.push(v.pranzo === "con-pranzo" ? L.with : L.without);
+    if (v.data) lines.push(L.waDate + ": " + v.data.split("-").reverse().join("/"));
+    if (v.persone) lines.push(L.waPeople + ": " + v.persone);
+    if (v.nome && v.nome.trim()) lines.push(L.waName + ": " + v.nome.trim());
+    if (v.messaggio && v.messaggio.trim()) lines.push(v.messaggio.trim());
+    return lines.join("\n");
+  };
+  const syncWa = () => { waLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText()); };
+  form.addEventListener("input", syncWa);
+  form.addEventListener("change", syncWa);
+  syncWa();
+
   form.addEventListener("focusout", (e) => { if (e.target.name) check(e.target); });
 
   form.addEventListener("submit", async (e) => {

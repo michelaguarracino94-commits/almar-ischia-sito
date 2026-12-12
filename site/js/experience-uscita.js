@@ -5,14 +5,14 @@ import { fetchServiceBySlug } from "/js/wix/services.js";
 import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
 import { text, price, duration, esc, numeralFor } from "/js/it.js";
 import { lunchOptions } from "/js/lunch.js?v=2";
-import { mountRequest } from "/js/richiesta.js?v=1";
+import { mountRequest } from "/js/richiesta.js?v=2";
 import { routeMap, routeInfo } from "/js/map.js";
 
 const lang = document.body.dataset.lang === "it" ? "it" : "en";
 const locale = lang === "it" ? "it-IT" : "en-GB";
 const L = lang === "it" ? {
   loading: "Carico l’uscita…", missing: "Questa uscita non è in carta.", back: "Torna alle esperienze", error: "La pagina non si è caricata. Ricarica, o scrivici su WhatsApp.",
-  notes: "Note di bordo", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o molo del tuo hotel",
+  notes: "Note di bordo", incl: "A bordo è incluso", excl: "Non incluso", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o molo del tuo hotel",
   pick: "Scegli il giorno", hour: "Partenza", none: "Nessuna partenza libera in questa settimana.", next: "Prima data libera", prev: "Settimana precedente", nextW: "Settimana successiva",
   details: "I tuoi dati", book: "Prenota", request: "Invia la richiesta", sending: "Invio…",
   doneReq: "Richiesta inviata", doneReqP: "La richiesta è arrivata. Ti rispondiamo per confermare la data.",
@@ -20,7 +20,7 @@ const L = lang === "it" ? {
   ask: "Chiedi su WhatsApp", lunch: "Il pranzo, scegli tu", lunchPick: "Come pranzate?", msg: "Messaggio (facoltativo)", lunchNeed: "Scegli come pranzare per inviare la richiesta."
 } : {
   loading: "Loading the trip…", missing: "This trip isn’t on the menu.", back: "Back to experiences", error: "The page didn’t load. Refresh, or write to us on WhatsApp.",
-  notes: "Notes on board", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty",
+  notes: "Notes on board", incl: "Included on board", excl: "Not included", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty",
   pick: "Choose the day", hour: "Departure", none: "No free departures this week.", next: "First free date", prev: "Previous week", nextW: "Next week",
   details: "Your details", book: "Book", request: "Send the request", sending: "Sending…",
   doneReq: "Request sent", doneReqP: "Your request has reached us. We’ll reply to confirm the date.",
@@ -114,6 +114,32 @@ const ROUTE = {
 // where the lunch box already explains it, no boarding line (it is in the facts).
 const DROP_ALL = ["Prezzo della barca", "Price for the boat", "Imbarco:", "Boarding:"];
 const DROP_LUNCH = ["Il pranzo, scegli tu", "Lunch, your choice"];
+// «A bordo è incluso»: the Incluso / Non incluso paragraphs come out of the description and become a panel
+// with one drawing per item (Almar's own drawings), as on the reference site's «Note di bordo».
+const INCL_ICON = [[/skipper/i, "barca"], [/carburante|fuel/i, "onde"], [/teli|towel|coperte|blanket/i, "telo"], [/acqua|water/i, "limone"],
+  [/aperitiv/i, "uva"], [/snorkel/i, "conchiglia"], [/assicurazione|insurance/i, "salvagente"]];
+const ALWAYS_ON = [[/teli|towel/i, "teli mare per ogni ospite", "beach towels for every guest"], [/aperitiv/i, "un aperitivo", "an aperitivo"],
+  [/snorkel/i, "attrezzatura da snorkeling", "snorkelling gear"]];
+function included(desc) {
+  const grab = (re) => { const m = desc.match(re); if (m) desc = desc.replace(m[0], ""); return m ? m[1].replace(/<[^>]+>/g, "").trim().replace(/\.$/, "") : ""; };
+  const inc = grab(/<p><strong>(?:Incluso|Included):<\/strong>\s*([\s\S]*?)<\/p>/);
+  const exc = grab(/<p><strong>(?:Non incluso|Not included):<\/strong>\s*([\s\S]*?)<\/p>/);
+  const items = [];
+  for (const x of inc ? inc.split(/,\s*/) : []) {
+    if (items.length && /^(acqua|water)$/i.test(items[items.length - 1])) items[items.length - 1] += ", " + x;
+    else items.push(x);
+  }
+  if (!items.length) return { desc, html: "" };
+  // Michela, 12 December: towels, snorkelling gear and the aperitivo come with every outing
+  for (const [re, it, en] of ALWAYS_ON) if (!items.some((x) => re.test(x))) items.splice(items.length - 1, 0, lang === "it" ? it : en);
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const html = '<div class="incl"><p class="label">' + esc(L.incl) + "</p><ul>" +
+    items.map((x) => { const ic = (INCL_ICON.find((p) => p[0].test(x)) || [0, "perla"])[1];
+      return '<li><i class="segno ' + ic + '" aria-hidden="true"></i><span>' + esc(cap(x.replace(/^(un|an)\s+/i, ""))) + "</span></li>"; }).join("") +
+    "</ul>" + (exc ? '<p class="incl-no"><strong>' + esc(L.excl) + ":</strong> " + esc(exc) + "</p>" : "") + "</div>";
+  return { desc, html };
+}
+
 function rework(t, slug, lang, hasLunchBox) {
   const r = (REWORK[slug] || {})[lang] || {};
   const out = Object.assign({}, t);
@@ -139,6 +165,7 @@ async function main() {
 
   const t = rework(text(service, lang), service.slug, lang, !!lunchOptions(service.slug, lang));
   setMeta(t.name, t.desc);
+  const inc = included(t.desc); t.desc = inc.desc;
   const numeral = numeralFor(service.slug);
   const lunch = lunchOptions(service.slug, lang);
   if (service.imageUrl) { const band = document.getElementById("band"); if (band) { band.src = service.imageUrl.replace(/\/v1\/fill\/w_\d+,h_\d+,/, "/v1/fill/w_2200,h_940,"); band.alt = t.name; } }
@@ -153,6 +180,7 @@ async function main() {
     (duration(service, lang) ? "<div><dt>" + (slug.indexOf("transfer-") === 0 ? L.cross : L.time) + "</dt><dd>" + esc(duration(service, lang)) + "</dd></div>" : "") +
     (slug !== "your-own-day" ? "<div><dt>" + L.board + "</dt><dd>" + esc(L.boardV) + "</dd></div>" : "") +
     "</dl>" +
+    inc.html +
     (lunch ? '<div><p class="label" style="margin-bottom:14px">' + esc(L.lunch) + '</p><div class="lunch">' + lunch.map((x) => '<div class="opt"><p class="label">' + esc(x.title) + "</p><p>" + esc(x.text) + "</p></div>").join("") + "</div></div>" : "") +
     '<div class="desc">' + t.desc + "</div>" +
     (ROUTE[service.slug] ? '<div class="route"><p class="label">' + esc(L.route) + '</p><ol>' + ROUTE[service.slug][lang].map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol></div>" : "") +
