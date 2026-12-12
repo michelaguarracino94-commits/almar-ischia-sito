@@ -71,7 +71,7 @@ FIXES = [
     ("[Lingue parlate a bordo: da confermare]", "Sì: a bordo si parla italiano e inglese."),
     ("[Languages spoken on board: to confirm]", "Yes: we speak Italian and English on board."),
     ('<p class="foot-word">Almar</p>', '<p class="foot-word">Almar</p>\n<p class="foot-sea">Can’t wait to <i>sea</i> you</p>'),
-    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=3"),
+    ("/js/experience.js?v=2", "/js/experience-uscita.js?v=4"),
 ]
 DRAW = {"about.html": "conchiglietta", "chi-siamo.html": "conchiglietta", "domande.html": "ostrica", "faq.html": "ostrica",
         "partner.html": "anemone", "partners.html": "anemone", "flotta.html": "salvagente", "fleet.html": "salvagente"}
@@ -90,6 +90,52 @@ def boat_mosaic(lang):
     return '<div class="mosaic">' + "".join(
         '<img class="%s" src="https://static.wixstatic.com/media/%s/v1/fit/w_1400,h_1400,q_82/f.jpg" alt="%s" loading="lazy">' % (c, i, it if lang == "it" else en)
         for c, i, it, en in BOAT_OUT) + "</div>"
+
+# 12 December, new direction: no prices, no calendar; a request form; Instagram in the footer; multi-day charter for partners;
+# a rotating destination in the home title (inspired by sorrentoserenitycharter.com)
+IG_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
+          '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>')
+ROT = {"it": ("Il Golfo di Napoli, dal mare", ["Il Golfo di Napoli", "Ischia", "Procida", "Capri", "la Costiera", "Ventotene"], "dal mare"),
+       "en": ("The Gulf of Naples, from the sea", ["The Gulf of Naples", "Ischia", "Procida", "Capri", "the Amalfi Coast", "Ventotene"], "from the sea")}
+ROT_JS = ('<script>(()=>{const r=document.querySelector(".rot");if(!r||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+          'const w=[...r.children];let i=0;setInterval(()=>{w[i].classList.remove("on");i=(i+1)%w.length;w[i].classList.add("on")},3200)})();</script>')
+MULTI = {
+    "it": '<section class="sec multi"><div class="wrap two-col"><div class="lh"><h2 class="h2">Più giorni, la barca resta con voi</h2></div><div class="rh">'
+          '<p class="lead">La barca si può noleggiare anche per più giorni. Gli ospiti soggiornano in hotel nella destinazione che preferiscono, e la barca resta al porto, a loro piena disposizione per tutta la durata del soggiorno.</p>'
+          '<p>Per date, destinazione e numero di ospiti scrivi alla linea partner: la proposta la costruiamo insieme.</p></div></div></section>',
+    "en": '<section class="sec multi"><div class="wrap two-col"><div class="lh"><h2 class="h2">Several days, the boat stays with you</h2></div><div class="rh">'
+          '<p class="lead">The boat can also be chartered for several days. Guests stay at a hotel in the destination of their choice, and the boat waits in port, entirely at their disposal for the whole stay.</p>'
+          '<p>For dates, destination and number of guests, write to the partner line and we’ll put the proposal together with you.</p></div></div></section>'}
+REQ = {"it": '<section class="cm-req" id="richiesta"><h2>Richiedi la tua giornata</h2><p class="cm-req-p">Scegli l’uscita della carta o scrivici cosa hai in mente, con la data e quanti siete. Ti rispondiamo noi per confermare.</p><div data-richiesta></div></section>',
+       "en": '<section class="cm-req" id="richiesta"><h2>Request your day</h2><p class="cm-req-p">Pick an outing from the menu or tell us what you have in mind, with the date and how many you are. We reply to confirm.</p><div data-richiesta></div></section>'}
+def new_direction(h, name):
+    it = re.search(r'<html lang="it"', h) is not None
+    lang = "it" if it else "en"
+    h = re.sub(r' · <span class="pr(?: ph)?">(?:<small>[^<]*</small>)?[^<]*</span>', "", h)
+    h = h.replace('<span class="cm-t">200 a barca</span>', '<span class="cm-t">a prezzo fisso</span>').replace('<span class="cm-t">200 per boat</span>', '<span class="cm-t">at a fixed price</span>')
+    h = h.replace("<p>Prezzi a barca, IVA inclusa, skipper a bordo. I prezzi indicati valgono ad aprile, maggio, ottobre e novembre; giugno e settembre, luglio e agosto costano di più.</p>", "<p>Barca privata, skipper a bordo, un solo gruppo alla volta.</p>")
+    h = h.replace("<p>Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.</p>", "<p>A private boat, skipper on board, one group at a time.</p>")
+    h = h.replace("con orari e prezzi.", "con orari e percorsi.").replace("with times and prices.", "with times and routes.")
+    h = h.replace("a bordo, a 200 € a barca,", "a bordo, a prezzo fisso,").replace("pranzo a bordo, a 200 € a barca,", "pranzo a bordo, a prezzo fisso,")
+    h = h.replace("on board, at €200 per boat,", "on board, at a fixed price,").replace("lunch on board, at €200 per boat,", "lunch on board, at a fixed price,")
+    h = re.sub(r'href="(esperienze|experiences)\.html"(\s*class="[^"]*")?>(\s*(?:Prenota|Book))', r'href="\1.html#richiesta"\2>\3', h)
+    h = re.sub(r'(<a[^>]*?)href="(esperienze|experiences)\.html"([^>]*>\s*(?:Prenota|Book))', r'\1href="\2.html#richiesta"\3', h)
+    if name in ("esperienze.html", "experiences.html"):
+        h = h.replace('<section class="cm-fine">', REQ[lang] + '\n<section class="cm-fine">', 1)
+        h = h.replace('href="esperienza.html?slug=your-own-day">Prenota una giornata</a><span class="wa">', 'href="#richiesta">Prenota una giornata</a><span class="wa">')
+        h = h.replace('href="experience.html?slug=your-own-day">Book a day</a><span class="wa">', 'href="#richiesta">Book a day</a><span class="wa">')
+        h = h.replace("</body>", '<script type="module" src="/js/richiesta.js?v=1"></script>\n</body>', 1)
+    if name in ("partner.html", "partners.html"):
+        h = h.replace('<section class="sec tint">', MULTI[lang] + '<section class="sec tint">', 1)
+    if name in ("it.html", "index.html"):
+        full, words, tail = ROT[lang]
+        old = re.search(r"<h1>[^<]*,<br><span class=\"script\">[^<]*</span></h1>", h)
+        if old:
+            rot = '<span class="rot" aria-hidden="true">' + "".join('<span%s>%s,</span>' % (' class="on"' if k == 0 else "", w) for k, w in enumerate(words)) + "</span>"
+            h = h.replace(old.group(0), '<h1 aria-label="%s">%s<br><span class="script" aria-hidden="true">%s</span></h1>' % (full, rot, tail), 1)
+            h = h.replace("</body>", ROT_JS + "\n</body>", 1)
+    h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="#" aria-label="Instagram">' + IG_SVG + "</a>", 1)
+    return h
 COPY = json.load(open(os.path.join(HERE, "costiera_copy.json")))
 def apply(h, p, name=""):
     assert h.count("</head>") == 1
@@ -116,8 +162,9 @@ def apply(h, p, name=""):
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=10">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=11">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
+    h = new_direction(h, name)
     return photos(h, name)
 if __name__ == "__main__":
     for p in PALETTES:

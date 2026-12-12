@@ -1,16 +1,18 @@
-// Preview copy of experience.js (acqua and navy only): the calendar shows only the outing's own departure
+// Preview copy of experience.js (acqua and navy only). Since 12 December 2026 the aside holds the request form
+// (js/richiesta.js) instead of the calendar, and no prices are shown. Before that: the calendar showed only the outing's own departure
 // (the start times in its tag) and only season months, April to November. experience.js stays as it is online.
 import { fetchServiceBySlug } from "/js/wix/services.js";
 import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
 import { text, price, duration, esc, numeralFor } from "/js/it.js";
 import { lunchOptions } from "/js/lunch.js?v=2";
+import { mountRequest } from "/js/richiesta.js?v=1";
 import { routeMap, routeInfo } from "/js/map.js";
 
 const lang = document.body.dataset.lang === "it" ? "it" : "en";
 const locale = lang === "it" ? "it-IT" : "en-GB";
 const L = lang === "it" ? {
   loading: "Carico l’uscita…", missing: "Questa uscita non è in carta.", back: "Torna alle esperienze", error: "La pagina non si è caricata. Ricarica, o scrivici su WhatsApp.",
-  time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o molo del tuo hotel",
+  notes: "Note di bordo", route: "Il percorso", time: "Durata", price: "Prezzo", board: "Imbarco", boardV: "Marina di Forio o molo del tuo hotel",
   pick: "Scegli il giorno", hour: "Partenza", none: "Nessuna partenza libera in questa settimana.", next: "Prima data libera", prev: "Settimana precedente", nextW: "Settimana successiva",
   details: "I tuoi dati", book: "Prenota", request: "Invia la richiesta", sending: "Invio…",
   doneReq: "Richiesta inviata", doneReqP: "La richiesta è arrivata. Ti rispondiamo per confermare la data.",
@@ -18,7 +20,7 @@ const L = lang === "it" ? {
   ask: "Chiedi su WhatsApp", lunch: "Il pranzo, scegli tu", lunchPick: "Come pranzate?", msg: "Messaggio (facoltativo)", lunchNeed: "Scegli come pranzare per inviare la richiesta."
 } : {
   loading: "Loading the trip…", missing: "This trip isn’t on the menu.", back: "Back to experiences", error: "The page didn’t load. Refresh, or write to us on WhatsApp.",
-  time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty",
+  notes: "Notes on board", route: "The route", time: "Duration", price: "Price", board: "Boarding", boardV: "Marina di Forio or your hotel’s jetty",
   pick: "Choose the day", hour: "Departure", none: "No free departures this week.", next: "First free date", prev: "Previous week", nextW: "Next week",
   details: "Your details", book: "Book", request: "Send the request", sending: "Sending…",
   doneReq: "Request sent", doneReqP: "Your request has reached us. We’ll reply to confirm the date.",
@@ -97,6 +99,17 @@ const REWORK = {
     en: { swap: [["[Return time — to confirm]", "Back when dinner is over, by 23:00; extra hours on request."]] }
   }
 };
+// «Il percorso»: stop by stop, only where the stops are already on the site (Ischia page, Costiera page)
+const ISCHIA_IT = ["Forio, la chiesa del Soccorso", "Punta Imperatore e il faro", "Sorgeto, l’acqua termale in mare", "Sant’Angelo", "I Maronti", "Il Castello Aragonese e Ischia Ponte", "Cartaromana e gli scogli di Sant’Anna", "Lacco Ameno e il Fungo", "San Montano"];
+const ISCHIA_EN = ["Forio, the Soccorso church", "Punta Imperatore and its lighthouse", "Sorgeto, hot springs in the sea", "Sant’Angelo", "The Maronti", "The Castello Aragonese and Ischia Ponte", "Cartaromana and the Sant’Anna rocks", "Lacco Ameno and the Fungo", "San Montano"];
+const ROUTE = {
+  "ischia-round-the-island": { it: ISCHIA_IT, en: ISCHIA_EN },
+  "ischia-half-day": { it: ISCHIA_IT, en: ISCHIA_EN },
+  "ischia-and-procida": { it: ISCHIA_IT.concat(["Procida, un bagno davanti alla Corricella"]), en: ISCHIA_EN.concat(["Procida, a swim off the Corricella"]) },
+  "amalfi-and-positano": { it: ["La traversata del Golfo", "Positano, dal mare", "I bagni lungo la Costiera", "Amalfi", "Il fiordo di Furore, al ritorno"],
+                           en: ["Across the gulf", "Positano, from the sea", "Swims along the coast", "Amalfi", "The Furore fjord, on the way back"] }
+};
+
 // Every outing: no seasonal price list (the "from" price is in the facts above), no second lunch paragraph
 // where the lunch box already explains it, no boarding line (it is in the facts).
 const DROP_ALL = ["Prezzo della barca", "Price for the boat", "Imbarco:", "Boarding:"];
@@ -135,13 +148,14 @@ async function main() {
     '<div class="xp-text">' +
     '<p class="label">' + esc(numeral ? numeral + " · " : "") + esc(t.tag) + "</p>" +
     "<h1>" + esc(t.name) + "</h1>" +
+    '<p class="label facts-l">' + esc(L.notes) + "</p>" +
     '<dl class="facts">' +
     (duration(service, lang) ? "<div><dt>" + (slug.indexOf("transfer-") === 0 ? L.cross : L.time) + "</dt><dd>" + esc(duration(service, lang)) + "</dd></div>" : "") +
-    (price(service, lang) && !(slug.indexOf("transfer-") === 0) ? "<div><dt>" + L.price + "</dt><dd>" + esc(price(service, lang)) + "</dd></div>" : "") +
     (slug !== "your-own-day" ? "<div><dt>" + L.board + "</dt><dd>" + esc(L.boardV) + "</dd></div>" : "") +
     "</dl>" +
-    (lunch ? '<div><p class="label" style="margin-bottom:14px">' + esc(L.lunch) + '</p><div class="lunch">' + lunch.map((x) => '<div class="opt"><p class="label">' + esc(x.title) + "</p><p>" + esc(x.text) + '</p><p class="note">' + esc(x.price) + "</p></div>").join("") + "</div></div>" : "") +
+    (lunch ? '<div><p class="label" style="margin-bottom:14px">' + esc(L.lunch) + '</p><div class="lunch">' + lunch.map((x) => '<div class="opt"><p class="label">' + esc(x.title) + "</p><p>" + esc(x.text) + "</p></div>").join("") + "</div></div>" : "") +
     '<div class="desc">' + t.desc + "</div>" +
+    (ROUTE[service.slug] ? '<div class="route"><p class="label">' + esc(L.route) + '</p><ol>' + ROUTE[service.slug][lang].map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol></div>" : "") +
     "</div>" +
     '<aside class="book" id="book" aria-live="polite"><p class="state">' + esc(L.loading) + "</p></aside>";
 
@@ -149,6 +163,9 @@ async function main() {
     document.getElementById("book").innerHTML = '<p class="label">' + esc(L.trTitle) + '</p><p class="light">' + esc(L.trH24) + '</p><p class="light">' + esc(L.trQuote) + '</p><a class="btn btn-solid" style="align-self:flex-start" href="' + WA_HREF + '">' + esc(L.ask) + "</a>";
     return;
   }
+  // 12 December 2026: no calendar, no direct booking: the request form (experience, date, people, lunch formula)
+  mountRequest(document.getElementById("book"), { slug: service.slug, lang, heading: true });
+  return;
   const box = document.getElementById("book");
   const store = createBookingFlowStore(service);
   let day = null, lastSig = "", choice = "", note = "", jumped = false;
