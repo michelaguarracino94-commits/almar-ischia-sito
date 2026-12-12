@@ -19,8 +19,8 @@
 
 /* schermi grandi: capitoli più larghi e meno vuoto sopra e sotto */
 @media(min-width:1400px){
-  .split,.split.rev{max-width:1320px;padding-top:clamp(70px,5.5vw,100px);padding-bottom:clamp(70px,5.5vw,100px)}
-  .split .split-img{height:clamp(500px,64vh,640px)}
+  .split,.split.rev{max-width:1480px;padding-top:clamp(70px,5.5vw,100px);padding-bottom:clamp(70px,5.5vw,100px)}
+  .split .split-img{height:clamp(540px,68vh,700px)}
 }
 
 /* home sul telefono: la spirale sta nell'angolo del riquadro, non sopra la foto */
@@ -74,3 +74,18 @@
 /* carta del mare: più leggibile sugli schermi grandi */
 .cm-l{font-size:18px}.cm-t{font-size:15px}
 @media(min-width:1400px){.cm-cols{max-width:1200px}}
+
+/* meno spazio bianco tra le sezioni (12 dicembre: «troppo spazio bianco») */
+main .sec{padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
+.phead{padding-top:clamp(44px,5vw,72px)}
+.plede{padding-top:clamp(40px,4.5vw,64px)}
+.phead+.plede{padding-top:20px}
+.fav{padding-top:clamp(44px,4.5vw,64px);padding-bottom:clamp(44px,4.5vw,64px)}
+@media(min-width:900px){.split,.split.rev{padding-top:clamp(48px,4.5vw,72px)!important;padding-bottom:clamp(48px,4.5vw,72px)!important}}
+.close{padding-top:clamp(44px,4.5vw,68px);padding-bottom:clamp(44px,4.5vw,68px)}
+.cm{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(64px,7vw,100px)}
+.cm-head{padding-top:clamp(48px,5.5vw,80px)}
+.cm-col-b{padding-top:clamp(48px,6vw,110px)}
+.xa-head{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(56px,6vw,84px)}
+.xpage{padding-bottom:clamp(56px,6vw,90px)}
+.boat{padding-bottom:clamp(40px,4vw,60px)}
