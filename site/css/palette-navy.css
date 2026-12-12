@@ -1,0 +1,4 @@
+/* Navy: Navy #0D1B2A, Teal #4B6B7C, Beige #F2EFE7, Sky Blue #C8D9E6, White #FFFFFF, Deep Navy #1B263B, Steel Blue #3D5A80, Airy Blue #98B4C7, Pale Blue #D8E6F2, Ice Blue #EAF2F8 */
+:root{--sand:#F2EFE7;--sand2:#F2EFE7;--sky:#C8D9E6;--earth:#3D5A80;--earth2:#1B263B;--ink:#0D1B2A;--muted:#4B6B7C;--line:#D8E6F2;--deep:#0D1B2A;--paper:#FFFFFF;--btn:#4B6B7C;--btn2:#3D5A80;--btn-ink:#FFFFFF}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}
