@@ -1,0 +1,159 @@
+/* Colori e caratteri presi dal sito online (palette-navy.css, caratteri.css).
+   Il corsivo del sito è Gambetta: qui c'è Newsreader corsivo finché Gambetta non è disponibile. */
+:root{
+  --deep:#0D1B2A; --navy2:#1B263B; --earth:#3D5A80; --muted:#4B6B7C;
+  --sky:#C8D9E6; --sand:#F2EFE7; --white:#FFFFFF;
+  --disp:"Bebas Neue",Impact,sans-serif; --serif:"Newsreader",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:var(--sans);color:var(--deep);display:flex;flex-wrap:wrap;gap:40px;padding:40px;-webkit-font-smoothing:antialiased}
+body[data-lang=en] [data-l=it],body[data-lang=it] [data-l=en]{display:none}
+
+.f{position:relative;overflow:hidden;flex:none}
+.post{width:1080px;height:1350px}
+.story{width:1080px;height:1920px}
+.pad{padding:110px 96px}
+.story.pad{padding:250px 96px 260px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* fondi */
+.navy{background:var(--deep);color:var(--white)}
+.earth{background:var(--earth);color:var(--white)}
+.sand{background:var(--sand)}
+.sky{background:var(--sky)}
+.white{background:var(--white)}
+.photo{background:var(--deep)}
+/* le stesse parole servono come colore del testo dentro i riquadri */
+.f .earth:not(.f){color:var(--earth)}
+.f .sky:not(.f){color:var(--sky)}
+.f .earth:not(.f):not(.segno),.f .sky:not(.f):not(.segno){background:none}
+.navy-t{color:var(--deep)}
+.light{color:var(--white)}
+
+/* disegni del sito: maschera SVG colorata con il colore del testo */
+.segno{display:inline-block;width:var(--s,48px);aspect-ratio:1;background:currentColor;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+
+/* logo: il sole sopra il nome, come nel sito */
+.logo{display:grid;justify-items:center;gap:22px}
+.logo b{font:400 200px/0.9 var(--disp);letter-spacing:.16em;margin-right:-.16em;text-transform:uppercase}
+.logo small{font:400 30px/1 var(--sans);letter-spacing:.62em;margin-right:-.62em;text-transform:uppercase}
+.logo .segno{--s:200px}
+.logo.xl b{font-size:230px}
+
+/* testo */
+h1{font:400 160px/.9 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+h2{font:400 104px/.92 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+h3{font:400 54px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.s130{font-size:132px}.s150{font-size:150px}
+.it-script{font:italic 400 64px/1.12 var(--serif)}
+.it-script em{font-style:italic;color:var(--white)}
+.s52{font-size:50px}.s80{font-size:78px}.s96{font-size:96px}
+.body{font:300 38px/1.38 var(--sans)}
+.caps{font:500 26px/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.note{font:400 24px/1.4 var(--sans);color:var(--muted)}
+.handle{font:500 28px/1 var(--sans);letter-spacing:.2em}
+.mt20{margin-top:20px}.mt40{margin-top:40px}.mt60{margin-top:60px}
+.w80{max-width:80%}.w85{max-width:85%}
+.center-t{text-align:center}
+.abs-b{position:absolute;left:96px;right:96px;bottom:100px}
+.story .abs-b{bottom:260px}
+.foot{position:absolute;bottom:90px;left:0;right:0;text-align:center;color:var(--sky)}
+
+/* foto a tutto campo */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,.82) 0%,rgba(13,27,42,.35) 38%,rgba(13,27,42,0) 60%),linear-gradient(to bottom,rgba(13,27,42,.45),rgba(13,27,42,0) 22%)}
+.veil-top{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,27,42,.78) 0%,rgba(13,27,42,.3) 40%,rgba(13,27,42,0) 60%)}
+.top-l{position:absolute;top:90px;left:96px;right:96px}
+.bottom{position:absolute;left:96px;right:96px;bottom:100px}
+.top-block{position:absolute;left:96px;right:96px;top:260px}
+.bottom h1{font-size:150px}
+
+/* fascia con il nome del dettaglio */
+.strip{position:absolute;left:0;right:0;bottom:0;background:var(--white);display:flex;align-items:center;gap:30px;padding:44px 96px;color:var(--deep)}
+.story .strip{bottom:240px;left:60px;right:60px;border-radius:4px}
+.strip .segno{--s:64px;color:var(--earth)}
+.strip p{font:400 36px/1.25 var(--sans);flex:1}
+.strip .n{font:500 24px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+
+/* scheda della barca */
+.big-r{position:absolute;--s:300px;right:80px;top:90px}
+.specs{margin-top:56px;border-top:2px solid var(--deep)}
+.specs .row{display:grid;grid-template-columns:270px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid rgba(13,27,42,.22)}
+.specs dt{color:var(--earth);font-size:23px;padding-top:6px}
+.specs dd{font:300 34px/1.3 var(--sans)}
+
+/* il tramonto: il sole a metà dietro l'orizzonte */
+.sunset{position:absolute;left:0;right:0;bottom:0;height:440px}
+.sunset .sun{--s:500px;position:absolute;left:50%;bottom:-80px;transform:translateX(-50%);color:var(--sky)}
+.sunset .sea{position:absolute;left:0;right:0;bottom:0;height:170px;background:var(--navy2);display:flex;justify-content:space-around;align-items:center;padding:0 60px;color:var(--sky)}
+.sunset .sea .segno{--s:150px;opacity:.7}
+.sunset.tall{height:600px}
+.sunset.tall .sun{--s:660px;bottom:-130px}
+.sunset.tall .sea{height:200px}
+
+/* mappa */
+.map{margin:44px -20px 36px;border-radius:6px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map.tall{margin:60px -20px 40px}
+
+/* tappe */
+.stops{list-style:none;margin-top:60px}
+.stops li{display:grid;grid-template-columns:110px 1fr;align-items:start;padding:30px 0;border-bottom:1px solid rgba(200,217,230,.25)}
+.stops li:first-child{border-top:1px solid rgba(200,217,230,.25)}
+.stops .num{font:400 96px/.8 var(--disp);color:var(--sky)}
+.stops h3{font-size:68px}
+.stops p{font:italic 400 40px/1.2 var(--serif);color:var(--sky);margin-top:6px}
+
+/* disegni sparsi */
+.deco-a{position:absolute;--s:300px;right:70px;bottom:250px;opacity:.9}
+.deco-b{position:absolute;--s:150px;right:330px;bottom:120px}
+.deco-c{position:absolute;--s:250px;right:80px;top:110px}
+.deco-d{position:absolute;--s:170px;right:120px;bottom:120px}
+.deco-e{position:absolute;--s:180px;left:96px;bottom:110px}
+.deco-f{position:absolute;--s:260px;right:90px;top:100px}
+
+/* due colonne */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;border-top:2px solid var(--deep);padding-top:36px}
+.two .body{margin-top:16px;font-size:36px}
+.two-v{display:grid;gap:44px}
+.two-v .body{font-size:35px}
+.big-n{font:400 120px/.9 var(--disp);color:var(--sky)}
+
+/* incluso */
+.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.incl li{display:flex;align-items:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(13,27,42,.18);font:300 34px/1.25 var(--sans)}
+.incl .segno{--s:76px;color:var(--earth)}
+.incl.one,.incl.uno{grid-template-columns:1fr}
+.incl.uno li{padding:20px 0;font-size:38px}
+.incl.uno .segno{--s:84px}
+.incl.one li{font-size:40px;padding:24px 0}
+
+/* carta */
+.menu{list-style:none;margin-top:50px;border-top:2px solid var(--deep)}
+.menu li{display:grid;grid-template-columns:96px 1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid rgba(13,27,42,.18)}
+.menu .rn{font:italic 400 40px/1 var(--serif);color:var(--earth)}
+.menu h3{font-size:56px}
+.menu .nm p{font:300 28px/1.3 var(--sans);color:var(--muted);margin-top:6px}
+.menu .pr{font:400 54px/1 var(--disp);letter-spacing:.03em;white-space:nowrap}
+.menu .pr small{font:italic 400 30px/1 var(--serif);color:var(--earth);letter-spacing:0}
+
+/* storie */
+.huge{--s:380px}
+.sticker-space{height:520px}
+.wave-big{position:absolute;--s:520px;right:-60px;top:150px;opacity:.5}
+.dest{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font:400 70px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.cover .cov{--s:420px;color:var(--white)}
+
+/* storie: il contenuto sta al centro dell'area sicura */
+.story.pad{display:flex;flex-direction:column;justify-content:center}
+.story .body{font-size:46px}
+.story .caps{font-size:30px}
+.story .it-script{font-size:72px}
+.story .big-n{font-size:150px}
+.story .incl.one li{font-size:46px;padding:30px 0}
+.story .incl.one .segno{--s:96px}
+.story .dest{font-size:96px}
+.story .map{margin:60px -40px 40px}
+.story.alto{justify-content:flex-start}
+.story .center-t{font-size:25px;letter-spacing:.24em}

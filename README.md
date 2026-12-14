@@ -29,6 +29,8 @@ site/                  tutto quello che va online, così com'è
   js/maps-data.js      coste e percorsi (generato da tools/build_maps.py)
   js/wix/              moduli Wix Bookings (non modificare a mano)
 docs/brief.md          il brief del progetto
+social/                i materiali Instagram: instagram-lancio/ (immagini pronte e piano.md con le didascalie)
+                       e sorgente/ (testi, stile, disegni e foto da cui si rifanno le immagini)
 tools/build_maps.py    rigenera le mappe
 ```
 
