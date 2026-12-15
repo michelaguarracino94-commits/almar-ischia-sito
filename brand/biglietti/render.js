@@ -1,6 +1,6 @@
 // Dal biglietto.html: il PDF per la tipografia (2 pagine, con abbondanza),
 // le immagini dei due lati già rifilati e un'anteprima dei due biglietti appoggiati.
-// Uso, dalla cartella stampa/biglietti:  node render.js
+// Uso, dalla cartella brand/biglietti:  node render.js
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 
@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   await new Promise((ok) => server.listen(0, ok));
-  const url = `http://localhost:${server.address().port}/stampa/biglietti/`;
+  const url = `http://localhost:${server.address().port}/brand/biglietti/`;
   const browser = await chromium.launch();
 
   // 1. PDF per la stampa: 91 x 61 mm, fronte e retro

@@ -31,7 +31,8 @@ site/                  tutto quello che va online, così com'è
 docs/brief.md          il brief del progetto
 social/                i materiali Instagram: instagram-lancio/ (immagini pronte e piano.md con le didascalie)
                        e sorgente/ (testi, stile, disegni e foto da cui si rifanno le immagini)
-stampa/biglietti/       biglietto da visita: PDF per la tipografia, fronte e retro, anteprima (si rifà con genera.py e render.js)
+brand/                 prove di brand (indice in brand/README.md)
+brand/biglietti/       biglietto da visita: PDF per la tipografia, fronte e retro, anteprima (si rifà con genera.py e render.js)
 tools/build_maps.py    rigenera le mappe
 ```
 

@@ -1,0 +1,32 @@
+# Almar · prove di brand
+
+Tutte le prove di immagine del marchio in un solo posto: logo, biglietti, gadget (cappellini, magliette…) e grafiche varie.
+Ogni prova ha una cartella sua e una riga qui sotto, con lo stato: **da valutare**, **approvata** o **scartata**.
+
+Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le riprende da lì:
+
+- colori: blu notte #0D1B2A, blu #1B263B, blu mare #3D5A80, blu grigio #4B6B7C, cielo #C8D9E6, sabbia #F2EFE7;
+- caratteri: Bebas Neue per i titoli, Figtree per i testi, il corsivo Gambetta (nelle prove c'è Newsreader al suo posto);
+- disegni a mano: `social/sorgente/segni/` (21 disegni: sole, barca, conchiglie, limoni, onde…);
+- logo di oggi: il sole sopra ALMAR, con ISCHIA piccolo sotto.
+
+## Le prove
+
+| Data | Prova | Stato | Dove |
+|---|---|---|---|
+| 14 dic 2026 | Lancio Instagram: 9 post, 4 gruppi di storie, copertine in evidenza | da valutare | `social/instagram-lancio/` (piano e immagini) |
+| 15 dic 2026 | Biglietto da visita: fronte con i disegni accennati, retro con il sole e i contatti | da valutare | `brand/biglietti/` |
+| 15 dic 2026 | Confronto logo: il sole, la spirale e la A a vela | da valutare | solo nella galleria, vedi sotto |
+| — | Cappellini | da fare | — |
+
+## Note sulle prove
+
+**Biglietto da visita.** 85 × 55 mm con 3 mm di abbondanza, PDF vettoriale per la tipografia. Mancano i contatti (tra parentesi quadre in `brand/biglietti/genera.py`). Da chiarire con la tipografia: colori RGB o CMYK/Pantone.
+
+**Confronto logo.** La spirale e la A a vela vengono da immagini di riferimento di altri marchi: le ho usate solo per valutare la direzione e non sono salvate nel progetto. Conclusione proposta: la direzione più forte è una A di Almar che sia anche vela e onda, disegnata da una persona nello stile a mano dei disegni; fino ad allora resta il sole.
+
+## Come si aggiunge una prova
+
+1. Una cartella nuova in `brand/` (per esempio `brand/cappellini/`).
+2. Una riga nella tabella qui sopra.
+3. Le immagini nella galleria privata «Almar · prove di brand» su claude.ai, che si aggiorna a ogni prova.
