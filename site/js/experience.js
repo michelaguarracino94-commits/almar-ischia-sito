@@ -2,8 +2,8 @@
 import { fetchServiceBySlug } from "/js/wix/services.js";
 import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
 import { text, price, duration, esc, numeralFor } from "/js/it.js";
-import { lunchOptions } from "/js/lunch.js";
-import { routeMap } from "/js/map.js";
+import { lunchOptions } from "/js/lunch.js?v=2";
+import { routeMap, routeInfo } from "/js/map.js";
 
 const lang = document.body.dataset.lang === "it" ? "it" : "en";
 const locale = lang === "it" ? "it-IT" : "en-GB";
@@ -43,6 +43,18 @@ function setMeta(name, desc) {
   }
 }
 
+function legendHTML(slug) {
+  const i = routeInfo(slug, lang);
+  if (!i) return "";
+  const d = lang === "it"
+    ? "≈ " + i.nm + " miglia nautiche · " + i.km + " km di rotta indicativa"
+    : "≈ " + i.nm + " nautical miles · " + i.km + " km of indicative route";
+  let h = '<div class="route-legend"><p class="route-dist">' + esc(d) + "</p>";
+  if (i.stops.length) h += '<ol class="route-stops">' + i.stops.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ol>";
+  if (i.passing.length) h += '<p class="route-pass">' + esc((lang === "it" ? "Si passa da: " : "Passing: ") + i.passing.join(" · ")) + "</p>";
+  return h + "</div>";
+}
+
 function mapHTML(slug) {
   const svg = routeMap(slug, lang, window.innerWidth < 700 ? 1.8 : 1);
   if (!svg) return "";
@@ -50,7 +62,7 @@ function mapHTML(slug) {
   const cap = lang === "it"
     ? (transfer ? "Transfer nei due sensi. Partenza da Marina di Forio o dal molo privato del tuo hotel." : "Percorso indicativo: l’ordine lo decide il mare. Partenza da Marina di Forio o dal molo privato del tuo hotel.")
     : (transfer ? "Either direction. From Marina di Forio or your hotel’s private jetty." : "An indicative route: the sea decides the order. From Marina di Forio or your hotel’s private jetty.");
-  return '<figure class="route"><p class="label">' + (lang === "it" ? "Il percorso" : "The route") + "</p>" + svg + '<figcaption class="note">' + esc(cap) + "</figcaption></figure>";
+  return '<figure class="route"><p class="label">' + (lang === "it" ? "Il percorso" : "The route") + "</p>" + svg + legendHTML(slug) + '<figcaption class="note">' + esc(cap) + "</figcaption></figure>";
 }
 
 async function main() {
@@ -79,8 +91,7 @@ async function main() {
     (lunch ? '<div><p class="label" style="margin-bottom:14px">' + esc(L.lunch) + '</p><div class="lunch">' + lunch.map((x) => '<div class="opt"><p class="label">' + esc(x.title) + "</p><p>" + esc(x.text) + '</p><p class="note">' + esc(x.price) + "</p></div>").join("") + "</div></div>" : "") +
     '<div class="desc">' + t.desc + "</div>" +
     "</div>" +
-    '<aside class="book" id="book" aria-live="polite"><p class="state">' + esc(L.loading) + "</p></aside>" +
-    mapHTML(service.slug);
+    '<aside class="book" id="book" aria-live="polite"><p class="state">' + esc(L.loading) + "</p></aside>";
 
   if (slug.indexOf("transfer-") === 0) {
     document.getElementById("book").innerHTML = '<p class="label">' + esc(L.trTitle) + '</p><p class="light">' + esc(L.trH24) + '</p><p class="light">' + esc(L.trQuote) + '</p><a class="btn btn-solid" style="align-self:flex-start" href="' + WA_HREF + '">' + esc(L.ask) + "</a>";

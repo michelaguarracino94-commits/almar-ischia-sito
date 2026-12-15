@@ -1,0 +1,111 @@
+/* Almar · azzurro: ivory paper, cobalt ink, butter and powder-blue grounds, hand-drawn signs.
+   Loaded after sabbia.css; it only re-tunes tokens and adds the signs. */
+:root{
+  --sand:#f5f0e8;--sand2:#efe5cf;--sky:#dce6ec;--earth:#5e7891;--earth2:#4a6178;--ink:#2f2d2b;--muted:#6e6a64;--line:#ddd5c8;--deep:#46515b;
+  --disp:"Marcellus","Libre Caslon Display",Georgia,serif;--script:"Pinyon Script","Libre Caslon Text",cursive;
+}
+::selection{background:var(--earth);color:var(--sand)}
+h1,h2,h3{letter-spacing:.04em;line-height:1.05}
+.script{font-family:var(--script);text-transform:none;letter-spacing:0;font-weight:400}
+
+/* the signs: the drawings, recoloured by the text colour */
+.segno{display:inline-block;width:var(--s,48px);aspect-ratio:1;background:currentColor;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.segno.sole{--m:url(/img/segni/sole.svg)}.segno.limone{--m:url(/img/segni/limone.svg)}
+.segno.conchiglia{--m:url(/img/segni/conchiglia.svg)}.segno.onde{--m:url(/img/segni/onde.svg)}
+
+/* logo: the sun above the name */
+.logo{gap:2px}.logo .segno{--s:20px}.logo span{font-size:22px}
+.logo span{letter-spacing:.3em;margin-right:-.3em}
+.bar{background:var(--sand)}
+.btn{background:var(--earth);border-color:var(--earth)}
+
+/* hero: photo, ivory title, the second line in script */
+.hero h1 .script{display:block;font-size:1.05em;line-height:1;margin-top:.08em;text-transform:none}
+.hero::after{background:linear-gradient(180deg,rgba(16,32,58,.38),rgba(16,32,58,0) 48%,rgba(16,32,58,.3))}
+
+/* intro keeps ivory; the faint word becomes a drawn sun */
+.intro .word{display:none}
+.intro .segno{--s:72px;color:var(--earth);display:block;margin:0 auto 28px}
+.split{background:var(--sky)}
+.split.rev.lunch{background:var(--sand2)}
+
+/* the favourites: a sign in place of the roman numeral */
+.fav{background:var(--sand)}
+.fav .segno{--s:52px;color:var(--earth)}
+.fav li{border-color:var(--line)}.fav ul{border-color:var(--line)}
+
+.close{background:var(--sky)}
+.foot{background:#15386b;color:#dfe8f4}
+.foot-word{color:var(--sand);letter-spacing:.24em;margin-right:-.24em}
+.foot .segno{--s:64px;color:var(--sand);display:block;margin:0 auto 18px}
+@media(max-width:800px){.logo .segno{--s:15px}.logo span{font-size:19px}.intro .segno{--s:56px}.fav .segno{--s:40px}}
+
+/* the rest of Almar's own drawings: one per outing, a few on the pages */
+.segno.spirale{--m:url(/img/segni/spirale.svg)}.segno.onda{--m:url(/img/segni/onda.svg)}.segno.stella{--m:url(/img/segni/stella.svg)}.segno.perla{--m:url(/img/segni/perla.svg)}.segno.ventaglio{--m:url(/img/segni/ventaglio.svg)}.segno.cavalluccio{--m:url(/img/segni/cavalluccio.svg)}.segno.limoni{--m:url(/img/segni/limoni.svg)}.segno.uva{--m:url(/img/segni/uva.svg)}.segno.telo{--m:url(/img/segni/telo.svg)}.segno.stella2{--m:url(/img/segni/stella2.svg)}.segno.granchio{--m:url(/img/segni/granchio.svg)}.segno.gelato{--m:url(/img/segni/gelato.svg)}
+.plate .segno{--s:34px;color:var(--earth);margin-bottom:6px}
+.lunch .segno{--s:60px;color:var(--earth);display:block;margin-bottom:22px}
+.qa details>.segno{--s:46px;color:var(--earth);display:block;margin:0 0 12px}
+.plede .segno{--s:60px;color:var(--earth);display:block;margin:0 auto 20px}
+@media(max-width:800px){.plate .segno{--s:28px}.lunch .segno,.plede .segno{--s:48px}}
+
+/* the sea menu: two staggered columns, a drawing between outings, big drawings crossing the edges */
+.cm-head{padding:clamp(70px,9vw,120px) var(--pad) clamp(30px,4vw,50px);text-align:center;background:var(--sand2)}
+.cm-head h1{color:var(--earth);font-size:clamp(44px,6.4vw,96px)}
+.cm-intro{max-width:34em;margin:22px auto 0;font:italic 400 clamp(18px,1.6vw,22px)/1.55 var(--serif);color:var(--earth2)}
+.cm-nav{margin-top:34px;font:400 12px/2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--earth)}
+.cm-nav a{text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+.cm-nav a:hover{border-bottom-color:currentColor}
+.cm{position:relative;padding:clamp(70px,8vw,110px) var(--pad) clamp(110px,12vw,170px);background:var(--sand)}
+.cm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,7vw,120px);max-width:1080px;margin:0 auto}
+.cm-col-b{padding-top:clamp(90px,12vw,190px)}
+.cm-course h2{color:var(--earth);font-size:clamp(24px,2.3vw,32px);text-align:center;margin-bottom:8px}
+.cm-course ul{list-style:none;margin:0;padding:0}
+.cm-course li{text-align:center}
+.cm-it{display:grid;justify-items:center;gap:4px;padding:30px 10px 28px;text-decoration:none;color:inherit}
+.cm-it .segno{--s:46px;color:var(--earth);margin-bottom:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cm-course li:nth-child(odd) .cm-it .segno{transform:rotate(-9deg) translateX(-14px)}
+.cm-course li:nth-child(even) .cm-it .segno{transform:rotate(8deg) translateX(14px)}
+.cm-it:hover .segno,.cm-it:focus-visible .segno{transform:rotate(0) scale(1.12)}
+.cm-n{font:400 clamp(19px,1.7vw,23px)/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--earth2)}
+.cm-n.sm{font-size:17px}
+.cm-it:hover .cm-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.cm-l{max-width:26em;font:italic 400 17px/1.45 var(--serif);color:var(--ink)}
+.cm-t{font-size:14px;letter-spacing:.04em;color:var(--muted)}
+.cm-t .pr{color:var(--earth2)}.cm-t small{font-style:italic}
+.cm-pair{margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.cm-pair li{padding:14px 0;display:grid;gap:4px;justify-items:center}
+.cm-big{position:absolute;color:var(--earth);pointer-events:none}
+.cm-big-sun{--s:clamp(110px,13vw,190px);top:clamp(-70px,-6vw,-50px);right:clamp(16px,8vw,140px);transform:rotate(12deg)}
+.cm-big-sea{--s:clamp(120px,14vw,210px);bottom:clamp(-110px,-8vw,-70px);left:clamp(16px,9vw,160px);transform:rotate(-14deg);z-index:2}
+.cm-band{position:relative;background:var(--sky);color:var(--ink);padding:clamp(90px,10vw,140px) var(--pad) clamp(70px,8vw,110px)}
+.cm-band-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,120px);max-width:1080px;margin:0 auto;text-align:center}
+.cm-band h2{color:var(--earth);font-size:clamp(26px,2.6vw,36px);margin-bottom:16px}
+.cm-route{font:400 clamp(18px,1.6vw,22px)/1.4 var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--earth2);margin:0 0 10px}
+.cm-band p{max-width:30em;margin-left:auto;margin-right:auto}
+.cm-band .link{color:var(--earth)}
+.cm-fine{padding:clamp(60px,7vw,90px) var(--pad);max-width:820px;margin:0 auto;text-align:center;font-size:15px;color:var(--muted)}
+.cm-fine .sign{font-family:var(--script);font-size:30px;color:var(--earth);margin-bottom:18px}
+.cm-fine .close-acts{justify-content:center;margin-top:30px}
+@media(max-width:800px){
+.cm-cols,.cm-band-in{grid-template-columns:1fr}
+.cm-col-b{padding-top:30px}
+.cm-head{padding-bottom:64px}.cm-big-sun{--s:84px;top:-36px;right:14px}.cm-big-sea{--s:110px;bottom:-60px}
+}
+@media(prefers-reduced-motion:reduce){.cm-it .segno{transition:none}}
+.cm-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1240px;margin:44px auto 0}
+.cm-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--sky)}
+@media(max-width:800px){.cm-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+.xa-head{position:relative;background:var(--sand2);text-align:center;padding:clamp(44px,6vw,80px) var(--pad) clamp(70px,8vw,110px)}
+.xa-head .crumb{color:var(--muted);margin:0 0 clamp(30px,4vw,48px)}
+.xa-head .label{margin:0 0 14px;font:400 12px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--earth)}
+.xa-head h1{color:var(--earth);font-size:clamp(46px,6.4vw,96px);margin:0 auto;max-width:14ch}
+.xa-big{position:absolute;z-index:2;--s:clamp(120px,14vw,220px);color:var(--earth);right:clamp(16px,9vw,170px);bottom:clamp(-120px,-8vw,-70px);transform:rotate(-12deg);pointer-events:none}
+.xa-foto{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(8px,1.2vw,16px);max-width:1360px;margin:clamp(40px,5vw,70px) auto 0;padding:0 var(--pad);align-items:start}
+.xa-foto img{width:100%;object-fit:cover;background:var(--sky);aspect-ratio:4/5}
+.xa-foto img:nth-child(2){aspect-ratio:1;margin-top:clamp(40px,6vw,90px)}
+.xa-foto img:nth-child(3){aspect-ratio:3/4;margin-top:clamp(14px,2vw,30px)}
+.xa .xpage{grid-template-columns:1fr}
+.xa .xp-pc{display:none}
+@media(max-width:800px){.xa-big{--s:96px;bottom:-52px;right:14px}.xa-foto{grid-template-columns:1fr 1fr}.xa-foto img:first-child{grid-column:1/-1;aspect-ratio:3/2}.xa-foto img:nth-child(2){margin-top:0}.xa-foto img:nth-child(3){aspect-ratio:1;margin-top:0}}
+.book .days{padding:0}

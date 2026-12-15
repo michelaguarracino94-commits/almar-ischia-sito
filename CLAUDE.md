@@ -11,7 +11,8 @@ Sito di Almar Ischia (charter, tour e transfer da Marina di Forio). Leggi `docs/
 - I dati mancanti restano come [segnaposto tra parentesi quadre]: chiedi, non inventare prezzi, tempi, nomi o recensioni.
 - Lavoriamo per fasi e ogni fase si chiude con l'approvazione di Michela.
 - Michela non è tecnica: spiega in italiano semplice, senza gergo.
-- Direzione di design B «Editoriale elegante», senza animazioni. Token in `site/css/almar.css` (bg #FAF8F4, ink #121417, accento #7A5C2E; Cormorant Garamond + Jost).
+- Direzione di design B «Editoriale elegante», senza animazioni, tranne dove Michela le chiede (il blocco «Local, by local» con le foto che scorrono; le sezioni della home che entrano allo scorrimento; nelle anteprime ardesia, cipria e acqua: video della barca in apertura, disegni che oscillano, schede e foto che reagiscono al passaggio del mouse). Token in `site/css/almar.css` (bg #FAF8F4, ink #121417, accento #7A5C2E; Cormorant Garamond + Jost; nelle anteprime ardesia, cipria e acqua Michela ha scelto Bebas Neue per i titoli, Gambetta per i corsivi, Figtree per i testi).
+- Palette scelte da Michela (12 dicembre 2026): si lavora solo sulle anteprime `anteprima/acqua/` e `anteprima/navy/` (costruite da `tools/build_palette.py`, colori in `site/css/palette-acqua.css` e `palette-navy.css`). Le altre anteprime di palette non si toccano più.
 - Ogni modifica di testo va fatta in inglese e in italiano.
 
 ## Wix

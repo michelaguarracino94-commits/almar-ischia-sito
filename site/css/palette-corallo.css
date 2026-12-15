@@ -1,0 +1,4 @@
+/* Corallo: Sunset Coral #C94840, Ocean Tide #6393A6, Sea foam Haze #A3BCC6, Drift Sand #E3D3C9 (testo e piede scuriti per leggibilita) */
+:root{--sand:#E3D3C9;--sand2:#A3BCC6;--sky:#A3BCC6;--earth:#C94840;--earth2:#A8372F;--ink:#3D2A2A;--muted:#5E4B47;--line:#D6C3B7;--deep:#3C6475;--paper:#E3D3C9;--btn:#C94840;--btn2:#A8372F;--btn-ink:#FFFFFF}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

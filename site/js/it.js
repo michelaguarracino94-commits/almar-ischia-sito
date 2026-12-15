@@ -101,7 +101,7 @@ export const IT = {
   },
   "capri": {
     name: "Capri", tag: "Giornata intera · 08:30–17:30 · tre ore a terra",
-    desc: "<p>Una traversata, non un giro turistico: mare aperto all’andata e al ritorno, i Faraglioni visti dal basso e tre ore sull’isola mentre ti aspettiamo alla boa.</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.950 · giugno e settembre € 2.600 · luglio e agosto € 3.000. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tassa di sbarco a Capri e ormeggi a terra, funicolare, biglietti d’ingresso.</p>" + BOARD_IT
+    desc: "<p>Mare aperto all’andata e al ritorno, i Faraglioni visti dal basso e tre ore sull’isola mentre ti aspettiamo alla boa.</p><p><strong>Prezzo della barca, IVA inclusa:</strong> aprile, maggio, ottobre e novembre € 1.950 · giugno e settembre € 2.600 · luglio e agosto € 3.000. Pranzo a bordo incluso: + € 200 a barca.</p>" + LUNCH_IT + INCL_FULL_IT + "<p><strong>Non incluso:</strong> tassa di sbarco a Capri e ormeggi a terra, funicolare, biglietti d’ingresso.</p>" + BOARD_IT
   },
   "amalfi-and-positano": {
     name: "La Costiera: Amalfi e Positano", tag: "Giornata intera · 08:30–17:30 · la Costiera Amalfitana",
