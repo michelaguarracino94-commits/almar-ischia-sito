@@ -19,13 +19,15 @@
     "humanizer": {
       "source": {
         "source": "github",
-        "repo": "blader/humanizer"
+        "repo": "blader/humanizer",
+        "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
       }
     },
     "marketingskills": {
       "source": {
         "source": "github",
-        "repo": "coreyhaines31/marketingskills"
+        "repo": "coreyhaines31/marketingskills",
+        "ref": "913b9028f33948979784d5fe012f604d42eb9b7c"
       }
     }
   }
