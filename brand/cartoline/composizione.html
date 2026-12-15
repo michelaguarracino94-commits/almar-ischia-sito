@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Almar · cartoline, foto d'insieme</title>
+<style>
+/* I pezzi appoggiati su un piano di marmo chiaro, come nei riferimenti. 1 mm = 3,4 px */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:1500px;overflow:hidden}
+body{position:relative;background:#EEEDEA}
+.marmo{position:absolute;inset:0;width:1200px;height:1500px}
+.pz{position:absolute;box-shadow:0 1px 2px rgba(13,27,42,.16),0 16px 30px -10px rgba(13,27,42,.30)}
+.pz img{display:block;width:100%;height:100%}
+.tondo,.tondo img{border-radius:50%}
+.a4{width:714px;height:1010px}
+.a5{width:503px;height:714px}
+.bv{width:289px;height:187px}
+.sb{width:323px;height:323px}
+.cv{width:503px;height:357px}
+.grana::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;opacity:.35;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 -1.1 1'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head>
+<body>
+  <!-- marmo: venature morbide da un rumore stirato, schiarite e passate per una soglia stretta -->
+  <svg class="marmo" viewBox="0 0 1200 1500" aria-hidden="true">
+    <filter id="vene" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".0016 .0045" numOctaves="5" seed="8"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.2"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0 .05 .5 .05 0 0 0 .02 .3 .02 0"/></feComponentTransfer>
+      <feGaussianBlur stdDeviation=".6"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .42  0 0 0 0 .44  0 0 0 0 .47  0 0 0 .55 0"/>
+    </filter>
+    <rect width="1200" height="1500" fill="#EFEEEB"/>
+    <rect width="1200" height="1500" filter="url(#vene)"/>
+  </svg>
+  <div class="pz cv grana" style="left:-30px;top:40px;transform:rotate(-6deg)"><img src="immagini/01-saluti.png" alt=""></div>
+  <div class="pz cv grana" style="left:560px;top:-20px;transform:rotate(4deg)"><img src="immagini/09-alla-boa.png" alt=""></div>
+  <div class="pz cv grana" style="left:660px;top:420px;transform:rotate(-3deg)"><img src="immagini/03-barca.png" alt=""></div>
+  <div class="pz cv grana" style="left:60px;top:470px;transform:rotate(3deg)"><img src="immagini/02-retro.png" alt=""></div>
+  <div class="pz cv grana" style="left:-20px;top:900px;transform:rotate(-4deg)"><img src="immagini/05-tramonto.png" alt=""></div>
+  <div class="pz cv grana" style="left:560px;top:860px;transform:rotate(5deg)"><img src="immagini/07-limoni.png" alt=""></div>
+  <div class="pz cv grana" style="left:330px;top:1100px;transform:rotate(-2deg)"><img src="immagini/11-buon-mare.png" alt=""></div>
+</body></html>

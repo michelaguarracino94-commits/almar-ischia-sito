@@ -2,11 +2,11 @@
 # come piatti dipinti a mano. Fondo crema, un solo disegno al centro, un bordo blu tirato col pennello,
 # una scritta a mano. Il pezzo col logo è blu notte, come il sottobicchiere scuro dei riferimenti.
 # Uso, dalla cartella del progetto:  python3 brand/ceramica/genera.py && node brand/ceramica/render.js
-import math, pathlib, random, sys
+import pathlib, sys
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from comune import segno_in, _segno, mappa, TESTI, CARTA, CONTATTI  # noqa: E402
+from comune import segno_in, _segno, mappa, TESTI, CARTA, CONTATTI, pennellata, rettangolo, cerchio  # noqa: E402
 
 BLU = "#3D5A80"       # l'inchiostro dei disegni e dei bordi
 NOTTE = "#0D1B2A"     # il pezzo col logo
@@ -14,71 +14,6 @@ CREMA = "#F2EFE7"     # la ceramica
 FONTS = ('<link rel="stylesheet" href="/social/sorgente/caratteri/fonts.css">'
          '<link rel="stylesheet" href="/brand/ceramica/caratteri/fonts.css">')
 SALUTO = "Buon mare!"
-
-
-# ---------------------------------------------------------------- il pennello
-def _onda(rnd, n=6, da=2):
-    """Una variazione morbida e chiusa su se stessa: somma di poche sinusoidi."""
-    comp = [(k, rnd.uniform(-1, 1) / k ** .9, rnd.uniform(0, 2 * math.pi)) for k in range(da, da + n)]
-    norma = sum(abs(a) for _, a, _ in comp)
-    return lambda t: sum(a * math.sin(k * 2 * math.pi * t + f) for k, a, f in comp) / norma
-
-
-def pennellata(punti, spessore=1.0, tremolio=.35, seme=1, chiuso=True):
-    """Un bordo dipinto: segue i punti (x, y, nx, ny), con spessore e linea che variano come a mano."""
-    rnd = random.Random(seme)
-    w, s = _onda(rnd), _onda(rnd, 9)
-    w2, s2 = _onda(rnd, 18, 14), _onda(rnd, 24, 18)   # il tremolio fine della mano
-    n = len(punti)
-    fuori, dentro = [], []
-    for i, (x, y, nx, ny) in enumerate(punti):
-        t = i / n
-        sp = spessore * (1 + .42 * s(t) + .16 * s2(t))
-        if not chiuso:
-            sp *= min(1, 5 * t, 5 * (1 - t)) ** .6
-        o = tremolio * (w(t) + .22 * w2(t))
-        fuori.append((x + nx * (o + sp / 2), y + ny * (o + sp / 2)))
-        dentro.append((x + nx * (o - sp / 2), y + ny * (o - sp / 2)))
-    pts = lambda L: " ".join(f"{a:.2f} {b:.2f}" for a, b in L)
-    if chiuso:
-        return f'<path fill-rule="evenodd" d="M{pts(fuori)}Z M{pts(dentro[::-1])}Z"/>'
-    return f'<path d="M{pts(fuori)} {pts(dentro[::-1])}Z"/>'
-
-
-def rettangolo(x, y, w, h, r, n=700):
-    """Punti e normali (verso l'esterno) di un rettangolo con gli angoli arrotondati."""
-    lati = [(w - 2 * r, (x + r, y), (1, 0), (0, -1)), (h - 2 * r, (x + w, y + r), (0, 1), (1, 0)),
-            (w - 2 * r, (x + w - r, y + h), (-1, 0), (0, 1)), (h - 2 * r, (x, y + h - r), (0, -1), (-1, 0))]
-    centri = [(x + w - r, y + r), (x + w - r, y + h - r), (x + r, y + h - r), (x + r, y + r)]
-    giro = 2 * (w + h) - 8 * r + 2 * math.pi * r
-    out = []
-    for i, (lung, (sx, sy), (dx, dy), (nx, ny)) in enumerate(lati):
-        m = max(2, round(n * lung / giro))
-        out += [(sx + dx * lung * j / m, sy + dy * lung * j / m, nx, ny) for j in range(m)]
-        cx, cy = centri[i]
-        a0 = [-math.pi / 2, 0, math.pi / 2, math.pi][i]
-        m = max(2, round(n * math.pi * r / 2 / giro))
-        for j in range(m):
-            a = a0 + math.pi / 2 * j / m
-            out.append((cx + r * math.cos(a), cy + r * math.sin(a), math.cos(a), math.sin(a)))
-    return out
-
-
-def cerchio(cx, cy, r, n=500, smerli=0, alto=0.0):
-    """Punti di un cerchio; con smerli > 0 il bordo è ondulato come un piatto a festoni."""
-    out = []
-    for j in range(n):
-        a = 2 * math.pi * j / n
-        rr = r + alto * math.sin(smerli * a)
-        out.append((cx + rr * math.cos(a), cy + rr * math.sin(a), math.cos(a), math.sin(a)))
-    return out
-
-
-def tratto(x1, x2, y, seme=1, spessore=.45):
-    """Una riga dipinta, sottile e un po' storta."""
-    n = 160
-    return pennellata([(x1 + (x2 - x1) * j / (n - 1), y, 0, 1) for j in range(n)],
-                      spessore, .25, seme, chiuso=False)
 
 
 def svg(w, h, dentro, colore=BLU, classe="tela"):
