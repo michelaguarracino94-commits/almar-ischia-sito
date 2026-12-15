@@ -1,0 +1,5 @@
+assets/*.mp4
+renders/
+node_modules/
+.hyperframes/
+boards/stills/*.png
