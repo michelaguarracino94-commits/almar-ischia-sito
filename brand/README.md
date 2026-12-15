@@ -17,6 +17,7 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 | 14 dic 2026 | Lancio Instagram: 9 post, 4 gruppi di storie, copertine in evidenza | da valutare | `social/instagram-lancio/` (piano e immagini) |
 | 15 dic 2026 | Biglietto da visita: fronte con i disegni accennati, retro con il sole e i contatti | da valutare | `brand/biglietti/` |
 | 15 dic 2026 | Confronto logo: il sole, la spirale e la A a vela | da valutare | solo nella [galleria](https://claude.ai/artifact/WyNTL4LFq6WWw5XLoGrLXS) |
+| 15 dic 2026 | Cancelleria nello stile «carta da regalo»: biglietto, conferma di prenotazione, carta del mare | da valutare | `brand/cancelleria/` |
 | — | Cappellini | da fare | — |
 
 ## Note sulle prove
@@ -24,6 +25,8 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 **Biglietto da visita.** 85 × 55 mm con 3 mm di abbondanza, PDF vettoriale per la tipografia. Mancano i contatti (tra parentesi quadre in `brand/biglietti/genera.py`). Da chiarire con la tipografia: colori RGB o CMYK/Pantone.
 
 **Confronto logo.** La spirale e la A a vela vengono da immagini di riferimento di altri marchi: le ho usate solo per valutare la direzione e non sono salvate nel progetto. Conclusione proposta: la direzione più forte è una A di Almar che sia anche vela e onda, disegnata da una persona nello stile a mano dei disegni; fino ad allora resta il sole.
+
+**Cancelleria.** Ripresa l'impostazione di due foto di riferimento (inviti con disegni fitti come carta da regalo, caratteri da macchina da scrivere, mappa disegnata, saluto in corsivo), con i colori e i disegni Almar. Tutto a un solo inchiostro, il blu mare #3D5A80, su carta bianca, cielo o sabbia. Caratteri nuovi solo per questa prova: DM Mono e Yellowtail (in `brand/cancelleria/caratteri/`). Il saluto è «Buon mare!», in italiano anche nelle versioni inglesi. La conferma mostra come esempio il giro dell'isola: la mappa si può fare per ogni uscita del sito. La carta del mare usa i prezzi delle tre stagioni e il pranzo a bordo a € 200 (da confermare se va scritto). Si rifà con `python3 brand/cancelleria/genera.py && node brand/cancelleria/render.js`.
 
 ## Come si aggiunge una prova
 
