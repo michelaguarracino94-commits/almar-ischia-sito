@@ -18,6 +18,7 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 | 15 dic 2026 | Biglietto da visita: fronte con i disegni accennati, retro con il sole e i contatti | da valutare | `brand/biglietti/` |
 | 15 dic 2026 | Confronto logo: il sole, la spirale e la A a vela | da valutare | solo nella [galleria](https://claude.ai/artifact/WyNTL4LFq6WWw5XLoGrLXS) |
 | 15 dic 2026 | Cancelleria nello stile «carta da regalo»: biglietto, conferma di prenotazione, carta del mare | da valutare | `brand/cancelleria/` |
+| 15 dic 2026 | Ceramica dipinta: biglietti, sottobicchieri, conferma di prenotazione, carta del mare | da valutare | `brand/ceramica/` |
 | — | Cappellini | da fare | — |
 
 ## Note sulle prove
@@ -27,6 +28,10 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 **Confronto logo.** La spirale e la A a vela vengono da immagini di riferimento di altri marchi: le ho usate solo per valutare la direzione e non sono salvate nel progetto. Conclusione proposta: la direzione più forte è una A di Almar che sia anche vela e onda, disegnata da una persona nello stile a mano dei disegni; fino ad allora resta il sole.
 
 **Cancelleria.** Ripresa l'impostazione di due foto di riferimento (inviti con disegni fitti come carta da regalo, caratteri da macchina da scrivere, mappa disegnata, saluto in corsivo), con i colori e i disegni Almar. Tutto a un solo inchiostro, il blu mare #3D5A80, su carta bianca, cielo o sabbia. Caratteri nuovi solo per questa prova: DM Mono e Yellowtail (in `brand/cancelleria/caratteri/`). Il saluto è «Buon mare!», in italiano anche nelle versioni inglesi. La conferma mostra come esempio il giro dell'isola: la mappa si può fare per ogni uscita del sito. La carta del mare usa i prezzi delle tre stagioni e il pranzo a bordo a € 200 (da confermare se va scritto). Si rifà con `python3 brand/cancelleria/genera.py && node brand/cancelleria/render.js`.
+
+**Ceramica.** Ripresa l'impostazione di tre foto di riferimento (piatti dipinti a mano e sottobicchieri): fondo crema, un solo disegno al centro, un bordo blu irregolare come tirato col pennello, una scritta a mano, e un pezzo blu notte col logo. Quattro fronti diversi per i biglietti, come un servizio di piatti; quattro sottobicchieri da 95 mm; la mappa dell'uscita dentro un piatto a festoni. Carattere a mano solo per questa prova: Nothing You Could Do (in `brand/ceramica/caratteri/`); per il resto i caratteri del sito. Si rifà con `python3 brand/ceramica/genera.py && node brand/ceramica/render.js`.
+
+Disegni, mappa e testi in comune tra le prove stanno in `brand/comune.py`.
 
 ## Come si aggiunge una prova
 
