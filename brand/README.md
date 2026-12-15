@@ -16,7 +16,7 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 |---|---|---|---|
 | 14 dic 2026 | Lancio Instagram: 9 post, 4 gruppi di storie, copertine in evidenza | da valutare | `social/instagram-lancio/` (piano e immagini) |
 | 15 dic 2026 | Biglietto da visita: fronte con i disegni accennati, retro con il sole e i contatti | da valutare | `brand/biglietti/` |
-| 15 dic 2026 | Confronto logo: il sole, la spirale e la A a vela | da valutare | solo nella galleria, vedi sotto |
+| 15 dic 2026 | Confronto logo: il sole, la spirale e la A a vela | da valutare | solo nella [galleria](https://claude.ai/artifact/WyNTL4LFq6WWw5XLoGrLXS) |
 | — | Cappellini | da fare | — |
 
 ## Note sulle prove
@@ -29,4 +29,4 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 
 1. Una cartella nuova in `brand/` (per esempio `brand/cappellini/`).
 2. Una riga nella tabella qui sopra.
-3. Le immagini nella galleria privata «Almar · prove di brand» su claude.ai, che si aggiorna a ogni prova.
+3. Le immagini nella galleria privata «Almar · prove di brand»: https://claude.ai/artifact/WyNTL4LFq6WWw5XLoGrLXS (si aggiorna a ogni prova).
