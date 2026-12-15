@@ -8,7 +8,6 @@
       /* Almar — video in apertura. Muto, senza testo: logo e titolo li mette il sito sopra. */
       :root {
         --ground: #ffffff; /* bianco delle palette acqua e navy, anche per le righe tra le clip */
-        --gutter: 24px;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
@@ -19,21 +18,6 @@
       }
       .clip { position: absolute; inset: 0; }
       .full { width: 1920px; height: 1080px; object-fit: cover; }
-      .trio {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      .trio video {
-        position: absolute;
-        top: 0;
-        width: 608px;
-        height: 1080px;
-        object-fit: cover;
-      }
-      .p1 { left: var(--gutter); }
-      .p2 { left: calc(var(--gutter) * 2 + 608px); }
-      .p3 { left: calc(var(--gutter) * 3 + 1216px); }
     </style>
   </head>
   <body>
@@ -45,37 +29,30 @@
       data-width="1920"
       data-height="1080"
     >
-      <!-- 1. Ischia, la baia con le barche alla boa -->
+      <!-- 1. Ischia, baia con le barche alla boa -->
       <video id="ischia" class="clip full" src="assets/ischia.mp4" muted playsinline
-        data-start="0" data-duration="3" data-track-index="0"></video>
+        data-start="0" data-duration="2.5" data-track-index="0"></video>
 
-      <!-- 2. La barca: scia, fiancata, poppa -->
-      <div class="trio" data-layout-ignore>
-        <video id="b16" class="clip p1" src="assets/barca16.mp4" muted playsinline
-          data-start="3" data-duration="2.5" data-track-index="1"></video>
-        <video id="b11" class="clip p2" src="assets/barca11.mp4" muted playsinline
-          data-start="3" data-duration="2.5" data-track-index="2"></video>
-        <video id="b13" class="clip p3" src="assets/barca13.mp4" muted playsinline
-          data-start="3" data-duration="2.5" data-track-index="3"></video>
-      </div>
+      <!-- 2. La barca: scia dalla plancia di poppa -->
+      <video id="b16" class="clip full" src="assets/barca16.mp4" muted playsinline
+        data-start="2.5" data-duration="2" data-track-index="0"></video>
 
       <!-- 3. Capri, i Faraglioni -->
       <video id="capri" class="clip full" src="assets/capri.mp4" muted playsinline
-        data-start="5.5" data-duration="3" data-track-index="0"></video>
+        data-start="4.5" data-duration="2.5" data-track-index="0"></video>
 
-      <!-- 4. La barca: timone, passavanti, prendisole -->
-      <div class="trio" data-layout-ignore>
-        <video id="b08" class="clip p1" src="assets/barca08.mp4" muted playsinline
-          data-start="8.5" data-duration="2.5" data-track-index="1"></video>
-        <video id="b23" class="clip p2" src="assets/barca23.mp4" muted playsinline
-          data-start="8.5" data-duration="2.5" data-track-index="2"></video>
-        <video id="b17" class="clip p3" src="assets/barca17.mp4" muted playsinline
-          data-start="8.5" data-duration="2.5" data-track-index="3"></video>
-      </div>
+      <!-- 4. La barca: prendisole a prua, la costa sullo sfondo -->
+      <video id="b17" class="clip full" src="assets/barca17.mp4" muted playsinline
+        data-start="7" data-duration="2" data-track-index="0"></video>
 
       <!-- 5. Positano -->
       <video id="positano" class="clip full" src="assets/positano.mp4" muted playsinline
-        data-start="11" data-duration="3" data-track-index="0"></video>
+        data-start="9" data-duration="2.5" data-track-index="0"></video>
+
+      <!-- 6. La barca: il cruscotto Fratelli Aprea -->
+      <video id="b24" class="clip full" src="assets/barca24.mp4" muted playsinline
+        data-start="11.5" data-duration="2.5" data-track-index="0"></video>
+
     </div>
     <script>
       window.__timelines = window.__timelines || {};
