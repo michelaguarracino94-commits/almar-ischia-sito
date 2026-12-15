@@ -9,14 +9,17 @@ V = "2"
 V2 = "16"
 V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
-# boat clips from the Drive folder (numbers on anteprima/azzurro/video.html): 15, 13, 7, 12 in the centre; 11 left; 10 right
-CENTRE = ["822543a2184949d8b04ef7e83958833b", "3c138e336c45498681b1ae01aeb95dee", "6fe7775adab741ccad05b719232bd6d6", "9922cfa0e3b1402884e1adb6dc64657e"]
-SIDES = ('<video class="hero-side l" muted loop playsinline preload="none" aria-hidden="true"><source src="' + vid("196c0279cbd3469da652a9525498aee0") + '" type="video/mp4"></video>'
-         '<video class="hero-side r" muted loop playsinline preload="none" aria-hidden="true"><source src="' + vid("74ae797cd12f4ca7ac1f2cce9150eee3") + '" type="video/mp4"></video>')
-HERO_JS = ('<script>(()=>{const v=document.querySelector(".hero-v");if(!v)return;const all=[...document.querySelectorAll(".hero video")];'
-           'if(matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>{x.removeAttribute("autoplay");x.pause()});return}'
-           'document.querySelectorAll(".hero-side").forEach(x=>{if(getComputedStyle(x).display!=="none"){x.preload="auto";x.play().catch(()=>{})}});'
-           'const c=v.dataset.clips.split(" ");let i=0;v.addEventListener("ended",()=>{i=(i+1)%c.length;v.src=c[i];v.play().catch(()=>{})})})();</script>')
+# opening video (video/apertura, HyperFrames, 15/12/2026): 14 s loop, Ischia - boat - Capri - boat - Positano - boat.
+# Two files in Wix Media, served as uploaded (no Wix re-encoding): 1920x1080 for computers, 1080x1920 for phones held upright.
+HERO_PC = V_ + "681e1741bade4168a1d131dd67344f62/file"
+HERO_TEL = V_ + "0dda0e9ca3ab45e88d079f25530327df/file"
+HERO_LABEL = {"it": "Il golfo dalla barca e dall’alto: Ischia, Capri, Positano e la Costiera", "en": "The Gulf from the boat and from above: Ischia, Capri, Positano and the Amalfi Coast"}
+HERO_POSTER = "https://static.wixstatic.com/media/600071_681e1741bade4168a1d131dd67344f62f000.jpg"
+# the rotating title follows the shot on screen: [end of shot in seconds, word index in ROT] (0 = the Gulf of Naples)
+HERO_JS = ('<script>(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!v)return;'
+           'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}if(!r)return;'
+           'const w=[...r.children],T=[[2.5,1],[4.5,0],[7,3],[9,0],[11.5,4],[99,0]];let k=-1;const f=()=>{const t=v.currentTime;let n=0;'
+           'for(const[e,i]of T)if(t<e){n=i;break}if(n!==k){w.forEach((x,j)=>x.classList.toggle("on",j===n));k=n}requestAnimationFrame(f)};requestAnimationFrame(f)})();</script>')
 HERO_IMG = re.compile(r'<img src="([^"]+)" alt="([^"]+)" fetchpriority="high">')
 FONTS_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">'
 FONTS_NEW = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@300..600&display=swap">'
@@ -97,8 +100,7 @@ IG_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="c
           '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>')
 ROT = {"it": ("Il Golfo di Napoli, dal mare", ["Il Golfo di Napoli", "Ischia", "Procida", "Capri", "la Costiera", "Ventotene"], "dal mare"),
        "en": ("The Gulf of Naples, from the sea", ["The Gulf of Naples", "Ischia", "Procida", "Capri", "the Amalfi Coast", "Ventotene"], "from the sea")}
-ROT_JS = ('<script>(()=>{const r=document.querySelector(".rot");if(!r||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
-          'const w=[...r.children];let i=0;setInterval(()=>{w[i].classList.remove("on");i=(i+1)%w.length;w[i].classList.add("on")},3200)})();</script>')
+ROT_JS = ""  # the title now follows the video: see HERO_JS
 MULTI = {
     "it": '<section class="sec multi"><div class="wrap two-col"><div class="lh"><h2 class="h2">Più giorni, la barca resta con voi</h2></div><div class="rh">'
           '<p class="lead">La barca si può noleggiare anche per più giorni. Gli ospiti soggiornano in hotel nella destinazione che preferiscono, e la barca resta al porto, a loro piena disposizione per tutta la durata del soggiorno.</p>'
@@ -202,7 +204,7 @@ def new_direction(h, name):
         if old:
             rot = '<span class="rot" aria-hidden="true">' + "".join('<span%s>%s,</span>' % (' class="on"' if k == 0 else "", w) for k, w in enumerate(words)) + "</span>"
             h = h.replace(old.group(0), '<h1 aria-label="%s">%s<br><span class="script" aria-hidden="true">%s</span></h1>' % (full, rot, tail), 1)
-            h = h.replace("</body>", ROT_JS + "\n</body>", 1)
+            pass  # title script: HERO_JS
         h = h.replace('<footer class="foot">', igp(lang) + '\n<footer class="foot">', 1)
     h = h.replace('<p class="foot-sea">Can’t wait to <i>sea</i> you</p>', '<p class="foot-sea">Can’t wait to <i>sea</i> you</p>\n<a class="foot-ig" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="Instagram @almar.ischia">' + IG_SVG + "</a>", 1)
     h = footer_legal(h, lang)
@@ -214,9 +216,8 @@ def apply(h, p, name=""):
     h = h.replace("</head>", f'<link rel="stylesheet" href="/css/palette-{p}.css?v={V}">\n<link rel="stylesheet" href="/css/venezia.css?v={V2}">\n<link rel="stylesheet" href="/css/caratteri.css?v=1">\n</head>')
     h = h.replace(FONTS_OLD, FONTS_NEW, 1)
     if '<div class="hero-logo">' in h:
-        h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted playsinline preload="auto" poster="' + m.group(1) + '" aria-label="' + m.group(2)
-                         + '" data-clips="' + " ".join(vid(x) for x in CENTRE) + '"><source src="' + vid(CENTRE[0]) + '" type="video/mp4"></video>', h, count=1)
-        h = h.replace('<div class="hero-logo">', SIDES + '\n<div class="hero-logo">', 1)
+        h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted loop playsinline preload="auto" poster="' + HERO_POSTER + '" aria-label="' + HERO_LABEL["it" if '<html lang="it"' in h else "en"]
+                         + '"><source media="(max-width:899px) and (orientation:portrait)" src="' + HERO_TEL + '" type="video/mp4"><source src="' + HERO_PC + '" type="video/mp4"></video>', h, count=1)
         h = h.replace('</section>', '</section>' + HERO_JS, 1)
     if '<span aria-current="page">America’s Cup</span></nav><h1>' in h:
         h = h.replace('</nav><h1>', '</nav><i class="segno barca" aria-hidden="true"></i><h1>', 1)
