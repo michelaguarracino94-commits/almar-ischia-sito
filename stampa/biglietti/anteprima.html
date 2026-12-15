@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Almar · anteprima biglietto</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#F2EFE7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;overflow:hidden;position:relative}
+/* sul fondo, il ventaglio del sito in grande e appena visibile, come la conchiglia del riferimento */
+body::before{content:"";position:absolute;inset:-200px;background:#E9E3D6;
+  -webkit-mask:url(/social/sorgente/segni/ventaglio.svg) center/1150px no-repeat;mask:url(/social/sorgente/segni/ventaglio.svg) center/1150px no-repeat;opacity:.7}
+img{width:760px;position:relative;box-shadow:0 2px 3px rgba(13,27,42,.25),0 24px 50px rgba(13,27,42,.22)}
+</style></head><body>
+<img src="fronte.png" alt="Fronte del biglietto">
+<img src="retro.png" alt="Retro del biglietto">
+</body></html>
