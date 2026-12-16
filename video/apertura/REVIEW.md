@@ -37,3 +37,6 @@ Controllati con l'elenco di HyperFrames dei segni tipici di un lavoro generato (
 ## Decisioni di Michela (16/12/2026)
 - Sì: niente entrata a cascata; il titolo cambia di colpo insieme al taglio del video; «Richiedi» / «Request» al posto di «Prenota» / «Book» sui bottoni.
 - No: il bottone laterale rettangolare. Resta il bottone tondo con la freccia e la scritta in verticale.
+
+## Colori: clip dei luoghi e clip della barca (16/12/2026)
+`media-treatment --analyze` su ogni clip: le clip gratuite hanno neri pieni (minimo 6–10 su 255) e bianchi al massimo (255), Capri molto saturo (27); le clip della barca hanno neri più morbidi (14–23), bianchi più bassi (224–236) e mare turchese. Tre proposte in `grade/grades.json` (A leggero, B medio, C turchese), confrontate con `grade-compare` su Capri, Ischia e Positano. In attesa della scelta di Michela.
