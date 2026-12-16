@@ -16,6 +16,6 @@ Procida: nessuna clip gratuita verificata trovata (solo a pagamento).
 
 ## Pubblicato (15/12/2026)
 
-- Due file in Wix Media, usati così come sono stati caricati: computer 1920×1080 (`600071_681e1741bade4168a1d131dd67344f62`, 8,8 MB) e telefono verticale 1080×1920 (`600071_0dda0e9ca3ab45e88d079f25530327df`, 6,8 MB, da `compositions/telefono.html`).
+- Due file in Wix Media, usati così come sono stati caricati: computer 1920×1080 (`600071_554556a053794d98933ade92a1e0583f`, 8,8 MB) e telefono verticale 1080×1920 (`600071_daa64b918bd7478bacb488bf9fe0805d`, 6,8 MB, da `compositions/telefono.html`).
 - Nelle home di acqua e navy (it e en) il titolo segue l'inquadratura: Ischia, il Golfo di Napoli, Capri, il Golfo di Napoli, la Costiera, il Golfo di Napoli. Procida e Ventotene non compaiono più nel titolo perché nel video non ci sono.
 - Lo script è in `tools/build_palette.py` (HERO_PC, HERO_TEL, HERO_JS).
