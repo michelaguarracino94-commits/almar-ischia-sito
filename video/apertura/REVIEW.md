@@ -17,3 +17,10 @@ Fatta con i comandi di revisione di HyperFrames: `check --include-unmounted --js
 ## Non controllato
 - Il sito su un telefono vero (solo simulato nel browser).
 - La velocità di caricamento su rete mobile.
+
+## Seconda revisione, dopo le correzioni (16/12/2026)
+Stessi comandi (`check`, `snapshot --review`, `measure`) e stessa prova sulle pagine online.
+- Luminosità dietro il titolo sul computer: scia 146 → 111, prua 160 → 125, ultima clip della barca 134 → 110. Il titolo si legge su tutte le inquadrature.
+- Il marchio «LOWRANCE» e la sovrapposizione con «Fratelli Aprea» non ci sono più: la clip del cruscotto è stata tolta.
+- Resta (P2): sul telefono, durante la prua (7–9 s), la scritta piccola «Marina di Forio · Ischia» in fondo passa sopra il cuscino chiaro. Il titolo grande sta nel riquadro bianco e non ne risente.
+- Resta (P2): sul computer, a 8 s, «dal mare» tocca il bordo del cuscino; si legge.
