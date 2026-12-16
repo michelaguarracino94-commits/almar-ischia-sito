@@ -40,3 +40,4 @@ Controllati con l'elenco di HyperFrames dei segni tipici di un lavoro generato (
 
 ## Colori: clip dei luoghi e clip della barca (16/12/2026)
 `media-treatment --analyze` su ogni clip: le clip gratuite hanno neri pieni (minimo 6–10 su 255) e bianchi al massimo (255), Capri molto saturo (27); le clip della barca hanno neri più morbidi (14–23), bianchi più bassi (224–236) e mare turchese. Tre proposte in `grade/grades.json` (A leggero, B medio, C turchese), confrontate con `grade-compare` su Capri, Ischia e Positano. In attesa della scelta di Michela.
+- Scelta di Michela: B medio. Applicata con `media-treatment --apply` a Ischia, Capri e Positano (computer e telefono). `check` senza errori, `snapshot --review` controllato: luoghi e barca ora hanno lo stesso tono. Video rifatto; da ripubblicare dopo l'ok di Michela.
