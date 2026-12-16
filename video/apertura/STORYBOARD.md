@@ -16,7 +16,7 @@ Procida: nessuna clip gratuita verificata trovata (solo a pagamento).
 
 ## Pubblicato (15/12/2026)
 
-- Due file in Wix Media, usati così come sono stati caricati: computer 1920×1080 (`600071_554556a053794d98933ade92a1e0583f`, 8,8 MB) e telefono verticale 1080×1920 (`600071_daa64b918bd7478bacb488bf9fe0805d`, 6,8 MB, da `compositions/telefono.html`).
+- Due file in Wix Media, usati così come sono stati caricati: computer 1920×1080 (`600071_08201d86bbd94acdae5edd8af014644f`, 8,8 MB) e telefono verticale 1080×1920 (`600071_24c69c48836741f2aaff7b05f75358ba`, 6,8 MB, da `compositions/telefono.html`).
 - Nelle home di acqua e navy (it e en) il titolo segue l'inquadratura: Ischia, il Golfo di Napoli, Capri, il Golfo di Napoli, la Costiera, il Golfo di Napoli. Procida e Ventotene non compaiono più nel titolo perché nel video non ci sono.
 - Lo script è in `tools/build_palette.py` (HERO_PC, HERO_TEL, HERO_JS).
 
@@ -24,4 +24,4 @@ Procida: nessuna clip gratuita verificata trovata (solo a pagamento).
 - Scia (2): inquadrata più in basso, sulla plancia in legno scuro.
 - Prua (4): inquadrata più in alto, più mare e costa, meno cuscino.
 - Cruscotto (6) sostituito dalla clip 11, la fiancata in navigazione: niente più marchio «LOWRANCE» e niente scritta sotto il logo.
-- File nuovi in Wix Media: computer `600071_554556a053794d98933ade92a1e0583f`, telefono `600071_daa64b918bd7478bacb488bf9fe0805d`.
+- File nuovi in Wix Media: computer `600071_08201d86bbd94acdae5edd8af014644f`, telefono `600071_24c69c48836741f2aaff7b05f75358ba`.

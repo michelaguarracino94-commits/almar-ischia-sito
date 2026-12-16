@@ -11,10 +11,10 @@ V_ = "https://video.wixstatic.com/video/600071_"
 def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 # opening video (video/apertura, HyperFrames, 15/12/2026): 14 s loop, Ischia - boat - Capri - boat - Positano - boat.
 # Two files in Wix Media, served as uploaded (no Wix re-encoding): 1920x1080 for computers, 1080x1920 for phones held upright.
-HERO_PC = V_ + "554556a053794d98933ade92a1e0583f/file"
-HERO_TEL = V_ + "daa64b918bd7478bacb488bf9fe0805d/file"
+HERO_PC = V_ + "08201d86bbd94acdae5edd8af014644f/file"
+HERO_TEL = V_ + "24c69c48836741f2aaff7b05f75358ba/file"
 HERO_LABEL = {"it": "Il golfo dalla barca e dall’alto: Ischia, Capri, Positano e la Costiera", "en": "The Gulf from the boat and from above: Ischia, Capri, Positano and the Amalfi Coast"}
-HERO_POSTER = "https://static.wixstatic.com/media/600071_554556a053794d98933ade92a1e0583ff000.jpg"
+HERO_POSTER = "https://static.wixstatic.com/media/600071_08201d86bbd94acdae5edd8af014644ff000.jpg"
 # the rotating title follows the shot on screen: [end of shot in seconds, word index in ROT] (0 = the Gulf of Naples)
 HERO_JS = ('<script>(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!v)return;'
            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}if(!r)return;'
