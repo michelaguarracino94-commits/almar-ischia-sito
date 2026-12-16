@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 node_modules/
 .env
+# progetto del video in apertura: sta nel ramo claude/nice-shannon-ow3gho
+video/
