@@ -46,8 +46,26 @@ DECIDERE = [
 ]
 
 
-def logo(cls):
+def logo(cls=""):
+    """Primario: il sole sopra il nome, ISCHIA piccolo sotto."""
     return f'<div class="logo {cls}">{segno("sole")}<b>Almar</b><small>Ischia</small></div>'
+
+
+def logo2():
+    """Secondario: in riga, per la testata del sito, le firme e le cose basse e larghe."""
+    return f'<div class="logo2">{segno("sole")}<b>Almar</b><i></i><small>Ischia</small></div>'
+
+
+def logo3(tondo=False):
+    """Logo singolo: il sole da solo; nel tondo per l'immagine del profilo e l'icona del sito."""
+    return f'<div class="logo3{" tondo" if tondo else ""}">{segno("sole")}</div>'
+
+
+LOGHI = [
+    ("Primario", logo(), "Il marchio intero. Su tutto quello che ha spazio: la home, i biglietti, la ceramica, le cartoline."),
+    ("Secondario", logo2(), "In riga, per gli spazi bassi e larghi: la testata del sito, la firma delle email, le conferme."),
+    ("Logo singolo", logo3(), "Il sole da solo, quando il nome si legge già vicino o non serve: i sottobicchieri, il timbro, i dettagli."),
+]
 
 
 html = f"""<!DOCTYPE html>
@@ -57,19 +75,23 @@ html = f"""<!DOCTYPE html>
 
 <header class="top">
   <div class="mark">{segno("sole")}<span>Almar · brand board</span></div>
-  <p>Marina di Forio, Ischia · dicembre 2026 · tutto quello che c'è finora, in una tavola</p>
+  <p>Marina di Forio, Ischia · dicembre 2026 · loghi, colori, caratteri, disegni, voce e le prove, in una tavola</p>
 </header>
 
-<section class="riga r1">
-  <div class="blocco b-logo">
-    <h2>Logo</h2>
-    <div class="loghi">
-      <div class="tile chiaro">{logo("")}</div>
-      <div class="tile scuro">{logo("")}</div>
-    </div>
-    <p class="nota">Il sole sopra il nome, ISCHIA piccolo e spaziato sotto. Su bianco o sabbia in blu notte, su blu notte in bianco.</p>
+<section class="riga r0">
+  <h2>Logo</h2>
+  <div class="suite">
+    {"".join(f'<div class="pezzo"><span class="uso">{n}</span><div class="tile chiaro">{l}</div><div class="tile scuro">{l}</div><p class="nota">{d}</p></div>' for n, l, d in LOGHI)}
   </div>
+  <div class="usi">
+    <figure><div class="avatar">{logo3(True)}</div><figcaption>Profilo Instagram</figcaption></figure>
+    <figure><div class="fav"><span>{logo3(True)}</span><span class="piccolo">{logo3(True)}</span></div><figcaption>Icona del sito, 64 e 32 px</figcaption></figure>
+    <figure><div class="spazio">{logo()}<i class="m"></i></div><figcaption>Spazio libero intorno, proposta: almeno l'altezza del sole</figcaption></figure>
+  </div>
+  <p class="nota">Tutti e tre vengono dallo stesso sole disegnato a mano e dallo stesso ALMAR in Bebas Neue spaziato. Un colore solo per volta: blu notte su chiaro, bianco su blu notte.</p>
+</section>
 
+<section class="riga r1">
   <div class="blocco b-colori">
     <h2>Colori</h2>
     <div class="bande">

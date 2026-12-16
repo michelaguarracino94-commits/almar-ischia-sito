@@ -29,7 +29,7 @@ h2{font:400 46px/1 var(--disp);letter-spacing:.08em;margin-bottom:30px}
 
 .riga{padding-bottom:70px;margin-bottom:70px;border-bottom:1px solid #cfd6dc}
 .r1,.r2{display:grid;gap:90px}
-.r1{grid-template-columns:1.15fr 1fr 1.05fr}
+.r1{grid-template-columns:1fr 1fr}
 .r2{grid-template-columns:1.5fr 1fr}
 
 /* logo */
@@ -92,3 +92,27 @@ h2{font:400 46px/1 var(--disp);letter-spacing:.08em;margin-bottom:30px}
 .piede .g{font-size:40px;color:var(--notte)}
 .g em{font-style:normal}
 .banda:last-child{outline:1px solid #b9c2c9}
+
+/* loghi: primario, secondario, singolo */
+.suite{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pezzo{display:grid;gap:16px;align-content:start}
+.pezzo .uso{margin-bottom:0}
+.pezzo .tile{aspect-ratio:16/10}
+.pezzo .nota{margin-top:6px}
+.logo2{display:flex;align-items:center;gap:22px}
+.logo2 .segno{width:64px;color:currentColor}
+.logo2 b{font:400 72px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.logo2 i{width:1.5px;height:44px;background:currentColor;opacity:.55}
+.logo2 small{font:400 15px/1 var(--sans);letter-spacing:.62em;text-transform:uppercase}
+.logo3 .segno{width:150px;color:currentColor}
+.logo3.tondo{width:100%;height:100%;border-radius:50%;background:var(--notte);display:grid;place-items:center}
+.logo3.tondo .segno{width:58%;color:#fff}
+.usi{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:50px;align-items:end}
+.usi figure>div{height:230px;display:grid;place-items:center;background:#fff;outline:1px solid #dcdcd6}
+.avatar .logo3{width:170px;height:170px}
+.fav{grid-auto-flow:column;gap:40px;justify-content:center;align-items:center}
+.fav .logo3{width:64px;height:64px}
+.fav .piccolo .logo3{width:32px;height:32px}
+.spazio{position:relative}
+.spazio .logo{color:var(--notte);transform:scale(.62);outline:3px dashed var(--mare);outline-offset:60px}
+.spazio .m{display:none}
