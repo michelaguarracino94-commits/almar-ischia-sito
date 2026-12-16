@@ -20,6 +20,7 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 | 15 dic 2026 | Cancelleria nello stile «carta da regalo»: biglietto, conferma di prenotazione, carta del mare | da valutare | `brand/cancelleria/` |
 | 15 dic 2026 | Ceramica dipinta: biglietti, sottobicchieri, conferma di prenotazione, carta del mare | da valutare | `brand/ceramica/` |
 | 15 dic 2026 | Cartoline da dare agli ospiti: sei fronti e il retro da scrivere e spedire | da valutare | `brand/cartoline/` |
+| 16 dic 2026 | Brand board: logo, colori, caratteri, disegni, voce, tutte le prove e le scelte ancora aperte in una tavola | da valutare | `brand/board/` |
 | — | Cappellini | da fare | — |
 
 ## Note sulle prove
@@ -33,6 +34,8 @@ Le basi comuni stanno nel sito e nei materiali Instagram, e ogni prova le ripren
 **Ceramica.** Ripresa l'impostazione di tre foto di riferimento (piatti dipinti a mano e sottobicchieri): fondo crema, un solo disegno al centro, un bordo blu irregolare come tirato col pennello, una scritta a mano, e un pezzo blu notte col logo. Quattro fronti diversi per i biglietti, come un servizio di piatti; quattro sottobicchieri da 95 mm; la mappa dell'uscita dentro un piatto a festoni. Carattere a mano solo per questa prova: Nothing You Could Do (in `brand/ceramica/caratteri/`); per il resto i caratteri del sito. Si rifà con `python3 brand/ceramica/genera.py && node brand/ceramica/render.js`.
 
 **Cartoline.** Nello stile della ceramica, 148 × 105 mm con 3 mm di abbondanza. Sei fronti: «Saluti da Ischia» con la mappa del giro dell'isola, la barca, il tramonto, i limoni, «alla boa» con i disegni intorno, e una blu notte col logo. Le scritte dei fronti sono in italiano anche per gli stranieri; sul retro ogni cartolina è spiegata in italiano e in inglese, con lo spazio per il messaggio, il francobollo e l'indirizzo. Il PDF alterna fronte e retro per la stampa. Si rifà con `python3 brand/cartoline/genera.py && node brand/cartoline/render.js`.
+
+**Brand board.** Una tavola sola (2400 px di larghezza, PNG e PDF) per vedere il marchio nell'insieme: logo chiaro e scuro, i sei blu (e in piccolo la palette acqua del sito), Bebas Neue, Gambetta e Figtree, i 21 disegni, le frasi di Almar, il sito, il video in apertura, Instagram e le quattro prove di stampa. In fondo le cinque scelte ancora da fare. Il corsivo Gambetta è in `brand/board/caratteri/` (Fontshare, gratuito anche per uso commerciale). Si rifà con `python3 brand/board/genera.py && node brand/board/render.js`.
 
 Disegni, pennello, mappa e testi in comune tra le prove stanno in `brand/comune.py`.
 

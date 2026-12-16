@@ -1,0 +1,94 @@
+/* Brand board Almar: caratteri del sito, colori del brand, nessun effetto. */
+@font-face{font-family:"Bebas Neue";src:url(../../social/sorgente/caratteri/BebasNeue.woff2) format("woff2")}
+@font-face{font-family:"Figtree";src:url(../../social/sorgente/caratteri/Figtree.woff2) format("woff2");font-weight:300 900}
+@font-face{font-family:"Gambetta";src:url(caratteri/Gambetta-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Gambetta";src:url(caratteri/Gambetta-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+
+:root{--notte:#0D1B2A;--blu:#1B263B;--mare:#3D5A80;--grigio:#4B6B7C;--cielo:#C8D9E6;--sabbia:#F2EFE7;
+  --disp:"Bebas Neue",sans-serif;--serif:"Gambetta",serif;--sans:"Figtree",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--sabbia)}
+body{color:var(--notte);font:400 22px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+.board{width:2400px;padding:90px 110px 80px}
+img{display:block;width:100%}
+figure{margin:0}
+figcaption{font:500 16px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);margin-top:14px}
+.segno{display:block;width:100%;height:auto;color:var(--notte)}
+
+h2{font:400 46px/1 var(--disp);letter-spacing:.08em;margin-bottom:30px}
+.nota{font-size:19px;color:var(--grigio);max-width:44em;margin-top:22px}
+.no{color:var(--mare)}
+.g{font-family:var(--serif);font-style:italic}
+.b{font-family:var(--disp);letter-spacing:.04em}
+
+/* testata */
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--notte);padding-bottom:28px;margin-bottom:70px}
+.mark{display:flex;align-items:center;gap:22px;font:400 64px/1 var(--disp);letter-spacing:.1em}
+.mark .segno{width:70px}
+.top p{font-size:19px;color:var(--grigio);letter-spacing:.04em}
+
+.riga{padding-bottom:70px;margin-bottom:70px;border-bottom:1px solid #cfd6dc}
+.r1,.r2{display:grid;gap:90px}
+.r1{grid-template-columns:1.15fr 1fr 1.05fr}
+.r2{grid-template-columns:1.5fr 1fr}
+
+/* logo */
+.loghi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{aspect-ratio:1/1.08;display:grid;place-items:center}
+.chiaro{background:#fff;color:var(--notte);outline:1px solid #dcdcd6}
+.scuro{background:var(--notte);color:#fff}
+.logo{display:grid;justify-items:center;gap:14px}
+.logo .segno{width:92px;color:currentColor}
+.logo b{font:400 92px/.9 var(--disp);letter-spacing:.16em;margin-right:-.16em;text-transform:uppercase}
+.logo small{font:400 15px/1 var(--sans);letter-spacing:.62em;margin-right:-.62em;text-transform:uppercase}
+
+/* colori */
+.bande{display:grid;grid-template-columns:repeat(6,1fr);height:340px}
+.banda{display:flex;flex-direction:column;justify-content:flex-end;padding:16px 12px;font-size:15px;line-height:1.3}
+.banda b{font-weight:600;font-size:16px}
+.banda:last-child{outline:1px solid #dcdcd6;outline-offset:-1px}
+.alt{margin-top:34px;padding-top:22px;border-top:1px solid #cfd6dc}
+.alt-t,.alt-n{display:block;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--grigio)}
+.alt-n{letter-spacing:.04em;text-transform:none;margin-top:10px}
+.chips{display:flex;margin-top:14px}
+.chips i{width:54px;height:54px;outline:1px solid #dcdcd6;outline-offset:-1px}
+
+/* caratteri */
+.font{padding:24px 0;border-top:1px solid #cfd6dc}
+.font:first-of-type{border-top:0;padding-top:0}
+.uso{display:block;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);margin-bottom:10px}
+.f-bebas p{font:400 104px/.95 var(--disp);letter-spacing:.03em}
+.f-gambetta p{font:italic 400 96px/1 var(--serif)}
+.f-figtree p{font-size:26px;line-height:1.45;max-width:30em}
+
+/* disegni */
+.segni{display:grid;grid-template-columns:repeat(11,1fr);gap:34px 26px}
+.segni figure{display:grid;justify-items:center}
+.segni .segno{width:84px;height:84px}
+.segni figcaption{font-size:12px;letter-spacing:.1em;margin-top:10px}
+
+/* voce */
+.frasi{list-style:none}
+.frasi li{font-size:54px;line-height:1.1;padding:16px 0;border-top:1px solid #cfd6dc}
+.frasi li:first-child{border-top:0;padding-top:0}
+.frasi .b{font-size:50px}
+
+/* digitale */
+.digitale{display:grid;grid-template-columns:1fr 1fr .5fr;gap:30px;align-items:end}
+.digitale img{outline:1px solid #cfd6dc}
+.video{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
+
+/* carta */
+.carta{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;align-items:start}
+.carta img{aspect-ratio:7/5;object-fit:cover}
+
+/* da decidere */
+.r5{border-bottom:2px solid var(--notte);margin-bottom:34px;padding-bottom:60px}
+.decidere{display:grid;grid-template-columns:repeat(5,1fr);gap:44px;list-style:none;counter-reset:d}
+.decidere li{font-size:20px;line-height:1.45;color:var(--blu);border-top:2px solid var(--mare);padding-top:20px}
+.decidere b{display:block;font:400 34px/1 var(--disp);letter-spacing:.06em;color:var(--notte);margin-bottom:10px}
+
+.piede{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;color:var(--grigio)}
+.piede .g{font-size:40px;color:var(--notte)}
+.g em{font-style:normal}
+.banda:last-child{outline:1px solid #b9c2c9}
