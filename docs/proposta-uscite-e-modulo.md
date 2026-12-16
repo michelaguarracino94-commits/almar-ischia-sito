@@ -1,6 +1,6 @@
 # Uscite e modulo di richiesta: proposta ispirata ad Airbabo
 
-16 dicembre 2026 · per le anteprime acqua e navy · da approvare
+16 dicembre 2026 · per le anteprime acqua e navy · approvata da Michela («Tieni tutte») e pubblicata nelle anteprime: `js/experience-uscita-anteprima.js` e `js/richiesta-anteprima.js`
 
 Ho letto le pagine di Airbabo (Ischia, Ischia e Procida, Capri, Costiera Amalfitana, Sorrento, Ponza e Ventotene) e il loro modulo. Da loro prendo **la struttura**, non le frasi:
 
