@@ -24,3 +24,12 @@ Stessi comandi (`check`, `snapshot --review`, `measure`) e stessa prova sulle pa
 - Il marchio «LOWRANCE» e la sovrapposizione con «Fratelli Aprea» non ci sono più: la clip del cruscotto è stata tolta.
 - Resta (P2): sul telefono, durante la prua (7–9 s), la scritta piccola «Marina di Forio · Ischia» in fondo passa sopra il cuscino chiaro. Il titolo grande sta nel riquadro bianco e non ne risente.
 - Resta (P2): sul computer, a 8 s, «dal mare» tocca il bordo del cuscino; si legge.
+
+## Testi e bottoni sopra il video (16/12/2026)
+Controllati con l'elenco di HyperFrames dei segni tipici di un lavoro generato («BANNED by default» in `spec.md`, «Tells» in `story.md` §8, «Defaults that look generated» in `motion.md`), con `snapshot --zoom .hero` sulla pagina online e con il CSS online (`venezia.css`, `rifinitura.css`, `editoriale.css`).
+- P0 · all'apertura logo, titolo e «Marina di Forio · Ischia» entrano uno dopo l'altro sfumando e salendo (`venezia.css`, animazione `up`). È il segno più tipico, e Michela non l'ha chiesto → apparire subito, fermi, insieme al video.
+- P1 · il titolo che cambia: ogni parola sfuma e sale di 0,25 em (`rifinitura.css`, `.rot`) → cambio netto, nello stesso istante del taglio del video.
+- P1 · a destra un bottone tondo con la freccia e la scritta «Prenota una giornata» ruotata in verticale, molto piccola; a sinistra «MENU» ruotato. Bottoni tondi ed etichette piccole ruotate sono modelli da template → un bottone rettangolare con la scritta orizzontale, come «Prenota» sul telefono.
+- P1 · testo: «Prenota» / «Book a day» promette una prenotazione, ma il sito manda una richiesta → «Richiedi una giornata» / «Request a day» (da decidere con Michela).
+- P2 · su computer il logo compare due volte: piccolo in alto a sinistra e grande al centro.
+- Tenuti: Gambetta corsivo per «dal mare», Bebas Neue, «ISCHIA» spaziato sotto il logo: sono scelte di Michela e parte del marchio, non impostazioni predefinite.
