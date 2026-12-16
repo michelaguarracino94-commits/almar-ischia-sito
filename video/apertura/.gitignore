@@ -5,3 +5,4 @@ node_modules/
 boards/stills/*.png
 review/
 grade/*.png
+grade/*.jpg
