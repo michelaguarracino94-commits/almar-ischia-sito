@@ -33,3 +33,7 @@ Controllati con l'elenco di HyperFrames dei segni tipici di un lavoro generato (
 - P1 · testo: «Prenota» / «Book a day» promette una prenotazione, ma il sito manda una richiesta → «Richiedi una giornata» / «Request a day» (da decidere con Michela).
 - P2 · su computer il logo compare due volte: piccolo in alto a sinistra e grande al centro.
 - Tenuti: Gambetta corsivo per «dal mare», Bebas Neue, «ISCHIA» spaziato sotto il logo: sono scelte di Michela e parte del marchio, non impostazioni predefinite.
+
+## Decisioni di Michela (16/12/2026)
+- Sì: niente entrata a cascata; il titolo cambia di colpo insieme al taglio del video; «Richiedi» / «Request» al posto di «Prenota» / «Book» sui bottoni.
+- No: il bottone laterale rettangolare. Resta il bottone tondo con la freccia e la scritta in verticale.

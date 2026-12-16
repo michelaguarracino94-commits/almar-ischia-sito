@@ -235,10 +235,17 @@ def apply(h, p, name=""):
         h = h.replace('<section class="plede">', '<section class="plede"><i class="segno ' + DRAW[name] + '" aria-hidden="true"></i>', 1)
     if 'class="wall"' in h:
         h = h.replace("</body>", WALL_JS + "\n</body>", 1)
-    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=13">', 1)
+    h = h.replace('<link rel="stylesheet" href="/css/caratteri.css?v=1">', '<link rel="stylesheet" href="/css/caratteri.css?v=1">\n<link rel="stylesheet" href="/css/rifinitura.css?v=14">', 1)
     h = h.replace('<div class="lbl-in">', '<div class="lbl-in"><i class="segno stella lbl-s" aria-hidden="true"></i>', 1)
     h = new_direction(h, name)
+    for a, b in CTA:
+        h = h.replace(a, b)
     return photos(h, name)
+# 16/12/2026: the site sends a request, it does not book: the buttons say so (it + en)
+CTA = [(">Prenota una giornata<", ">Richiedi una giornata<"), (">Book a day<", ">Request a day<"),
+       (">Prenota</a>", ">Richiedi</a>"), (">Book</a>", ">Request</a>"),
+       (">Prenota questa giornata<", ">Richiedi questa giornata<"), (">Book this day<", ">Request this day<"),
+       (">Prenota la tua giornata<", ">Richiedi la tua giornata<"), (">Book your day<", ">Request your day<")]
 if __name__ == "__main__":
     for p in PALETTES:
         dst = os.path.join(HERE, "..", "site", "anteprima", p)

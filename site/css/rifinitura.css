@@ -187,3 +187,7 @@ a[hreflang]{display:inline-flex;align-items:center;justify-content:center;min-wi
 .foot-legal{margin-top:6px}
 .foot .foot-legal p{font-size:13px;line-height:1.6;margin:4px 0;opacity:.85;text-transform:none;letter-spacing:.01em}
 .foot .foot-legal a{display:inline;padding:0;font-size:13px;text-transform:none;letter-spacing:.01em;color:inherit}
+
+/* 16/12/2026, after the review of the opening: nothing slides in, the title cuts with the video (the round side button stays, as Michela asked) */
+html body .hero-logo,html body .hero h1,html body .hero .where{animation:none}
+html body .rot>span{transition:none;transform:none}
