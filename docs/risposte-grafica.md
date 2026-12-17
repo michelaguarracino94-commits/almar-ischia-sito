@@ -40,3 +40,4 @@ Testo originale nel file .docx caricato in chat; qui le risposte, parola per par
 - La scritta ALMAR del logo usa Marcellus, il carattere della direzione Terracotta.
 - Alla fine potrebbe chiedere di vedere il risultato anche con Terracotta e Pompei.
 - Accento limone provato e scartato: resta l'ottone (#A8834B).
+- Titoli: il Bodoni Moda normale nei titoli grandi è troppo sottile e si legge male; scelto il Bodoni «irrobustito» (opzione A del confronto, 17/12).
