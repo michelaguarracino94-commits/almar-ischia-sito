@@ -177,7 +177,7 @@ IG_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 # 0–2,5 Ischia · 2,5–4,5 barca · 4,5–7 Capri · 7–9 barca · 9–11,5 Positano · poi barca.
 ROT_JS = """(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!r||!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}const w=[...r.children],T=[[2.5,1],[4.5,0],[7,2],[9,0],[11.5,3],[99,0]];let k=-1;const f=()=>{const t=v.currentTime;let n=0;for(const[e,i]of T)if(t<e){n=i;break}if(n!==k){w.forEach((x,j)=>x.classList.toggle("on",j===n));k=n}requestAnimationFrame(f)};requestAnimationFrame(f)})();"""
 # Le foto si scoprono una volta sola quando entrano nello schermo.
-REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)})})();"""
+REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();"""
 NAV_JS = """(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();"""
 
 
@@ -196,7 +196,7 @@ def page(t):
         w, h = ((1400, 1050) if i == 0 else (900, 900))
         boat += '<figure class="b%d" data-rv>%s</figure>' % (i + 1, img(mid, w, h, ext=ext, alt=t["boat_alt"][i],
                                                                      sizes="(max-width:700px) 92vw, %s" % ("60vw" if i == 0 else "28vw")))
-    lbl = "".join('<img src="%s" alt="" loading="lazy" decoding="async">' % ((MEDIA % (m, "jpg")) + "/v1/fill/w_480,h_600,q_78/p.webp") for m in LBL * 2)
+    lbl = "".join('<img src="%s" alt="" decoding="async">' % ((MEDIA % (m, "jpg")) + "/v1/fill/w_480,h_600,q_78/p.webp") for m in LBL * 2)
     faq = "".join('<details><summary>%s</summary><p>%s</p></details>' % q for q in t["faq"])
     hl = "".join('<li><a href="%s">%s<span>%s</span></a></li>' % (L(f), SOLE if n in ("Tramonto", "Sunset") else '<b>%s</b>' % n[0], n) for n, f in t["hl"])
     ig = "".join('<a href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="%s"><img src="%s" alt="" loading="lazy" decoding="async"></a>'

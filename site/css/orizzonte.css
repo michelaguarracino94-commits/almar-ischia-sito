@@ -182,8 +182,9 @@ h2 i,h1 i{font-weight:400}
 .foot-legal a{text-decoration:none}
 
 /* foto che si scoprono dall'alto, una volta sola */
-.rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
-.rv.in{clip-path:inset(0 0 0 0)}
+/* il sipario sta sui figli: la cornice resta visibile al controllo che la vede entrare nello schermo */
+.rv>*{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
+.rv.in>*{clip-path:inset(0 0 0 0)}
 
 /* computer piccolo e tablet */
 @media (max-width:1100px){
@@ -222,5 +223,5 @@ h2 i,h1 i{font-weight:400}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .rv{clip-path:none}
+  .rv>*{clip-path:none}
 }
