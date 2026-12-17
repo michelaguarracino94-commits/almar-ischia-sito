@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Almar · tavola di stile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Marcellus&family=Italiana&family=Figtree:wght@300;400;500;600&display=block">
+<style>@font-face{font-family:'Gambetta';src:url('caratteri/gambetta-400-normal.woff2') format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'Gambetta';src:url('caratteri/gambetta-400-italic.woff2') format('woff2');font-weight:400;font-style:italic}</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:#fff;font-family:Figtree,sans-serif;color:#222;-webkit-font-smoothing:antialiased}
+.pg{padding:90px 100px 100px;position:relative}
+.lab{font:500 11px/1 Figtree;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:18px}
+.small{font-size:13px;line-height:1.55}
+img{display:block}
+
+/* copertina */
+.cover{background:#f4f1ec;padding:110px 100px 90px}
+.cover h1{font:400 84px/1 'Bodoni Moda';letter-spacing:.02em;margin:10px 0 18px}
+.cover h1 i{font-style:italic}
+.cover .sub{font:400 22px/1.5 Gambetta;font-style:italic;max-width:900px;color:#444}
+.plat{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:60px;margin-top:70px;border-top:1px solid #0002;padding-top:40px}
+.plat h3{font:500 11px Figtree;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+.plat p,.plat li{font-size:15px;line-height:1.6}
+.plat ol{padding-left:18px}
+.plat .one{font:400 28px/1.35 'Bodoni Moda'}
+.plat .one em{display:block;font:italic 400 17px/1.5 Gambetta;color:#555;margin-top:12px}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.dirs div{padding:24px 26px;color:#fff;min-height:150px}
+.dirs b{display:block;font:500 11px Figtree;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.dirs span{font-size:15px;line-height:1.5;display:block;margin-top:8px;opacity:.9}
+
+/* testata direzione */
+.head{display:grid;grid-template-columns:120px 1fr 420px;align-items:end;gap:30px;padding-bottom:40px;border-bottom:1px solid var(--line);margin-bottom:60px}
+.head .n{font-size:120px;line-height:.8}
+.head h2{font-size:64px;line-height:1;font-weight:400}
+.head p{font-size:15px;line-height:1.6}
+.words{margin-top:14px;font:500 11px Figtree;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+/* loghi */
+.logos{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:320px 200px;gap:20px;margin-bottom:70px}
+.lg{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.lg .cap{position:absolute;left:20px;bottom:16px;font:500 10px Figtree;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.lg.big{grid-row:1/3}
+.wm{letter-spacing:.32em;padding-left:.32em;line-height:1}
+.tag{font:500 11px Figtree;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;margin-top:16px}
+.hz{display:flex;align-items:center;gap:22px}
+.hz .bar{width:1px;height:34px;background:currentColor;opacity:.5}
+
+/* colori e caratteri */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:70px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sw div{height:150px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;line-height:1.4}
+.sw b{font-weight:600;font-size:12px}
+.prop{display:flex;height:14px;margin-top:16px}
+.rules{margin-top:22px;font-size:13px;line-height:1.6}
+.spec .big{font-size:78px;line-height:1}
+.spec .it{font-size:34px;line-height:1.2;margin:12px 0 22px}
+.spec p.body{font-size:16px;line-height:1.65;max-width:560px}
+.spec .meta{margin-top:20px;font-size:12px;line-height:1.7;opacity:.7}
+
+/* esempi */
+.ex{display:grid;grid-template-columns:1000px 1fr;gap:40px;margin-bottom:60px}
+.desk{width:1000px;height:600px;position:relative;overflow:hidden;box-shadow:0 1px 0 #0001,0 20px 50px #0002}
+.desk .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:26px 40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.nav .l{display:flex;gap:28px}
+.btn{display:inline-block;padding:13px 22px;font:500 12px Figtree;letter-spacing:.16em;text-transform:uppercase}
+.side{display:flex;flex-direction:column;gap:30px}
+.phone{width:290px;height:600px;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 0 0 8px #111,0 20px 50px #0003}
+.ig{width:290px;height:290px;position:relative;overflow:hidden;box-shadow:0 10px 30px #0002}
+.row2{display:flex;gap:30px;align-items:center;margin:-20px 0 60px}.card{width:400px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 30px #0002}.card .cap{position:absolute;left:14px;bottom:10px;font:500 9px Figtree;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.note{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;border-top:1px solid var(--line);padding-top:34px}
+.note h4{font:500 11px Figtree;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;opacity:.7}
+.note p{font-size:14px;line-height:1.6}
+
+/* A */
+.A{--ink:#13233A;--bg:#F5F1EA;--acc:#A8834B;--line:#13233A22;background:var(--bg);color:var(--ink)}
+.A .ser{font-family:'Bodoni Moda',serif}
+.A .n,.A h2{font-family:'Bodoni Moda'}
+/* B */
+.B{--ink:#1F3B57;--bg:#EFE6D8;--acc:#B0532F;--line:#1F3B5722;background:var(--bg);color:var(--ink)}
+.B .ser{font-family:Marcellus,serif}
+.B .n,.B h2{font-family:Marcellus}
+/* C */
+.C{--ink:#221E1B;--bg:#F2ECE3;--acc:#8B2E24;--line:#221E1B22;background:var(--bg);color:var(--ink)}
+.C .ser{font-family:Italiana,serif}
+.C .n,.C h2{font-family:Italiana}
+.gi{font-family:Gambetta,serif;font-style:italic}
+.foot{padding:40px 100px;font-size:12px;color:#777;background:#fff}
+</style>
+</head>
+<body>
+
+<!-- COPERTINA -->
+<section class="cover">
+  <div class="lab">Almar Ischia · tavola di stile · 17 dicembre 2026 · proposta da approvare</div>
+  <h1>Una regola sola, <i>tre strade</i></h1>
+  <p class="sub">Prima la marca, poi la grafica. Qui sotto la piattaforma di Almar in breve e tre direzioni complete: logo, colori, caratteri e come apparirebbero il sito, il telefono e Instagram. Ne scegli una; da lì nasce la regola per tutti i canali.</p>
+  <div class="plat">
+    <div>
+      <h3>In una frase</h3>
+      <p class="one">Almar porta un solo gruppo alla volta nel Golfo di Napoli, sulla sua barca, con un equipaggio di Ischia.<em>Almar takes one group at a time around the Gulf of Naples, on its own boat, with a crew from Ischia.</em></p>
+    </div>
+    <div>
+      <h3>Tre valori</h3>
+      <ol>
+        <li><b>Del posto.</b> Partiamo da Forio: vento, calette, ristoranti. «Local, by local.»</li>
+        <li><b>Su misura, senza clamore.</b> Un solo gruppo, la giornata decisa insieme.</li>
+        <li><b>Fatto bene.</b> Un Fratelli Aprea tenuto con cura, risposte chiare.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Il carattere</h3>
+      <p>Un gentiluomo italiano: sobrio, ospitale, con un filo d'ironia («Can't wait to <i>sea</i> you»). Dà del tu, nomina i posti veri, non promette paradisi.</p>
+      <p style="margin-top:12px"><b>Sì:</b> italiano autentico, elegante, da rivista.<br><b>No:</b> banale, turistico, da modello già pronto.</p>
+    </div>
+  </div>
+  <div class="dirs">
+    <div style="background:#13233A"><b>Direzione 1</b><span style="font:400 30px 'Bodoni Moda'">Orizzonte</span><span>Blu notte e latte. Il classico italiano: Bodoni, come le riviste e le etichette di una volta.</span></div>
+    <div style="background:#B0532F"><b>Direzione 2</b><span style="font:400 30px Marcellus">Terracotta</span><span>Crema, terracotta e un blu profondo. Le maiuscole delle iscrizioni, il caldo delle case di Forio.</span></div>
+    <div style="background:#8B2E24"><b>Direzione 3</b><span style="font:400 32px Italiana">Pompei</span><span>Niente blu: rosso pompeiano, carta e oliva. Un ex libris, sottile e molto sartoriale.</span></div>
+  </div>
+</section>
+
+<!-- ============ DIREZIONE A ============ -->
+<section class="pg A">
+  <div class="head">
+    <div class="n">1</div>
+    <div><div class="lab">Direzione</div><h2>Orizzonte</h2><div class="words">classico · da rivista · blu e bianco</div></div>
+    <p>Il blu resta, ma uno solo: il blu notte del mare alle sette di sera, su un bianco caldo come il latte. Il carattere viene da Giambattista Bodoni, il tipografo di Parma: il segno più italiano dell'eleganza stampata. Pochissimo colore, molto spazio.</p>
+  </div>
+
+  <div class="lab">Logo</div>
+  <div class="logos">
+    <div class="lg big" style="background:#F5F1EA;border:1px solid var(--line)">
+      <svg width="120" height="70" viewBox="-60 -40 120 70" fill="none" stroke="#13233A" stroke-width="1.4"><path d="M-26 0 A26 26 0 0 1 26 0"/><line x1="-56" y1="0" x2="56" y2="0"/><line x1="-18" y1="9" x2="18" y2="9"/><line x1="-10" y1="17" x2="10" y2="17"/><line x1="-4" y1="25" x2="4" y2="25"/></svg>
+      <div class="wm ser" style="font-size:88px;margin-top:26px;font-weight:400">ALMAR</div>
+      <div class="tag">Ischia</div>
+      <div class="cap">Logo primario</div>
+    </div>
+    <div class="lg" style="background:#13233A;color:#F5F1EA">
+      <svg width="90" height="52" viewBox="-60 -40 120 70" fill="none" stroke="#F5F1EA" stroke-width="1.6"><path d="M-26 0 A26 26 0 0 1 26 0"/><line x1="-56" y1="0" x2="56" y2="0"/><line x1="-18" y1="9" x2="18" y2="9"/><line x1="-10" y1="17" x2="10" y2="17"/><line x1="-4" y1="25" x2="4" y2="25"/></svg>
+      <div class="wm ser" style="font-size:50px;margin-top:18px">ALMAR</div>
+      <div class="tag" style="font-size:9px">Ischia</div>
+      <div class="cap">Primario su scuro</div>
+    </div>
+    <div class="lg" style="background:#fff;border:1px solid var(--line)">
+      <svg width="140" height="140" viewBox="-70 -70 140 140" fill="none" stroke="#13233A" stroke-width="1.3"><circle r="62"/><path d="M-26 6 A26 26 0 0 1 26 6"/><line x1="-46" y1="6" x2="46" y2="6"/><line x1="-18" y1="15" x2="18" y2="15"/><line x1="-10" y1="23" x2="10" y2="23"/><line x1="-4" y1="31" x2="4" y2="31"/></svg>
+      <div class="cap">Logo singolo · il sole sull'orizzonte</div>
+    </div>
+    <div class="lg" style="grid-column:2/4;background:#fff;border:1px solid var(--line)">
+      <div class="hz"><svg width="62" height="36" viewBox="-60 -40 120 70" fill="none" stroke="#13233A" stroke-width="2"><path d="M-26 0 A26 26 0 0 1 26 0"/><line x1="-56" y1="0" x2="56" y2="0"/><line x1="-18" y1="9" x2="18" y2="9"/><line x1="-10" y1="17" x2="10" y2="17"/></svg><span class="wm ser" style="font-size:40px">ALMAR</span><span class="bar"></span><span class="tag" style="margin:0">Ischia · dal mare</span></div>
+      <div class="cap">Logo secondario · su una riga (testata, firma email)</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="lab">Colori e ruoli</div>
+      <div class="sw">
+        <div style="background:#13233A;color:#F5F1EA"><b>Blu notte</b>#13233A<br>testi, fondi scuri</div>
+        <div style="background:#F5F1EA;border:1px solid var(--line)"><b>Latte</b>#F5F1EA<br>fondo pagine</div>
+        <div style="background:#D9D2C5"><b>Pietra</b>#D9D2C5<br>linee, schede</div>
+        <div style="background:#A8834B;color:#fff"><b>Ottone</b>#A8834B<br>solo dettagli</div>
+        <div style="background:#fff;border:1px solid var(--line)"><b>Bianco</b>#FFFFFF<br>foto, moduli</div>
+      </div>
+      <div class="prop"><span style="flex:55;background:#F5F1EA;border:1px solid var(--line)"></span><span style="flex:30;background:#13233A"></span><span style="flex:10;background:#D9D2C5"></span><span style="flex:5;background:#A8834B"></span></div>
+      <p class="rules">Proporzione: 55 latte · 30 blu notte · 10 pietra · 5 ottone. L'ottone è come le finiture della barca: un filo, mai un fondo. I bottoni sono blu notte pieni o solo testo sottolineato.</p>
+    </div>
+    <div class="spec">
+      <div class="lab">Caratteri</div>
+      <div class="big ser">Capri, alla boa</div>
+      <div class="it ser" style="font-style:italic">mentre il sole scende dietro Punta Imperatore</div>
+      <p class="body">Tutta l'isola in una giornata, in senso antiorario, con le soste lunghe dal lato dove il mare è più calmo. Quattro bagni, il pranzo e il rientro prima che cali la luce.</p>
+      <div class="meta">Titoli e corsivi: Bodoni Moda (gratuito, Google Fonts) · testi: Figtree · titoli in maiuscolo e minuscolo, mai tutto maiuscolo; il maiuscolo spaziato solo per le etichette piccole.</div>
+    </div>
+  </div>
+
+  <div class="lab">Come apparirebbe</div>
+  <div class="ex">
+    <div class="desk">
+      <div class="ph" style="background-image:url(https://static.wixstatic.com/media/600071_d0e570f02259452b97574cc94e7cc699~mv2.jpg/v1/fit/w_1800,h_1800,q_85/a.jpg)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#13233a66 0%,#13233a00 25%,#13233a00 50%,#13233acc 100%)"></div>
+      <div class="nav" style="color:#F5F1EA"><span class="wm ser" style="font-size:22px;letter-spacing:.3em">ALMAR</span><span class="l"><span>Le giornate</span><span>La barca</span><span>Partner</span><span>EN</span><span style="border-bottom:1px solid #F5F1EA88">Richiedi</span></span></div>
+      <div style="position:absolute;left:56px;bottom:56px;color:#F5F1EA">
+        <div class="lab" style="opacity:.85">Da Marina di Forio · Ischia</div>
+        <div class="ser" style="font-size:76px;line-height:1">Il Golfo di Napoli,</div>
+        <div class="ser" style="font-size:76px;line-height:1.05;font-style:italic">dal mare</div>
+      </div>
+      <div style="position:absolute;right:56px;bottom:62px"><span class="btn" style="background:#F5F1EA;color:#13233A">Richiedi una giornata</span></div>
+    </div>
+    <div class="side">
+      <div class="phone">
+        <div style="height:330px;background:url(https://static.wixstatic.com/media/600071_d0e570f02259452b97574cc94e7cc699~mv2.jpg/v1/fit/w_900,h_900,q_85/a.jpg) center/cover"></div>
+        <div style="background:#13233A;color:#F5F1EA;height:270px;padding:26px 24px">
+          <div class="lab" style="opacity:.7;font-size:9px">Da Marina di Forio</div>
+          <div class="ser" style="font-size:36px;line-height:1.02">Il Golfo di Napoli, <i>dal mare</i></div>
+          <span class="btn" style="background:#F5F1EA;color:#13233A;margin-top:22px;font-size:10px;padding:11px 16px">Richiedi una giornata</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="row2"><div class="ig">
+        <div style="position:absolute;inset:0;background:url(https://static.wixstatic.com/media/600071_d63acceb66444a50bfe1fffad806ca21~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg) center/cover"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;background:#F5F1EA;color:#13233A;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline"><span class="ser" style="font-size:22px">Capri, <i>alla boa</i></span><span style="font-size:9px;letter-spacing:.2em">ALMAR</span></div>
+      </div><div class="card" style="background:#F5F1EA;color:#13233A"><svg width="70" height="40" viewBox="-60 -40 120 70" fill="none" stroke="#13233A" stroke-width="1.8"><path d="M-26 0 A26 26 0 0 1 26 0"/><line x1="-56" y1="0" x2="56" y2="0"/><line x1="-18" y1="9" x2="18" y2="9"/><line x1="-10" y1="17" x2="10" y2="17"/></svg><span class="wm ser" style="font-size:30px;margin-top:12px">ALMAR</span><span class="cap">Biglietto · fronte</span></div><div class="card" style="background:#13233A;color:#F5F1EA;align-items:flex-start;justify-content:space-between;padding:26px 30px"><span class="ser" style="font-size:24px;font-style:italic">Can't wait to <i>sea</i> you</span><span style="font-size:11px;line-height:1.7;letter-spacing:.06em">[Nome e cognome]<br>[telefono WhatsApp] · @almar.ischia<br>Marina di Forio, Ischia</span><span class="cap">Retro</span></div></div>
+
+  <div class="note">
+    <div><h4>Foto</h4><p>Da rivista: poche, grandi, al vivo. Mai più di due foto accanto. Luce del mattino o della sera, colori naturali, niente saturazione da cartolina.</p></div>
+    <div><h4>Disegni</h4><p>Nessuno sul sito: il solo segno è il sole sull'orizzonte. I disegni a mano restano per la carta stampata, ridisegnati in blu notte.</p></div>
+    <div><h4>Movimento</h4><p>Le foto si scoprono piano dall'alto mentre si scende; i titoli compaiono una volta sola; al passaggio del mouse le foto si avvicinano appena.</p></div>
+    <div><h4>Impaginazione</h4><p>Griglia da rivista: numeri di sezione, testi allineati a sinistra, grandi margini, filetti sottili al posto delle scatole colorate.</p></div>
+  </div>
+</section>
+
+<!-- ============ DIREZIONE B ============ -->
+<section class="pg B">
+  <div class="head">
+    <div class="n">2</div>
+    <div><div class="lab">Direzione</div><h2>Terracotta</h2><div class="words">caldo · italiano autentico · blu più un colore caldo</div></div>
+    <p>Il fondo diventa crema, come l'intonaco al sole; la terracotta è il colore delle azioni e del segno; il blu profondo resta per i testi, così il mare c'è ma non urla. Le maiuscole del titolo vengono dalle iscrizioni romane: classiche, senza essere rigide.</p>
+  </div>
+
+  <div class="lab">Logo</div>
+  <div class="logos">
+    <div class="lg big" style="background:#EFE6D8;border:1px solid var(--line)">
+      <svg width="110" height="74" viewBox="-55 -36 110 74"><path d="M-28 0 A28 28 0 0 1 28 0Z" fill="#B0532F"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#1F3B57" stroke-width="1.6"/><path d="M-30 12 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1F3B57" stroke-width="1.6"/><path d="M-18 24 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="#1F3B57" stroke-width="1.6"/></svg>
+      <div class="wm ser" style="font-size:86px;margin-top:26px">ALMAR</div>
+      <div class="tag">Ischia</div>
+      <div class="cap">Logo primario</div>
+    </div>
+    <div class="lg" style="background:#1F3B57;color:#EFE6D8">
+      <svg width="80" height="54" viewBox="-55 -36 110 74"><path d="M-28 0 A28 28 0 0 1 28 0Z" fill="#D9774F"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#EFE6D8" stroke-width="1.8"/><path d="M-30 12 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#EFE6D8" stroke-width="1.8"/><path d="M-18 24 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="#EFE6D8" stroke-width="1.8"/></svg>
+      <div class="wm ser" style="font-size:50px;margin-top:18px">ALMAR</div>
+      <div class="tag" style="font-size:9px">Ischia</div>
+      <div class="cap">Primario su scuro</div>
+    </div>
+    <div class="lg" style="background:#B0532F">
+      <svg width="150" height="150" viewBox="-75 -75 150 150"><circle r="66" fill="#EFE6D8"/><path d="M-30 4 A30 30 0 0 1 30 4Z" fill="#B0532F"/><line x1="-50" y1="4" x2="50" y2="4" stroke="#1F3B57" stroke-width="2"/><path d="M-30 17 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1F3B57" stroke-width="2"/><path d="M-18 29 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="#1F3B57" stroke-width="2"/></svg>
+      <div class="cap" style="color:#EFE6D8;opacity:.8">Logo singolo · sole che tramonta</div>
+    </div>
+    <div class="lg" style="grid-column:2/4;background:#FAF6EF;border:1px solid var(--line)">
+      <div class="hz"><svg width="58" height="40" viewBox="-55 -36 110 74"><path d="M-28 0 A28 28 0 0 1 28 0Z" fill="#B0532F"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#1F3B57" stroke-width="2.4"/><path d="M-30 12 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1F3B57" stroke-width="2.4"/></svg><span class="wm ser" style="font-size:40px">ALMAR</span><span class="bar"></span><span class="tag" style="margin:0">Ischia · dal mare</span></div>
+      <div class="cap">Logo secondario · su una riga</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="lab">Colori e ruoli</div>
+      <div class="sw">
+        <div style="background:#EFE6D8;border:1px solid var(--line)"><b>Intonaco</b>#EFE6D8<br>fondo pagine</div>
+        <div style="background:#1F3B57;color:#EFE6D8"><b>Blu Procida</b>#1F3B57<br>testi, fondi scuri</div>
+        <div style="background:#B0532F;color:#fff"><b>Terracotta</b>#B0532F<br>bottoni, segno</div>
+        <div style="background:#E3C35A"><b>Limone</b>#E3C35A<br>solo stampa e dettagli</div>
+        <div style="background:#FAF6EF;border:1px solid var(--line)"><b>Lino</b>#FAF6EF<br>schede, moduli</div>
+      </div>
+      <div class="prop"><span style="flex:50;background:#EFE6D8;border:1px solid var(--line)"></span><span style="flex:25;background:#1F3B57"></span><span style="flex:15;background:#FAF6EF;border:1px solid var(--line)"></span><span style="flex:8;background:#B0532F"></span><span style="flex:2;background:#E3C35A"></span></div>
+      <p class="rules">Proporzione: 50 intonaco · 25 blu · 15 lino · 8 terracotta · 2 limone. La terracotta segna solo ciò che si clicca e il logo: così l'occhio sa sempre dove andare. Il limone non entra nel sito, solo in ceramica e stampa.</p>
+    </div>
+    <div class="spec">
+      <div class="lab">Caratteri</div>
+      <div class="big ser">CAPRI, ALLA BOA</div>
+      <div class="it gi">mentre il sole scende dietro Punta Imperatore</div>
+      <p class="body">Tutta l'isola in una giornata, in senso antiorario, con le soste lunghe dal lato dove il mare è più calmo. Quattro bagni, il pranzo e il rientro prima che cali la luce.</p>
+      <div class="meta">Titoli: Marcellus (gratuito, Google Fonts), maiuscolo ma più morbido di Bebas · corsivi: Gambetta (resta) · testi: Figtree (resta).</div>
+    </div>
+  </div>
+
+  <div class="lab">Come apparirebbe</div>
+  <div class="ex">
+    <div class="desk" style="display:grid;grid-template-columns:1fr 1fr;background:#EFE6D8">
+      <div style="padding:30px 48px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase"><span class="wm ser" style="font-size:20px">ALMAR</span><span>Le giornate · La barca · EN</span></div>
+        <div>
+          <div class="lab">Da Marina di Forio · Ischia</div>
+          <div class="ser" style="font-size:58px;line-height:1.02">IL GOLFO<br>DI NAPOLI,</div>
+          <div class="gi" style="font-size:54px;line-height:1.1;color:#B0532F">dal mare</div>
+          <p style="font-size:15px;line-height:1.6;margin:22px 0 28px;max-width:360px">Un solo gruppo alla volta, fino a dieci ospiti, sul nostro Fratelli Aprea.</p>
+          <span class="btn" style="background:#B0532F;color:#fff">Richiedi una giornata</span>
+        </div>
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6">01 — Le giornate &nbsp;&nbsp; 02 — La barca &nbsp;&nbsp; 03 — Il pranzo</div>
+      </div>
+      <div style="background:url(https://static.wixstatic.com/media/600071_b168e3354b034906acdd7d9b87656453~mv2.jpg/v1/fit/w_1200,h_1600,q_85/a.jpg) center/cover"></div>
+    </div>
+    <div class="side">
+      <div class="phone" style="background:#EFE6D8">
+        <div style="height:320px;background:url(https://static.wixstatic.com/media/600071_b168e3354b034906acdd7d9b87656453~mv2.jpg/v1/fit/w_900,h_900,q_85/a.jpg) center/cover"></div>
+        <div style="padding:24px">
+          <div class="lab" style="font-size:9px">Da Marina di Forio</div>
+          <div class="ser" style="font-size:32px;line-height:1.05">IL GOLFO DI NAPOLI,</div>
+          <div class="gi" style="font-size:30px;color:#B0532F">dal mare</div>
+          <span class="btn" style="background:#B0532F;color:#fff;margin-top:18px;font-size:10px;padding:11px 16px">Richiedi una giornata</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="row2"><div class="ig" style="background:#B0532F;color:#EFE6D8;padding:26px;display:flex;flex-direction:column;justify-content:space-between">
+        <svg width="54" height="36" viewBox="-55 -36 110 74"><path d="M-28 0 A28 28 0 0 1 28 0Z" fill="#EFE6D8"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#EFE6D8" stroke-width="2.4"/><path d="M-30 12 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#EFE6D8" stroke-width="2.4"/></svg>
+        <div><div class="gi" style="font-size:30px;line-height:1.15">«L'ordine lo decide il vento.»</div><div style="font-size:10px;letter-spacing:.2em;margin-top:14px">ALMAR · DA SAPERE</div></div>
+      </div><div class="card" style="background:#B0532F;color:#EFE6D8"><svg width="64" height="44" viewBox="-55 -36 110 74"><path d="M-28 0 A28 28 0 0 1 28 0Z" fill="#EFE6D8"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#EFE6D8" stroke-width="2.2"/><path d="M-30 12 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#EFE6D8" stroke-width="2.2"/></svg><span class="wm ser" style="font-size:30px;margin-top:12px">ALMAR</span><span class="cap">Biglietto · fronte</span></div><div class="card" style="background:#EFE6D8;color:#1F3B57;align-items:flex-start;justify-content:space-between;padding:26px 30px"><span class="gi" style="font-size:24px;">Can't wait to <i>sea</i> you</span><span style="font-size:11px;line-height:1.7;letter-spacing:.06em">[Nome e cognome]<br>[telefono WhatsApp] · @almar.ischia<br>Marina di Forio, Ischia</span><span class="cap">Retro</span></div></div>
+
+  <div class="note">
+    <div><h4>Foto</h4><p>Più calde e vicine: dettagli di bordo, tavola, mani, legno, alternati a una grande foto di mare per pagina. Colori caldi, mai blu elettrico.</p></div>
+    <div><h4>Disegni</h4><p>Pochi e tutti dello stesso tratto: sei segni (sole, onde, limone, conchiglia, barca, faro) ridisegnati con una linea sola, in blu o terracotta.</p></div>
+    <div><h4>Movimento</h4><p>Le foto entrano con una leggera tendina mentre si scende; i segni disegnati si «tracciano» una volta sola; schede che si alzano di poco al passaggio del mouse.</p></div>
+    <div><h4>Impaginazione</h4><p>Pagine divise in due: testo su intonaco a sinistra, foto a destra, alternate. I post Instagram usano lo stesso schema: foto, oppure una frase su terracotta.</p></div>
+  </div>
+</section>
+
+<!-- ============ DIREZIONE C ============ -->
+<section class="pg C">
+  <div class="head">
+    <div class="n">3</div>
+    <div><div class="lab">Direzione</div><h2>Pompei</h2><div class="words">sartoriale · gentleman · senza blu</div></div>
+    <p>Come il reel che mi hai mandato: si esce dal blu per non somigliare a nessun altro charter. Rosso pompeiano, carta e verde oliva, come un vecchio ex libris o l'etichetta di un vino del Vesuvio. Il carattere dei titoli è sottile e alto: parla a voce bassa.</p>
+  </div>
+
+  <div class="lab">Logo</div>
+  <div class="logos">
+    <div class="lg big" style="background:#F2ECE3;border:1px solid var(--line)">
+      <svg width="118" height="150" viewBox="-59 -75 118 150" fill="none" stroke="#8B2E24" stroke-width="1.3"><ellipse rx="56" ry="72"/><ellipse rx="51" ry="67" stroke-width=".7"/><text x="0" y="22" text-anchor="middle" font-family="Italiana" font-size="88" fill="#8B2E24" stroke="none">A</text><line x1="-51" y1="34" x2="51" y2="34"/><path d="M-14 34 A14 14 0 0 1 14 34" /><line x1="-26" y1="42" x2="26" y2="42" stroke-width=".9"/><line x1="-14" y1="49" x2="14" y2="49" stroke-width=".9"/></svg>
+      <div class="wm ser" style="font-size:84px;margin-top:28px">ALMAR</div>
+      <div class="tag" style="color:#8B2E24">Ischia · dal mare</div>
+      <div class="cap">Logo primario</div>
+    </div>
+    <div class="lg" style="background:#8B2E24;color:#F2ECE3">
+      <svg width="58" height="74" viewBox="-59 -75 118 150" fill="none" stroke="#F2ECE3" stroke-width="2"><ellipse rx="56" ry="72"/><text x="0" y="22" text-anchor="middle" font-family="Italiana" font-size="88" fill="#F2ECE3" stroke="none">A</text><line x1="-51" y1="34" x2="51" y2="34"/><path d="M-14 34 A14 14 0 0 1 14 34"/><line x1="-26" y1="42" x2="26" y2="42"/></svg>
+      <div class="wm ser" style="font-size:48px;margin-top:16px">ALMAR</div>
+      <div class="cap">Primario su scuro</div>
+    </div>
+    <div class="lg" style="background:#4A5340">
+      <svg width="110" height="140" viewBox="-59 -75 118 150" fill="none" stroke="#F2ECE3" stroke-width="1.6"><ellipse rx="56" ry="72"/><ellipse rx="51" ry="67" stroke-width=".8"/><text x="0" y="22" text-anchor="middle" font-family="Italiana" font-size="88" fill="#F2ECE3" stroke="none">A</text><line x1="-51" y1="34" x2="51" y2="34"/><path d="M-14 34 A14 14 0 0 1 14 34"/><line x1="-26" y1="42" x2="26" y2="42" stroke-width="1"/><line x1="-14" y1="49" x2="14" y2="49" stroke-width="1"/></svg>
+      <div class="cap" style="color:#F2ECE3;opacity:.8">Logo singolo · ex libris</div>
+    </div>
+    <div class="lg" style="grid-column:2/4;background:#fff;border:1px solid var(--line)">
+      <div class="hz"><svg width="34" height="44" viewBox="-59 -75 118 150" fill="none" stroke="#8B2E24" stroke-width="3"><ellipse rx="56" ry="72"/><text x="0" y="22" text-anchor="middle" font-family="Italiana" font-size="88" fill="#8B2E24" stroke="none">A</text><line x1="-51" y1="34" x2="51" y2="34"/></svg><span class="wm ser" style="font-size:42px">ALMAR</span><span class="bar"></span><span class="tag" style="margin:0;color:#8B2E24">Ischia · dal mare</span></div>
+      <div class="cap">Logo secondario · su una riga</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="lab">Colori e ruoli</div>
+      <div class="sw">
+        <div style="background:#F2ECE3;border:1px solid var(--line)"><b>Carta</b>#F2ECE3<br>fondo pagine</div>
+        <div style="background:#221E1B;color:#F2ECE3"><b>Nero caldo</b>#221E1B<br>testi</div>
+        <div style="background:#8B2E24;color:#fff"><b>Rosso Pompei</b>#8B2E24<br>logo, bottoni, titoli corsivi</div>
+        <div style="background:#4A5340;color:#F2ECE3"><b>Oliva</b>#4A5340<br>fondi scuri, footer</div>
+        <div style="background:#C59A5B"><b>Ocra</b>#C59A5B<br>solo dettagli</div>
+      </div>
+      <div class="prop"><span style="flex:60;background:#F2ECE3;border:1px solid var(--line)"></span><span style="flex:15;background:#221E1B"></span><span style="flex:12;background:#4A5340"></span><span style="flex:10;background:#8B2E24"></span><span style="flex:3;background:#C59A5B"></span></div>
+      <p class="rules">Proporzione: 60 carta · 15 nero · 12 oliva · 10 rosso · 3 ocra. Il blu lo mettono le foto del mare: la grafica non lo ripete, e per questo ogni foto spicca di più.</p>
+    </div>
+    <div class="spec">
+      <div class="lab">Caratteri</div>
+      <div class="big ser">Capri, alla boa</div>
+      <div class="it gi" style="color:#8B2E24">mentre il sole scende dietro Punta Imperatore</div>
+      <p class="body">Tutta l'isola in una giornata, in senso antiorario, con le soste lunghe dal lato dove il mare è più calmo. Quattro bagni, il pranzo e il rientro prima che cali la luce.</p>
+      <div class="meta">Titoli: Italiana (gratuito, Google Fonts), grandi e sottili · corsivi: Gambetta (resta) · testi: Figtree (resta). Il titolo va usato solo in grande: sotto i 28 px si passa a Figtree.</div>
+    </div>
+  </div>
+
+  <div class="lab">Come apparirebbe</div>
+  <div class="ex">
+    <div class="desk">
+      <div class="ph" style="background-image:url(https://static.wixstatic.com/media/600071_557582cecb4a44388309e799884bf1c7~mv2.jpg/v1/fit/w_1800,h_1800,q_85/a.jpg);background-position:center 70%"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#221e1b55 0%,#221e1b00 30%,#221e1b00 55%,#221e1bbb 100%)"></div>
+      <div class="nav" style="color:#F2ECE3;justify-content:center;flex-direction:column;gap:6px"><span class="wm ser" style="font-size:30px">ALMAR</span><span style="font-size:10px;letter-spacing:.4em">Ischia · dal mare</span></div>
+      <div style="position:absolute;left:0;right:0;bottom:60px;text-align:center;color:#F2ECE3">
+        <div class="ser" style="font-size:84px;line-height:1">Il Golfo di Napoli,</div>
+        <div class="gi" style="font-size:56px;line-height:1.1">dal mare</div>
+        <span class="btn" style="background:#8B2E24;color:#fff;margin-top:26px">Richiedi una giornata</span>
+      </div>
+    </div>
+    <div class="side">
+      <div class="phone">
+        <div style="height:600px;background:url(https://static.wixstatic.com/media/600071_557582cecb4a44388309e799884bf1c7~mv2.jpg/v1/fit/w_900,h_1400,q_85/a.jpg) center/cover;position:relative">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,#221e1b00 45%,#221e1bdd 100%)"></div>
+          <div style="position:absolute;top:28px;left:0;right:0;text-align:center;color:#F2ECE3"><span class="wm ser" style="font-size:22px">ALMAR</span></div>
+          <div style="position:absolute;left:22px;right:22px;bottom:34px;color:#F2ECE3">
+            <div class="ser" style="font-size:40px;line-height:1">Il Golfo di Napoli,</div>
+            <div class="gi" style="font-size:28px">dal mare</div>
+            <span class="btn" style="background:#8B2E24;color:#fff;margin-top:16px;font-size:10px;padding:11px 16px">Richiedi una giornata</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="row2"><div class="ig" style="background:#F2ECE3;padding:22px">
+        <div style="height:190px;background:url(https://static.wixstatic.com/media/600071_dcc8c13757f0451181bdab0a6b66ce40~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg) center/cover"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px"><span class="ser" style="font-size:24px">La barca</span><span class="gi" style="color:#8B2E24;font-size:15px">Fratelli Aprea, Sorrento</span></div>
+      </div><div class="card" style="background:#F2ECE3;color:#8B2E24"><svg width="40" height="52" viewBox="-59 -75 118 150" fill="none" stroke="#8B2E24" stroke-width="2.4"><ellipse rx="56" ry="72"/><text x="0" y="22" text-anchor="middle" font-family="Italiana" font-size="88" fill="#8B2E24" stroke="none">A</text><line x1="-51" y1="34" x2="51" y2="34"/><path d="M-14 34 A14 14 0 0 1 14 34"/></svg><span class="wm ser" style="font-size:30px;margin-top:12px">ALMAR</span><span class="cap">Biglietto · fronte</span></div><div class="card" style="background:#4A5340;color:#F2ECE3;align-items:flex-start;justify-content:space-between;padding:26px 30px"><span class="gi" style="font-size:24px;">Can't wait to <i>sea</i> you</span><span style="font-size:11px;line-height:1.7;letter-spacing:.06em">[Nome e cognome]<br>[telefono WhatsApp] · @almar.ischia<br>Marina di Forio, Ischia</span><span class="cap">Retro</span></div></div>
+
+  <div class="note">
+    <div><h4>Foto</h4><p>Con una cornice di carta, come stampe: margini bianchi, didascalia in corsivo rosso. Le foto restano a colori naturali; il rosso della grafica le fa sembrare più blu.</p></div>
+    <div><h4>Disegni</h4><p>Quasi nessuno: l'ex libris fa da timbro su ceramica, biglietti e bandiera della barca. Al massimo un piccolo segno per pagina.</p></div>
+    <div><h4>Movimento</h4><p>Il più lento dei tre: dissolvenze lunghe tra le foto in apertura, titoli che compaiono in mezzo secondo, nessun effetto che salta all'occhio.</p></div>
+    <div><h4>Impaginazione</h4><p>Simmetrica e centrata come un menu di un ristorante storico: la «Carta del mare» diventa davvero una carta, con le uscite in elenco e i prezzi «da» allineati.</p></div>
+  </div>
+</section>
+
+<div class="foot">Caratteri: Bodoni Moda, Marcellus, Italiana e Figtree (Google Fonts, licenza libera anche per uso commerciale); Gambetta (Fontshare, gratuito anche per uso commerciale). Foto: archivio Almar caricato su Wix. I loghi sono bozze vettoriali da rifinire dopo la scelta.</div>
+</body>
+</html>
