@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "3"
+CSS_V = "4"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -164,7 +164,9 @@ T = {
 }
 
 OLD = "../acqua/"  # le pagine non ancora rifatte
+import orizzonte_uscite as US  # noqa: E402
 LOCAL = {"it.html", "index.html", "esperienze.html", "experiences.html"}  # già in Orizzonte
+LOCAL |= {"esperienza-%s.html" % x for x in US.ORDER} | {"experience-%s.html" % x for x in US.ORDER}
 
 
 def link(f):
@@ -343,7 +345,7 @@ C = {
               ("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi", "il conto è vostro")],
         tr_h="Transfer", tr_route="Napoli · Procida · Capri · Sorrento · Positano · Amalfi",
         tr_p="privati, nei due sensi, bagagli a bordo · giorno e notte · preventivo su richiesta",
-        tr_link="Chiedi un preventivo", tr_href="esperienza.html?slug=transfer-naples",
+        tr_link="Chiedi un preventivo", tr_href="esperienza-transfer.html",
         own_h="Fuori carta", own_route="La tua giornata",
         own_p="un percorso diverso, una giornata più lunga, qualcosa da festeggiare · su richiesta",
         own_link="Richiedi una giornata", own_href="esperienza-your-own-day.html",
@@ -381,7 +383,7 @@ C = {
               ("Lunch ashore: you choose the table, or we suggest one", "the bill is yours")],
         tr_h="Transfers", tr_route="Naples · Procida · Capri · Sorrento · Positano · Amalfi",
         tr_p="private, both ways, luggage on board · day and night · quoted on request",
-        tr_link="Ask for a quote", tr_href="experience.html?slug=transfer-naples",
+        tr_link="Ask for a quote", tr_href="experience-transfer.html",
         own_h="Off the menu", own_route="Your own day",
         own_p="a different route, a longer day, something to celebrate · on request",
         own_link="Plan your own day", own_href="experience-your-own-day.html",
@@ -504,6 +506,112 @@ def carta(t, c):
 """
 
 
+# ---------------------------------------------------------------------------
+# Le pagine delle singole giornate (17/12/2026): testi in orizzonte_uscite.py.
+# Il modulo è lo stesso della carta, con l'uscita già scelta; il transfer porta a WhatsApp.
+def uscita(t, c, slug, nxt):
+    d = US.U[slug]
+    x = d[t["lang"]]
+    lb = US.LB[t["lang"]]
+    pre = c["pre"]
+    other_pre = "experience-" if t["lang"] == "it" else "esperienza-"
+    file, other = pre + slug + ".html", other_pre + slug + ".html"
+    kicker = lb[d["kind"]] + (" · %02d" % d["num"] if d["num"] else "")
+    pic = img(d["img"][0], 2000, 900, ext=d["img"][1], alt=x["name"], sizes="100vw", lazy=False)
+    body = "".join("<p>%s</p>" % b for b in x["body"])
+    route = ""
+    if x["route"]:
+        route = '<div class="us-route"><p class="k">%s</p><ol>%s</ol></div>' % (
+            x["route_k"], "".join("<li><span>%s</span></li>" % r for r in x["route"]))
+    facts = ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["time"], x["time"]) +
+             ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["board"], lb["boardV"]) if d["kind"] != "own" else "") +
+             "<div><dt>%s</dt><dd>%s</dd></div>" % (lb["guests"], lb["guestsV"]) +
+             '<div class="us-price"><dt>%s</dt><dd>%s%s</dd></div>' % (
+                 lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer") else ""))
+    n = 0
+    def num():
+        nonlocal n
+        n += 1
+        return "%02d" % n
+    sec = ""
+    ln = US.lunch(slug, t["lang"])
+    if ln:
+        sec += ('<section class="us-lunch wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header><ul>%s</ul></section>'
+                % (num(), lb["lunch_k"], lb["lunch_h"],
+                   "".join('<li><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></li>' % o for o in ln)))
+    if d["kind"] not in ("own", "transfer"):
+        al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
+        sec += ('<section class="always wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header>'
+                '<ul class="al-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></section>'
+                % (num(), lb["incl_k"], lb["incl_h"], "".join("<li>%s</li>" % a for a in al), lb["no"], x["no"]))
+    know = list(x["know"]) + ([lb["land"]] if d["kind"] not in ("own", "transfer") else [])
+    if know:
+        sec += ('<section class="us-know wrap"><p class="k">%s</p><ul>%s</ul></section>'
+                % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
+    if d["kind"] == "transfer":
+        rq_h, rq_side = lb["tr_h"], ""
+    else:
+        rq_h = lb["own_h"] if d["kind"] == "own" else lb["rq_h"]
+        steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, b)
+                        for i, (a, b) in enumerate(c["rq_steps"], 1))
+        rq_side = '<ol class="req-steps">%s</ol>' % steps
+    nx = US.U[nxt][t["lang"]]["name"]
+    title = "%s · Almar Ischia" % x["name"]
+    desc = html.escape(x["lede"], quote=True)
+    t2 = dict(t, file=t["file"])
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="alternate" hreflang="{t['other_lang']}" href="{other}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/orizzonte.css?v={CSS_V}">
+</head>
+<body class="oz-carta oz-uscita" data-lang="{t['lang']}">
+<a class="skip" href="#main">{t['skip']}</a>
+{top_bar(t2, c['file'], other)}
+<main id="main">
+<nav class="us-crumb wrap" aria-label="{lb['crumb']}"><a href="{c['file']}">{lb['crumb']}</a><span aria-hidden="true">/</span><span>{x['name']}</span></nav>
+<section class="us-head wrap">
+<p class="k">{kicker}</p>
+<h1>{x['name']}</h1>
+<p class="us-tag">{x['tag']}</p>
+</section>
+<figure class="us-pic">{pic}</figure>
+<section class="us-body wrap">
+<div class="us-text">
+<p class="lead">{x['lede']}</p>
+{body}
+{route}
+</div>
+<aside class="us-facts"><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></aside>
+</section>
+{sec}
+<section class="req wrap" id="richiesta">
+<div class="req-side">
+<p class="k">{lb['rq_k']}</p><h2>{rq_h}</h2>
+{rq_side}
+</div>
+<div class="req-form" id="rq"></div>
+</section>
+<nav class="us-next wrap" aria-label="{lb['crumb']}"><a href="{c['file']}">← {lb['back']}</a><a href="{pre}{nxt}.html"><span class="k">{lb['next']}</span> {nx} →</a></nav>
+</main>
+{footer(t)}
+<script>{NAV_JS}</script>
+<script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
+<script type="module" src="/js/contatti.js?v=1"></script>
+</body>
+</html>
+"""
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for t in T.values():
@@ -515,6 +623,10 @@ def main():
         h = carta(t, c)
         open(os.path.join(OUT, c["file"]), "w").write(h)
         print(c["file"], len(h))
+        for i, slug in enumerate(US.ORDER):
+            nxt = US.ORDER[(i + 1) % len(US.ORDER)]
+            h = uscita(t, c, slug, nxt)
+            open(os.path.join(OUT, c["pre"] + slug + ".html"), "w").write(h)
 
 
 if __name__ == "__main__":
