@@ -49,17 +49,18 @@ Riferimento di percezione: Elite Villas (elitevillas.it). Non fa charter, ma ind
 - **Sito:** pagine HTML statiche con fogli di stile e qualche script, senza framework. Le pagine delle anteprime si generano con script Python (la sequenza è in CLAUDE.md). Wix ospita i file e fa da backend (headless): Bookings per il sito online di oggi, Forms per le richieste del sito nuovo. I moduli in `site/js/wix/` non si toccano.
 - **Contatti:** WhatsApp (il numero non c'è ancora). Integrazioni: Instagram (@almar.ischia, con anteprima del profilo in home e icona nel footer) e recensioni Google. Analytics gestiti da Michela.
 - **Dati mancanti:** restano come [segnaposto tra parentesi quadre] finché non arrivano. Non si inventano prezzi, tempi, nomi o recensioni.
-- **Ancora da decidere o da ricevere:** prezzi di alcune esperienze (Sorrento, mezza giornata, Sant'Angelo e Ischia Ponte); tempi di traversata dei transfer; numero WhatsApp; bagno e doccia a bordo; nome dello skipper; testi di Chi siamo e della flotta; dati societari, privacy e cookie policy; licenze e assicurazioni da esporre; regole 2027 della Coppa America; dominio, email sul dominio e piano Wix; concorrenti diretti a Ischia; logo definitivo; scelta tra le palette acqua e navy; chi approva le fasi oltre a Michela.
+- **Ancora da decidere o da ricevere:** prezzi di alcune esperienze (Sorrento, mezza giornata, Sant'Angelo e Ischia Ponte); tempi di traversata dei transfer; numero WhatsApp; bagno e doccia a bordo; nome dello skipper; testi di Chi siamo e della flotta; dati societari, privacy e cookie policy; licenze e assicurazioni da esporre; regole 2027 della Coppa America; dominio, email sul dominio e piano Wix; concorrenti diretti a Ischia; origine del nome Almar; chi approva le fasi oltre a Michela.
 
 ## Brand Commitments
 
-- **Nome:** Almar Ischia (ALMAR ISCHIA). Il logo definitivo non esiste ancora.
+- **Nome:** Almar Ischia (ALMAR ISCHIA). Il logo resta il sole disegnato a mano sopra ALMAR (decisione di Michela, 17/12/2026).
 - **Tono:** elegante, italiano, glocal. Si dà del tu al cliente. Il brand non è economico né banale.
 - **Espressioni proprie:** «local by local», «glocal», «Can't wait to *sea* you» (chiusura nel footer). «For dreamers» è stato tolto dal sito (dicembre 2026).
 - **Parole vietate:** «esperienza unica», «angolo di paradiso», «mare cristallino», «scopri», «eleva», e in generale ogni formula da brochure turistica. Il copy nomina luoghi, durate e cosa è incluso.
 - **In italiano** si scrive sempre «alla boa», mai «alla fonda».
 - **Divieti di stile:** il sito non deve sembrare fatto con l'AI. Niente sfumature viola-blu, effetto vetro, icone generiche o emoji, hero centrato con tre card sotto, testimonianze inventate, immagini stock o generate.
-- **Colori:** due palette in prova, acqua e navy (`site/css/palette-acqua.css` e `palette-navy.css`); la scelta finale è di Michela.
+- **Direzione grafica scelta (17/12/2026):** «Orizzonte», in `brand/tavola-stile/` (blu notte e latte, Bodoni Moda e Figtree, impaginazione da rivista). Sostituisce le palette acqua e navy quando sarà applicata.
+- **Colori (fino ad allora):** due palette in prova, acqua e navy (`site/css/palette-acqua.css` e `palette-navy.css`); la scelta finale è di Michela.
 - **Caratteri:** scelti da Michela: Bebas Neue per i titoli, Gambetta per i corsivi, Figtree per i testi.
 - **Disegni:** i segni disegnati a mano di Almar, uno per sezione.
 - **Movimento:** solo dove Michela l'ha chiesto (elenco in CLAUDE.md): video della barca in apertura, disegni che oscillano, schede e foto al passaggio del mouse, foto che scorrono in «Local, by local», titolo della home con la destinazione che cambia.

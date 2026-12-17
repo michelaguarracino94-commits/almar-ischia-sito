@@ -33,3 +33,8 @@ Testo originale nel file .docx caricato in chat; qui le risposte, parola per par
 - Parole: italiano autentico, gentleman, elegante, da rivista.
 - Colori: 2–3 strade proposte da Claude.
 - Metodo: prima la tavola di stile (colori, caratteri, logo, regole), poi le pagine.
+
+## Decisione sulla tavola di stile (17/12/2026)
+- Direzione scelta: **Orizzonte**.
+- Il logo resta quello di prima, con il sole: «non sei in grado di generare loghi».
+- Alla fine potrebbe chiedere di vedere il risultato anche con Terracotta e Pompei.
