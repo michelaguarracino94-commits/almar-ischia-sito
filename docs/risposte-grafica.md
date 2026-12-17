@@ -39,3 +39,4 @@ Testo originale nel file .docx caricato in chat; qui le risposte, parola per par
 - Il logo resta quello di prima, con il sole: «non sei in grado di generare loghi».
 - La scritta ALMAR del logo usa Marcellus, il carattere della direzione Terracotta.
 - Alla fine potrebbe chiedere di vedere il risultato anche con Terracotta e Pompei.
+- Accento limone provato e scartato: resta l'ottone (#A8834B).
