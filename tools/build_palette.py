@@ -242,7 +242,21 @@ def apply(h, p, name=""):
     h = new_direction(h, name)
     for a, b in CTA:
         h = h.replace(a, b)
-    return photos(h, name)
+    return responsive(photos(h, name), name)
+# 17/12/2026 (Lighthouse): the large photos get smaller WebP copies (srcset) and the width they really take on screen (sizes),
+# measured on each page at 390, 900 and 1440 px wide and stored in image_sizes.json. The same rule runs on the live pages.
+SIZES = json.load(open(os.path.join(HERE, "image_sizes.json")))
+IMG_FIT = re.compile(r'(<img\b[^>]*?\ssrc=")(https://static\.wixstatic\.com/media/600071_([0-9a-f]{32})~mv2\.[a-z]+)/v1/fit/w_(\d+),h_(\d+),q_(\d+)/([\w-]+)\.jpe?g"(?![^>]*srcset)')
+def responsive(h, name):
+    def one(m):
+        base, mid, w, q, fn = m.group(2), m.group(3), int(m.group(4)), m.group(6), m.group(7)
+        sz = SIZES.get(name + "|" + mid)
+        if not sz: return m.group(0)
+        ws = [x for x in (480, 800, 1200, 1600, 2000) if x < w] + [w]
+        # each copy is limited by width only (height up to 3×), so «480w» really is 480 px wide, portrait photos included
+        srcset = ", ".join("%s/v1/fit/w_%d,h_%d,q_%s/%s.webp %dw" % (base, x, 3 * x, q, fn, x) for x in ws)
+        return m.group(0) + ' srcset="%s" sizes="(max-width:600px) %dvw, (max-width:1100px) %dvw, %dvw"' % (srcset, sz[0], sz[1], sz[2])
+    return IMG_FIT.sub(one, h)
 # 16/12/2026: the site sends a request, it does not book: the buttons say so (it + en)
 CTA = [(">Prenota una giornata<", ">Richiedi una giornata<"), (">Book a day<", ">Request a day<"),
        (">Prenota</a>", ">Richiedi</a>"), (">Book</a>", ">Request</a>"),
