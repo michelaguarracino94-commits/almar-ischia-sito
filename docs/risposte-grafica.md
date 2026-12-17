@@ -27,3 +27,9 @@ Testo originale nel file .docx caricato in chat; qui le risposte, parola per par
 - 23 (telefono o computer): non lo sa.
 - 24: senza risposta.
 - 25 (scadenza): febbraio.
+
+## Risposte aggiunte in chat (17/12/2026)
+- Obiettivo principale: far capire in pochi secondi che Almar è di livello alto.
+- Parole: italiano autentico, gentleman, elegante, da rivista.
+- Colori: 2–3 strade proposte da Claude.
+- Metodo: prima la tavola di stile (colori, caratteri, logo, regole), poi le pagine.
