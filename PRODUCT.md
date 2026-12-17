@@ -53,7 +53,7 @@ Riferimento di percezione: Elite Villas (elitevillas.it). Non fa charter, ma ind
 
 ## Brand Commitments
 
-- **Nome:** Almar Ischia (ALMAR ISCHIA). Il logo resta il sole disegnato a mano sopra ALMAR (decisione di Michela, 17/12/2026).
+- **Nome:** Almar Ischia (ALMAR ISCHIA). Il logo resta il sole disegnato a mano sopra la scritta ALMAR, che passa al carattere Marcellus (decisioni di Michela, 17/12/2026).
 - **Tono:** elegante, italiano, glocal. Si dà del tu al cliente. Il brand non è economico né banale.
 - **Espressioni proprie:** «local by local», «glocal», «Can't wait to *sea* you» (chiusura nel footer). «For dreamers» è stato tolto dal sito (dicembre 2026).
 - **Parole vietate:** «esperienza unica», «angolo di paradiso», «mare cristallino», «scopri», «eleva», e in generale ogni formula da brochure turistica. Il copy nomina luoghi, durate e cosa è incluso.
