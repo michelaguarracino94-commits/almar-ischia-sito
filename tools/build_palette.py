@@ -14,7 +14,8 @@ def vid(i): return V_ + i + "/720p/mp4/file.mp4"
 HERO_PC = V_ + "08201d86bbd94acdae5edd8af014644f/file"
 HERO_TEL = V_ + "24c69c48836741f2aaff7b05f75358ba/file"
 HERO_LABEL = {"it": "Il golfo dalla barca e dall’alto: Ischia, Capri, Positano e la Costiera", "en": "The Gulf from the boat and from above: Ischia, Capri, Positano and the Amalfi Coast"}
-HERO_POSTER = "https://static.wixstatic.com/media/600071_08201d86bbd94acdae5edd8af014644ff000.jpg"
+# 17/12/2026 (Lighthouse): the poster as a 1600 px WebP, 130 KB instead of 370 KB, and preloaded so it shows sooner on phones
+HERO_POSTER = "https://static.wixstatic.com/media/600071_08201d86bbd94acdae5edd8af014644ff000.jpg/v1/fit/w_1600,h_1600,q_80/f.webp"
 # the rotating title follows the shot on screen: [end of shot in seconds, word index in ROT] (0 = the Gulf of Naples)
 HERO_JS = ('<script>(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!v)return;'
            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}if(!r)return;'
@@ -125,7 +126,7 @@ def igp(lang):
           "Domande": "domande.html", "FAQ": "faq.html"}
     hl = "".join('<li><a href="%s"><span class="igp-ring"><i class="segno %s" aria-hidden="true"></i></span><span class="igp-hl-t">%s</span></a></li>' % (
         (("esperienza.html" if it else "experience.html") + "?slug=" + sl) if sl else pg[i if it else e], seg, i if it else e) for seg, i, e, sl in IG_HL)
-    grid = "".join('<a href="https://www.instagram.com/almar.ischia/" class="igp-post" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/%s~mv2.jpg/v1/fill/w_420,h_420,q_80/p.jpg" alt="" loading="lazy" decoding="async"></a>' % p for p in IG_PH)
+    grid = "".join('<a href="https://www.instagram.com/almar.ischia/" class="igp-post" target="_blank" rel="noopener" aria-label="%s"><img src="https://static.wixstatic.com/media/%s~mv2.jpg/v1/fill/w_420,h_420,q_80/p.jpg" alt="" loading="lazy" decoding="async"></a>' % ("Almar su Instagram" if it else "Almar on Instagram", p) for p in IG_PH)
     return ('<section class="igp" aria-label="Instagram"><div class="igp-in">'
             '<p class="label igp-k">Instagram</p><h2 class="igp-h">%s</h2>'
             '<div class="igp-card"><div class="igp-head"><span class="igp-av"><i class="segno sole" aria-hidden="true"></i></span>'
@@ -219,6 +220,7 @@ def apply(h, p, name=""):
         h = HERO_IMG.sub(lambda m: '<video class="hero-v" autoplay muted loop playsinline preload="auto" poster="' + HERO_POSTER + '" aria-label="' + HERO_LABEL["it" if '<html lang="it"' in h else "en"]
                          + '"><source media="(max-width:899px) and (orientation:portrait)" src="' + HERO_TEL + '" type="video/mp4"><source src="' + HERO_PC + '" type="video/mp4"></video>', h, count=1)
         h = h.replace('</section>', '</section>' + HERO_JS, 1)
+        h = h.replace("</head>", '<link rel="preload" as="image" href="' + HERO_POSTER + '" fetchpriority="high">\n</head>', 1)
     if '<span aria-current="page">America’s Cup</span></nav><h1>' in h:
         h = h.replace('</nav><h1>', '</nav><i class="segno barca" aria-hidden="true"></i><h1>', 1)
     SP = '<i class="segno spirale deco deco-spirale" aria-hidden="true"></i>'
