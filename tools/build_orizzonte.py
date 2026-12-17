@@ -307,7 +307,7 @@ def page(t):
 
 # ---------------------------------------------------------------------------
 # La carta delle giornate e il modulo di richiesta (testi approvati, come online
-# nell'anteprima acqua al 17/12/2026; Amalfi e Positano: bagni al largo, niente sbarco).
+# nell'anteprima acqua al 17/12/2026; lo sbarco si fa su richiesta, il porto è a parte: Michela, 17/12).
 # Il modulo è /js/richiesta-anteprima.js, lo stesso di acqua e navy: qui cambia solo l'aspetto.
 STRIP = [("ee13865c7112482f9556972eb2dc4f62", "I Faraglioni, Capri", "The Faraglioni, Capri"),
          ("f39747b0e36c4b2c9321e21a19ce9efc", "Marina Corricella, Procida", "Marina Corricella, Procida"),
@@ -330,14 +330,14 @@ C = {
         rows_full=[("Ischia, il giro dell’isola", "Punta Imperatore · Sorgeto · Sant’Angelo · i Maronti · il Castello Aragonese", "09:00–16:00 · quattro bagni", "da € 1.500"),
                    ("Ischia e Procida", "la costa di Ischia, poi Procida e i suoi porticcioli visti dal mare", "due isole", "da € 1.700"),
                    ("Capri", "mare aperto all’andata e al ritorno, i Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa", "08:30–17:30", "da € 1.950"),
-                   ("Amalfi e Positano", "il Golfo alle prime luci, i bagni al largo di Positano e di Amalfi, il fiordo di Furore", "08:30–17:30", "da € 2.300"),
+                   ("Amalfi e Positano", "il Golfo alle prime luci, i bagni al largo di Positano e di Amalfi, il fiordo di Furore; lo sbarco, su richiesta", "08:30–17:30", "da € 2.300"),
                    ("Sorrento", "attraverso il Golfo, il paese sulle falesie visto dal mare, poi il tempo a terra", "[orari]", "[prezzo]"),
                    ("Ventotene", "in mare aperto fino alle isole Pontine, e un porto romano scavato nella roccia", "[orari]", "da € 2.300")],
         rows_half=[("Ischia, mezza giornata", "il giro completo dell’isola, due bagni", "14:00–17:30 o 09:30–13:00", "[prezzo]"),
                    ("Sant’Angelo e Ischia Ponte", "i mesi tranquilli: il giro dell’isola, un’ora a terra in ciascuno", "aprile, maggio, ottobre, novembre", "[prezzo]"),
                    ("Il tramonto", "una caletta tutta per noi mentre il sole scende dietro Punta Imperatore", "18:30–21:30", "da € 400"),
                    ("Cena a Procida", "alla Corricella all’imbrunire; restiamo alla boa mentre ceni", "dalle 18:30", "da € 500")],
-        prices="Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, un solo gruppo alla volta, fino a 10 persone.",
+        prices="Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, un solo gruppo alla volta, fino a 10 persone. Lo sbarco si può sempre chiedere: il costo del porto è a parte.",
         pair_k="Con le giornate intere", pair_h="Il pranzo, <i>scegli tu</i>",
         pair=[("Pranzo a bordo, alla boa", "a prezzo fisso"),
               ("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi", "il conto è vostro")],
@@ -368,14 +368,14 @@ C = {
         rows_full=[("Ischia, round the island", "Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese", "09:00–16:00 · four swims", "from € 1,500"),
                    ("Ischia and Procida", "the coast of Ischia, then Procida and its little harbours seen from the water", "two islands", "from € 1,700"),
                    ("Capri", "open sea both ways, the Faraglioni from below, three hours on the island while we wait offshore", "08:30–17:30", "from € 1,950"),
-                   ("Amalfi and Positano", "the Gulf at first light, swims off Positano and Amalfi, the fjord of Furore", "08:30–17:30", "from € 2,300"),
+                   ("Amalfi and Positano", "the Gulf at first light, swims off Positano and Amalfi, the fjord of Furore; going ashore on request", "08:30–17:30", "from € 2,300"),
                    ("Sorrento", "across the Gulf, the town on its cliffs seen from the sea, then time ashore", "[hours]", "[price]"),
                    ("Ventotene", "open sea to the Pontine islands, and a Roman harbour cut into the rock", "[hours]", "from € 2,300")],
         rows_half=[("Ischia, half a day", "the full round of the island, two swims", "14:00–17:30 or 09:30–13:00", "[price]"),
                    ("Sant’Angelo and Ischia Ponte", "the quiet months: round the island, an hour ashore at each", "April, May, October, November", "[price]"),
                    ("The sunset", "a cove to ourselves while the sun goes down behind Punta Imperatore", "18:30–21:30", "from € 400"),
                    ("Dinner in Procida", "into the Corricella at dusk; we wait offshore while you dine", "from 18:30", "from € 500")],
-        prices="Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, one group at a time, up to 10 people.",
+        prices="Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, one group at a time, up to 10 people. You can always ask to go ashore: the harbour fee is extra.",
         pair_k="With a full day", pair_h="Lunch, <i>your way</i>",
         pair=[("Lunch on board, moored offshore", "at a fixed price"),
               ("Lunch ashore: you choose the table, or we suggest one", "the bill is yours")],

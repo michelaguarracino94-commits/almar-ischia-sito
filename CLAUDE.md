@@ -30,7 +30,7 @@ Sito di Almar Ischia (charter, tour e transfer da Marina di Forio). Leggi `docs/
 - **Prezzi:** nessun prezzo in home. Nelle pagine delle uscite solo il prezzo «da», per la barca intera, IVA inclusa, in bassa stagione (aprile, maggio, ottobre, novembre). Il pranzo a bordo è «a prezzo fisso», senza cifra.
 - **Ospiti:** fino a 10 a bordo. L'imbarco è da Marina di Forio o dal pontile dell'hotel, in tutto il Golfo.
 - **Meteo:** una sola frase, uguale ovunque.
-- **Testi rivisti da Michela:** Amalfi e Positano sono bagni al largo della costa, lo sbarco non è incluso; Ischia e Procida fanno il giro completo con bagno davanti alla Corricella; la mezza giornata è il giro completo con meno soste; il tramonto parte alle 18:30; la cena rientra entro le 23:00; la barca è lunga 10,9 m; a bordo si parla italiano e inglese.
+- **Testi rivisti da Michela:** Amalfi e Positano sono bagni al largo della costa; lo sbarco (qui e ovunque) si fa su richiesta e il costo del porto è a parte (Michela, 17/12); Ischia e Procida fanno il giro completo con bagno davanti alla Corricella; la mezza giornata è il giro completo con meno soste; il tramonto parte alle 18:30; la cena rientra entro le 23:00; la barca è lunga 10,9 m; a bordo si parla italiano e inglese.
 - **Partner:** nella pagina partner c'è il noleggio di più giorni (gli ospiti in hotel, la barca resta al porto a loro disposizione).
 - **Instagram:** profilo `almar.ischia`, con un'anteprima del profilo in home e l'icona nel footer.
 - **Footer:** niente link alle pagine; solo Instagram e i dati legali, ancora come segnaposto (ragione sociale, sede, P. IVA, REA, privacy e cookie policy).
