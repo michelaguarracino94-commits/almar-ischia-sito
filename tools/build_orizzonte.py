@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "4"
+CSS_V = "5"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -528,6 +528,16 @@ def uscita(t, c, slug, nxt):
              "<div><dt>%s</dt><dd>%s</dd></div>" % (lb["guests"], lb["guestsV"]) +
              '<div class="us-price"><dt>%s</dt><dd>%s%s</dd></div>' % (
                  lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer") else ""))
+    lg = 1 if t["lang"] == "it" else 2
+    def fig(mid, w, h, cls, sizes):
+        e = US.PH[mid]
+        return '<figure class="%s" data-rv>%s<figcaption>%s</figcaption></figure>' % (
+            cls, img(mid, w, h, ext=e[0], alt=e[lg], sizes=sizes), e[lg])
+    g = US.GAL[slug]
+    gal = ('<section class="us-gal wrap">%s%s%s</section>' % (
+        fig(g[0], 1200, 1500, "g1", "(max-width:760px) 100vw, 55vw"),
+        fig(g[1], 1200, 900, "g2", "(max-width:760px) 50vw, 38vw"),
+        fig(g[2], 1200, 900, "g3", "(max-width:760px) 50vw, 30vw")))
     n = 0
     def num():
         nonlocal n
@@ -536,8 +546,10 @@ def uscita(t, c, slug, nxt):
     sec = ""
     ln = US.lunch(slug, t["lang"])
     if ln:
-        sec += ('<section class="us-lunch wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header><ul>%s</ul></section>'
-                % (num(), lb["lunch_k"], lb["lunch_h"],
+        le = US.PH[US.LUNCH_PH]
+        sec += ('<section class="us-lunch wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header>'
+                '<div class="us-lunch-in"><figure data-rv>%s</figure><ul>%s</ul></div></section>'
+                % (num(), lb["lunch_k"], lb["lunch_h"], img(US.LUNCH_PH, 900, 1100, ext=le[0], alt=le[lg], sizes="(max-width:760px) 100vw, 30vw"),
                    "".join('<li><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></li>' % o for o in ln)))
     if d["kind"] not in ("own", "transfer"):
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
@@ -555,7 +567,14 @@ def uscita(t, c, slug, nxt):
         steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, b)
                         for i, (a, b) in enumerate(c["rq_steps"], 1))
         rq_side = '<ol class="req-steps">%s</ol>' % steps
-    nx = US.U[nxt][t["lang"]]["name"]
+    i0 = US.ORDER.index(slug)
+    more = ""
+    for k in range(1, 4):
+        o = US.ORDER[(i0 + k) % len(US.ORDER)]
+        od, ox = US.U[o], US.U[o][t["lang"]]
+        more += ('<li><a href="%s%s.html"><figure>%s</figure><p class="k">%s</p><h3>%s</h3><p class="us-m-p">%s</p></a></li>'
+                 % (pre, o, img(od["img"][0], 800, 1000, ext=od["img"][1], alt=ox["name"], sizes="(max-width:760px) 70vw, 30vw"),
+                    lb[od["kind"]], ox["name"], ox["price"]))
     title = "%s · Almar Ischia" % x["name"]
     desc = html.escape(x["lede"], quote=True)
     t2 = dict(t, file=t["file"])
@@ -593,6 +612,7 @@ def uscita(t, c, slug, nxt):
 </div>
 <aside class="us-facts"><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></aside>
 </section>
+{gal}
 {sec}
 <section class="req wrap" id="richiesta">
 <div class="req-side">
@@ -601,10 +621,11 @@ def uscita(t, c, slug, nxt):
 </div>
 <div class="req-form" id="rq"></div>
 </section>
-<nav class="us-next wrap" aria-label="{lb['crumb']}"><a href="{c['file']}">← {lb['back']}</a><a href="{pre}{nxt}.html"><span class="k">{lb['next']}</span> {nx} →</a></nav>
+<section class="us-more wrap" aria-label="{lb['more']}"><header class="sh sh-row"><h2>{lb['more']}</h2><a class="lnk" href="{c['file']}">{lb['back']}</a></header><ul>{more}</ul></section>
 </main>
 {footer(t)}
 <script>{NAV_JS}</script>
+<script>{REVEAL_JS}</script>
 <script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>

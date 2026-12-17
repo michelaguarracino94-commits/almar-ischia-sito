@@ -227,3 +227,52 @@ LB = {
                rq_k="Your request", rq_h="Request <i>this day</i>", tr_h="Ask for <i>a quote</i>",
                own_h="Tell us <i>about your day</i>", crumb="Days at sea"),
 }
+
+# Foto in più per ogni giornata (17/12/2026, Michela: «le vedo troppo vuote»): tre foto sotto il testo,
+# il pranzo con una foto, e le giornate successive con la loro foto. Solo foto già caricate in Wix.
+PH = {
+    "8c7c243211d5445080e2a785ff50b089": ("jpg", "Il Castello Aragonese", "The Castello Aragonese"),
+    "dcb00431503c4634ae7dbf2881be57d1": ("jpg", "I Maronti", "The Maronti"),
+    "f19874adaf8d41bbb50abd360c13e9f4": ("jpg", "Sant’Angelo", "Sant’Angelo"),
+    "47d3ce4971174ca1ad6ca4d3fed6c3af": ("jpg", "La Corricella, Procida", "The Corricella, Procida"),
+    "b413a6ac5b774fa6804cabf94e669b6d": ("jpg", "Il Castello Aragonese e Ischia Ponte", "The Castello Aragonese and Ischia Ponte"),
+    "619adfc6cd55423baeca7241f4f59b0a": ("jpg", "La prua verso la costa", "The bow towards the coast"),
+    "d63acceb66444a50bfe1fffad806ca21": ("jpg", "I Faraglioni", "The Faraglioni"),
+    "0d5838a374234dc6a0ec09842c5f9e18": ("jpg", "La plancia di poppa, il mare aperto davanti", "The stern platform, open sea ahead"),
+    "5c93f7542c5c4aa78c8d85bb2f39f8ba": ("jpg", "Il prendisole a prua e il tendalino", "The bow sun pad and the canopy"),
+    "9973be9d5ede41e38066efc19fb54cb0": ("jpg", "Positano", "Positano"),
+    "d92c5eb306ad4883b9d58bb234516180": ("jpg", "Amalfi", "Amalfi"),
+    "636aa4dc6f274e4581b12911e3dd338f": ("jpg", "Il fiordo di Furore", "The Furore fjord"),
+    "d0e570f02259452b97574cc94e7cc699": ("jpg", "Il tricolore a poppa e la scia", "The flag at the stern and the wake"),
+    "1e09839c21c24aacb6ff6c811724af08": ("jpg", "Il prendisole a prua", "The sun pad on the bow"),
+    "829aeea2bcc84096a19769e3077a2976": ("jpeg", "Il passavanti", "The side deck"),
+    "dcc8c13757f0451181bdab0a6b66ce40": ("jpg", "La fiancata con il nome Fratelli Aprea", "The hull with the Fratelli Aprea name"),
+    "142e72b574d848d2a743199d1c6c39cc": ("jpg", "Una casa sul mare, Ischia", "A house on the sea, Ischia"),
+    "ce714eed02f944c786151b26fa0f57c5": ("jpg", "Ischia Ponte vista dal Castello", "Ischia Ponte from the Castello"),
+    "e8e0658eea3441dbb8245157f6858364": ("jpg", "La sera sulla costa di Ischia", "Evening on the coast of Ischia"),
+    "1051e4bfbfbf4c54b9a1319e8c9cdd49": ("jpg", "Il divanetto di poppa", "The sofa at the stern"),
+    "b3e9ac7652ca4b8587feb1edbd7d95f3": ("jpg", "Il pozzetto, sotto il tendalino", "The cockpit, under the canopy"),
+    "9a7e1ef578df4eadb418b7c269853fca": ("jpg", "La Corricella", "The Corricella"),
+    "18de9cce040d455cb776c57b50831c76": ("jpg", "Il tavolo e la cucina di bordo", "The table and the galley"),
+    "d74167b9fb5d45aba20c1ef1f7c267fa": ("jpg", "La dinette", "The dinette"),
+    "a8422742df1a48198ce628a31addf2bf": ("jpg", "La cabina", "The cabin"),
+    "8de8596c22e249acb96c30e1ce26ab89": ("jpeg", "Il timone sotto il tendalino", "The helm under the canopy"),
+    "b168e3354b034906acdd7d9b87656453": ("jpg", "Limoni di Ischia", "Lemons from Ischia"),
+}
+GAL = {
+    "ischia-round-the-island": ["8c7c243211d5445080e2a785ff50b089", "dcb00431503c4634ae7dbf2881be57d1", "f19874adaf8d41bbb50abd360c13e9f4"],
+    "ischia-and-procida": ["47d3ce4971174ca1ad6ca4d3fed6c3af", "b413a6ac5b774fa6804cabf94e669b6d", "619adfc6cd55423baeca7241f4f59b0a"],
+    "capri": ["d63acceb66444a50bfe1fffad806ca21", "0d5838a374234dc6a0ec09842c5f9e18", "5c93f7542c5c4aa78c8d85bb2f39f8ba"],
+    "amalfi-and-positano": ["9973be9d5ede41e38066efc19fb54cb0", "d92c5eb306ad4883b9d58bb234516180", "636aa4dc6f274e4581b12911e3dd338f"],
+    "sorrento": ["619adfc6cd55423baeca7241f4f59b0a", "d0e570f02259452b97574cc94e7cc699", "1e09839c21c24aacb6ff6c811724af08"],
+    "ventotene": ["d0e570f02259452b97574cc94e7cc699", "829aeea2bcc84096a19769e3077a2976", "dcc8c13757f0451181bdab0a6b66ce40"],
+    "ischia-half-day": ["8c7c243211d5445080e2a785ff50b089", "f19874adaf8d41bbb50abd360c13e9f4", "142e72b574d848d2a743199d1c6c39cc"],
+    "sant-angelo-and-ischia-ponte": ["f19874adaf8d41bbb50abd360c13e9f4", "ce714eed02f944c786151b26fa0f57c5", "b413a6ac5b774fa6804cabf94e669b6d"],
+    "the-sunset": ["e8e0658eea3441dbb8245157f6858364", "1051e4bfbfbf4c54b9a1319e8c9cdd49", "b3e9ac7652ca4b8587feb1edbd7d95f3"],
+    "dinner-in-procida": ["9a7e1ef578df4eadb418b7c269853fca", "e8e0658eea3441dbb8245157f6858364", "1051e4bfbfbf4c54b9a1319e8c9cdd49"],
+    "your-own-day": ["18de9cce040d455cb776c57b50831c76", "d74167b9fb5d45aba20c1ef1f7c267fa", "a8422742df1a48198ce628a31addf2bf"],
+    "transfer": ["d0e570f02259452b97574cc94e7cc699", "8de8596c22e249acb96c30e1ce26ab89", "dcc8c13757f0451181bdab0a6b66ce40"],
+}
+LUNCH_PH = "b168e3354b034906acdd7d9b87656453"
+LB["it"].update(more="Le altre giornate")
+LB["en"].update(more="More days at sea")
