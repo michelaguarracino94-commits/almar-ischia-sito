@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Anteprima «Orizzonte» (direzione grafica scelta da Michela il 17/12/2026).
 
-Genera la home in italiano e in inglese in site/anteprima/orizzonte/.
+Genera in site/anteprima/orizzonte/ la home e la carta delle giornate (con il modulo
+di richiesta), in italiano e in inglese.
 Gli stili sono in site/css/orizzonte.css; colori e caratteri stanno in variabili
 (:root), così la stessa pagina si può mostrare anche con le direzioni Terracotta
 e Pompei (site/css/orizzonte-terracotta.css, orizzonte-pompei.css, se servono).
 
-Le altre pagine (uscite, barca, domande, partner) per ora restano quelle
-dell'anteprima acqua: i collegamenti puntano lì.
+Le altre pagine (singole uscite, barca, domande, partner) per ora restano quelle
+dell'anteprima acqua: i collegamenti puntano lì. Le pagine già rifatte sono in LOCAL.
 """
 import html
 import os
@@ -16,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "1"
+CSS_V = "2"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -163,6 +164,12 @@ T = {
 }
 
 OLD = "../acqua/"  # le pagine non ancora rifatte
+LOCAL = {"it.html", "index.html", "esperienze.html", "experiences.html"}  # già in Orizzonte
+
+
+def link(f):
+    return f if f.split("#")[0] in LOCAL else OLD + f
+
 BOAT = ["5c93f7542c5c4aa78c8d85bb2f39f8ba", "d0e570f02259452b97574cc94e7cc699", "619adfc6cd55423baeca7241f4f59b0a",
         "dcc8c13757f0451181bdab0a6b66ce40", ("829aeea2bcc84096a19769e3077a2976", "jpeg")]
 LBL = ["557582cecb4a44388309e799884bf1c7", "e8e0658eea3441dbb8245157f6858364", "6503c4bc7e79487f8f351cbbf72bc566",
@@ -182,7 +189,7 @@ NAV_JS = """(()=>{const d=document.querySelector("details.menu");if(!d)return;do
 
 
 def page(t):
-    L = lambda f: OLD + f
+    L = link
     nav = "".join('<a href="%s">%s</a>' % (L(f), n) for n, f in t["nav"])
     rot = "".join('<span%s>%s</span>' % (' class="on"' if i == 0 else "", w) for i, w in enumerate(t["rot"]))
     facts = "".join('<div><p class="k">%s</p><p>%s</p></div>' % f for f in t["facts"])
@@ -298,12 +305,216 @@ def page(t):
 """
 
 
+# ---------------------------------------------------------------------------
+# La carta delle giornate e il modulo di richiesta (testi approvati, come online
+# nell'anteprima acqua al 17/12/2026; Amalfi e Positano: bagni al largo, niente sbarco).
+# Il modulo è /js/richiesta-anteprima.js, lo stesso di acqua e navy: qui cambia solo l'aspetto.
+STRIP = [("ee13865c7112482f9556972eb2dc4f62", "I Faraglioni, Capri", "The Faraglioni, Capri"),
+         ("f39747b0e36c4b2c9321e21a19ce9efc", "Marina Corricella, Procida", "Marina Corricella, Procida"),
+         ("9973be9d5ede41e38066efc19fb54cb0", "Positano", "Positano"),
+         ("d92c5eb306ad4883b9d58bb234516180", "Amalfi", "Amalfi"),
+         ("142e72b574d848d2a743199d1c6c39cc", "Una casa sul mare, Ischia", "A house on the sea, Ischia"),
+         ("d641550de0364b57ac289f0ba57c8fee", "Santo Stefano, davanti a Ventotene", "Santo Stefano, off Ventotene")]
+SLUGS_FULL = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene"]
+SLUGS_HALF = ["ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida"]
+
+C = {
+    "it": dict(
+        file="esperienze.html", other="experiences.html", pre="esperienza-",
+        title="Le giornate in mare · Almar Ischia",
+        desc="Tutte le giornate in barca private da Marina di Forio, con orari, percorsi e prezzi da bassa stagione.",
+        k="Le giornate", h1="La carta <i>del mare</i>",
+        intro="Giornate private sul nostro Fratelli Aprea, un solo gruppo a bordo, fino a dieci ospiti.",
+        jump=[("#full", "Giornate intere"), ("#half", "Mezze giornate e sera"), ("#pair", "Il pranzo"), ("#extra", "Transfer e fuori carta"), ("#richiesta", "Richiedi")],
+        full="Giornate intere", half="Mezze giornate <i>e sera</i>",
+        rows_full=[("Ischia, il giro dell’isola", "Punta Imperatore · Sorgeto · Sant’Angelo · i Maronti · il Castello Aragonese", "09:00–16:00 · quattro bagni", "da € 1.500"),
+                   ("Ischia e Procida", "la costa di Ischia, poi Procida e i suoi porticcioli visti dal mare", "due isole", "da € 1.700"),
+                   ("Capri", "mare aperto all’andata e al ritorno, i Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa", "08:30–17:30", "da € 1.950"),
+                   ("Amalfi e Positano", "il Golfo alle prime luci, i bagni al largo di Positano e di Amalfi, il fiordo di Furore", "08:30–17:30", "da € 2.300"),
+                   ("Sorrento", "attraverso il Golfo, il paese sulle falesie visto dal mare, poi il tempo a terra", "[orari]", "[prezzo]"),
+                   ("Ventotene", "in mare aperto fino alle isole Pontine, e un porto romano scavato nella roccia", "[orari]", "da € 2.300")],
+        rows_half=[("Ischia, mezza giornata", "il giro completo dell’isola, due bagni", "14:00–17:30 o 09:30–13:00", "[prezzo]"),
+                   ("Sant’Angelo e Ischia Ponte", "i mesi tranquilli: il giro dell’isola, un’ora a terra in ciascuno", "aprile, maggio, ottobre, novembre", "[prezzo]"),
+                   ("Il tramonto", "una caletta tutta per noi mentre il sole scende dietro Punta Imperatore", "18:30–21:30", "da € 400"),
+                   ("Cena a Procida", "alla Corricella all’imbrunire; restiamo alla boa mentre ceni", "dalle 18:30", "da € 500")],
+        prices="Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, un solo gruppo alla volta, fino a 10 persone.",
+        pair_k="Con le giornate intere", pair_h="Il pranzo, <i>scegli tu</i>",
+        pair=[("Pranzo a bordo, alla boa", "a prezzo fisso"),
+              ("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi", "il conto è vostro")],
+        tr_h="Transfer", tr_route="Napoli · Procida · Capri · Sorrento · Positano · Amalfi",
+        tr_p="privati, nei due sensi, bagagli a bordo · giorno e notte · preventivo su richiesta",
+        tr_link="Chiedi un preventivo", tr_href="esperienza.html?slug=transfer-naples",
+        own_h="Fuori carta", own_route="La tua giornata",
+        own_p="un percorso diverso, una giornata più lunga, qualcosa da festeggiare · su richiesta",
+        own_link="Richiedi una giornata", own_href="esperienza-your-own-day.html",
+        al_k="Sempre a bordo", al_h="Compreso <i>nel prezzo</i>", al_p="In ogni uscita.",
+        al=["Skipper ed equipaggio", "Carburante e ormeggi", "Teli mare per ogni ospite", "Acqua, bibite e ghiaccio",
+            "Un aperitivo", "Attrezzatura da snorkeling", "Assicurazione e diritti portuali"],
+        al_n="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo. Il pranzo lo scegli tu: a bordo, a prezzo fisso, o in un ristorante lungo il percorso.",
+        rq_k="La richiesta", rq_h="Richiedi <i>la tua giornata</i>",
+        rq_p="Scegli l’uscita della carta o scrivici cosa hai in mente, con la data e quanti siete. Ti rispondiamo noi per confermare.",
+        rq_steps=[("La richiesta", "Scegli l’uscita, la data e quanti siete."), ("La risposta", "Ti scriviamo per confermare disponibilità e dettagli."),
+                  ("La conferma", "Un acconto del 30% conferma la giornata, il saldo è 24 ore prima.")],
+        view="Vedi la giornata",
+    ),
+    "en": dict(
+        file="experiences.html", other="esperienze.html", pre="experience-",
+        title="Days at sea · Almar Ischia",
+        desc="All the private boat days from Marina di Forio, with times, routes and low-season prices.",
+        k="Days at sea", h1="The sea <i>menu</i>",
+        intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
+        jump=[("#full", "Full days"), ("#half", "Half days and evenings"), ("#pair", "Lunch"), ("#extra", "Transfers and off the menu"), ("#richiesta", "Request")],
+        full="Full days", half="Half days <i>and evenings</i>",
+        rows_full=[("Ischia, round the island", "Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese", "09:00–16:00 · four swims", "from € 1,500"),
+                   ("Ischia and Procida", "the coast of Ischia, then Procida and its little harbours seen from the water", "two islands", "from € 1,700"),
+                   ("Capri", "open sea both ways, the Faraglioni from below, three hours on the island while we wait offshore", "08:30–17:30", "from € 1,950"),
+                   ("Amalfi and Positano", "the Gulf at first light, swims off Positano and Amalfi, the fjord of Furore", "08:30–17:30", "from € 2,300"),
+                   ("Sorrento", "across the Gulf, the town on its cliffs seen from the sea, then time ashore", "[hours]", "[price]"),
+                   ("Ventotene", "open sea to the Pontine islands, and a Roman harbour cut into the rock", "[hours]", "from € 2,300")],
+        rows_half=[("Ischia, half a day", "the full round of the island, two swims", "14:00–17:30 or 09:30–13:00", "[price]"),
+                   ("Sant’Angelo and Ischia Ponte", "the quiet months: round the island, an hour ashore at each", "April, May, October, November", "[price]"),
+                   ("The sunset", "a cove to ourselves while the sun goes down behind Punta Imperatore", "18:30–21:30", "from € 400"),
+                   ("Dinner in Procida", "into the Corricella at dusk; we wait offshore while you dine", "from 18:30", "from € 500")],
+        prices="Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, one group at a time, up to 10 people.",
+        pair_k="With a full day", pair_h="Lunch, <i>your way</i>",
+        pair=[("Lunch on board, moored offshore", "at a fixed price"),
+              ("Lunch ashore: you choose the table, or we suggest one", "the bill is yours")],
+        tr_h="Transfers", tr_route="Naples · Procida · Capri · Sorrento · Positano · Amalfi",
+        tr_p="private, both ways, luggage on board · day and night · quoted on request",
+        tr_link="Ask for a quote", tr_href="experience.html?slug=transfer-naples",
+        own_h="Off the menu", own_route="Your own day",
+        own_p="a different route, a longer day, something to celebrate · on request",
+        own_link="Plan your own day", own_href="experience-your-own-day.html",
+        al_k="Always on board", al_h="Included <i>in the price</i>", al_p="On every outing.",
+        al=["Skipper and crew", "Fuel and moorings", "Beach towels for every guest", "Water, soft drinks and ice",
+            "An aperitivo", "Snorkelling gear", "Insurance and harbour dues"],
+        al_n="Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf. Lunch is your choice: on board, at a fixed price, or at a restaurant on the route.",
+        rq_k="Your request", rq_h="Request <i>your day</i>",
+        rq_p="Pick an outing from the menu or tell us what you have in mind, with the date and how many you are. We reply to confirm.",
+        rq_steps=[("The request", "Choose the outing, the date and how many you are."), ("The reply", "We write back to confirm availability and details."),
+                  ("The confirmation", "A 30% deposit confirms the day, the balance is due 24 hours before.")],
+        view="See the day",
+    ),
+}
+
+
+def top_bar(t, file, other):
+    """Testata delle pagine interne: sempre piena, la voce della pagina segnata."""
+    L = link
+    nav = "".join('<a href="%s"%s>%s</a>' % (L(f), ' aria-current="page"' if f == file else "", n) for n, f in t["nav"])
+    right = "".join('<a class="hide-m" href="%s"%s>%s</a>' % (L(f), ' aria-current="page"' if f == file else "", n) for n, f in t["nav"][:3])
+    return f"""<header class="top solid">
+<details class="menu"><summary><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
+{logo(href=t['file'], label=t['home'])}
+<nav class="top-r" aria-label="Principale">{right}<a href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="#richiesta">{t['req']}</a></nav>
+</header>"""
+
+
+def footer(t):
+    return f"""<footer class="foot">
+{logo(tag="div", cls="logo logo-big")}
+<p class="foot-sea">Can’t wait to <i>sea</i> you</p>
+<p class="foot-acts"><a class="btn btn-light" href="{link(t['req_href'])}">{t['req_day']}</a><span class="wa">{t['wa']}</span></p>
+<a class="foot-ig" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="{t['ig_label']}">{IG_ICON}<span>@almar.ischia</span></a>
+<div class="foot-legal"><p>Marina di Forio, Ischia</p><p>{t['legal']}</p><p><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a> · © Almar Ischia</p></div>
+</footer>"""
+
+
+def carta(t, c):
+    L = link
+    def rows(items, slugs, start):
+        out = ""
+        for i, ((name, line, meta, price), slug) in enumerate(zip(items, slugs), start):
+            out += ('<li><a href="%s"><span class="cr-n">%02d</span><span class="cr-main"><span class="cr-h">%s</span><span class="cr-l">%s</span></span>'
+                    '<span class="cr-m">%s</span><span class="cr-p">%s</span><span class="cr-go" aria-hidden="true">→</span></a></li>'
+                    % (L(c["pre"] + slug + ".html"), i, name, line, meta, price))
+        return out
+    lang = 1 if t["lang"] == "it" else 2
+    strip = "".join('<figure data-rv>%s</figure>' % img(x[0], 600, 900, alt=x[lang], mode="fill",
+                                                        sizes="(max-width:760px) 44vw, 16vw") for x in STRIP)
+    jump = " ".join('<a href="%s">%s</a>' % j for j in c["jump"])
+    pair = "".join('<li><span>%s</span><span class="cr-p">%s</span></li>' % x for x in c["pair"])
+    al = "".join("<li>%s</li>" % x for x in c["al"])
+    steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, b) for i, (a, b) in enumerate(c["rq_steps"], 1))
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{c['title']}</title>
+<meta name="description" content="{c['desc']}">
+<link rel="alternate" hreflang="{t['other_lang']}" href="{c['other']}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/orizzonte.css?v={CSS_V}">
+</head>
+<body class="oz-carta" data-lang="{t['lang']}">
+<a class="skip" href="#main">{t['skip']}</a>
+{top_bar(t, c['file'], c['other'])}
+<main id="main">
+<section class="ph wrap">
+<p class="k">{c['k']}</p>
+<h1>{c['h1']}</h1>
+<p class="ph-intro">{c['intro']}</p>
+<nav class="ph-jump" aria-label="{c['k']}">{jump}</nav>
+</section>
+<div class="strip wrap">{strip}</div>
+<section class="carta wrap" id="full">
+<header class="sh"><p class="num">01</p><h2>{c['full']}</h2></header>
+<ol class="cr">{rows(c['rows_full'], SLUGS_FULL, 1)}</ol>
+</section>
+<section class="carta wrap" id="half">
+<header class="sh"><p class="num">02</p><h2>{c['half']}</h2></header>
+<ol class="cr">{rows(c['rows_half'], SLUGS_HALF, 7)}</ol>
+<p class="cr-note">{c['prices']}</p>
+</section>
+<section class="pair wrap" id="pair">
+<header class="sh"><p class="num">03</p><p class="k">{c['pair_k']}</p><h2>{c['pair_h']}</h2></header>
+<ul class="pair-l">{pair}</ul>
+</section>
+<section class="extra" id="extra">
+<div class="wrap extra-in">
+<div><p class="k">{c['tr_h']}</p><h2>{c['tr_route']}</h2><p>{c['tr_p']}</p><a class="lnk" href="{L(c['tr_href'])}">{c['tr_link']}</a></div>
+<div><p class="k">{c['own_h']}</p><h2>{c['own_route']}</h2><p>{c['own_p']}</p><a class="lnk" href="{L(c['own_href'])}">{c['own_link']}</a></div>
+</div>
+</section>
+<section class="always wrap" id="a-bordo">
+<header class="sh sh-split"><div><p class="num">04</p><p class="k">{c['al_k']}</p><h2>{c['al_h']}</h2></div><div><p>{c['al_n']}</p></div></header>
+<ul class="al-l">{al}</ul>
+</section>
+<section class="req wrap" id="richiesta">
+<div class="req-side">
+<p class="num">05</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
+<p class="lead">{c['rq_p']}</p>
+<ol class="req-steps">{steps}</ol>
+</div>
+<div class="req-form" data-richiesta></div>
+</section>
+</main>
+{footer(t)}
+<script>{NAV_JS}</script>
+<script>{REVEAL_JS}</script>
+<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script type="module" src="/js/contatti.js?v=1"></script>
+</body>
+</html>
+"""
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for t in T.values():
         h = page(t)
         open(os.path.join(OUT, t["file"]), "w").write(h)
         print(t["file"], len(h))
+    for k, t in T.items():
+        c = C[k]
+        h = carta(t, c)
+        open(os.path.join(OUT, c["file"]), "w").write(h)
+        print(c["file"], len(h))
 
 
 if __name__ == "__main__":
