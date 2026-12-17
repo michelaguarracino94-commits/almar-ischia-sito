@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "6"
+CSS_V = "7"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -492,15 +492,19 @@ def carta(t, c):
 <div class="req-side">
 <p class="num">05</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
 <p class="lead">{c['rq_p']}</p>
-<ol class="req-steps">{steps}</ol>
 </div>
-<div class="req-form" data-richiesta></div>
+<div class="req-r"><ol class="req-steps">{steps}</ol><button type="button" class="btn btn-dark us-open">{US.LB[t['lang']]['open_rq']}</button></div>
 </section>
+<dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
+<div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{US.LB[t['lang']]['close']}">×</button></div>
+<div class="req-form" data-richiesta></div>
+</dialog>
 </main>
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
 <script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
 </html>

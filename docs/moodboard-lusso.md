@@ -24,3 +24,4 @@ Sono foto di altri autori: servono solo come riferimento, non vanno sul sito.
    - il tramonto con un brindisi, controluce;
    - l'arrivo al pontile dell'hotel.
    Luce: mezzogiorno pieno e ultima ora; meglio pellicola o una correzione calda uguale per tutte.
+- Prova «dolce vita» (17/12) scartata da Michela: fondo caldo «da AI», righe, grana e bordi no.
