@@ -276,3 +276,26 @@ GAL = {
 LUNCH_PH = "b168e3354b034906acdd7d9b87656453"
 LB["it"].update(more="Le altre giornate")
 LB["en"].update(more="More days at sea")
+
+# Foto mandate da Michela il 17/12/2026 (caricate in Wix Media): atmosfera a bordo.
+PH.update({
+    "058002c161474cee94c8ce45fda27089": ("jpg", "Lo spuntino a bordo", "A snack on board"),
+    "949bb42aae9d4c27bfcf16406a7e2942": ("jpg", "Un brindisi al tramonto", "A toast at sunset"),
+    "5771d6f0269142b485de4a9a54edf3f0": ("jpg", "L’aperitivo servito a bordo", "The aperitivo served on board"),
+    "f6d26f56606b417b962eb28d93b67ba9": ("jpg", "Il pranzo a bordo", "Lunch on board"),
+    "cf5702ab0f204826b1f65e9726a35a5b": ("jpg", "Al tramonto, in acqua", "At sunset, in the water"),
+    "e84c8963094e4d119754b317979a2a54": ("jpg", "Un bicchiere in mare", "A glass in the sea"),
+})
+NATIVE = {"058002c161474cee94c8ce45fda27089": 1080, "949bb42aae9d4c27bfcf16406a7e2942": 736, "5771d6f0269142b485de4a9a54edf3f0": 736,
+          "f6d26f56606b417b962eb28d93b67ba9": 1080, "cf5702ab0f204826b1f65e9726a35a5b": 961, "e84c8963094e4d119754b317979a2a54": 640}
+SNACK, TOAST, APE, PASTA, GOLD, BLUE = ("058002c161474cee94c8ce45fda27089", "949bb42aae9d4c27bfcf16406a7e2942", "5771d6f0269142b485de4a9a54edf3f0",
+                                        "f6d26f56606b417b962eb28d93b67ba9", "cf5702ab0f204826b1f65e9726a35a5b", "e84c8963094e4d119754b317979a2a54")
+LUNCH_PH = PASTA
+# una foto d'atmosfera nella fila in alto, e due a metà pagina dove non c'è il pranzo
+TOP_MOOD = {"ischia-round-the-island": BLUE, "ischia-and-procida": SNACK, "capri": APE, "amalfi-and-positano": BLUE, "sorrento": SNACK,
+            "ventotene": APE, "ischia-half-day": SNACK, "sant-angelo-and-ischia-ponte": APE, "the-sunset": GOLD, "dinner-in-procida": TOAST,
+            "your-own-day": BLUE, "transfer": None}
+MID_MOOD = {"ischia-half-day": (APE, BLUE), "sant-angelo-and-ischia-ponte": (SNACK, BLUE), "the-sunset": (TOAST, APE),
+            "dinner-in-procida": (GOLD, APE), "your-own-day": (PASTA, GOLD)}
+LB["it"].update(close="Chiudi", open_rq="Richiedi ora", rq_note="Il modulo si apre qui sopra la pagina: scegli la data, quanti siete e come preferisci il pranzo.")
+LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many you are and how you’d like lunch.")

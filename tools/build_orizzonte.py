@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "5"
+CSS_V = "6"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -187,6 +187,7 @@ IG_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 ROT_JS = """(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!r||!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}const w=[...r.children],T=[[2.5,1],[4.5,0],[7,2],[9,0],[11.5,3],[99,0]];let k=-1;const f=()=>{const t=v.currentTime;let n=0;for(const[e,i]of T)if(t<e){n=i;break}if(n!==k){w.forEach((x,j)=>x.classList.toggle("on",j===n));k=n}requestAnimationFrame(f)};requestAnimationFrame(f)})();"""
 # Le foto si scoprono una volta sola quando entrano nello schermo.
 REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();"""
+DLG_JS = """(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();"""
 NAV_JS = """(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();"""
 
 
@@ -517,7 +518,17 @@ def uscita(t, c, slug, nxt):
     other_pre = "experience-" if t["lang"] == "it" else "esperienza-"
     file, other = pre + slug + ".html", other_pre + slug + ".html"
     kicker = lb[d["kind"]] + (" · %02d" % d["num"] if d["num"] else "")
-    pic = img(d["img"][0], 2000, 900, ext=d["img"][1], alt=x["name"], sizes="100vw", lazy=False)
+    lg0 = 1 if t["lang"] == "it" else 2
+    def thumb(mid, ext, alt, lazy):
+        w = min(US.NATIVE.get(mid, 900), 900)
+        return '<figure>%s</figure>' % img(mid, w, round(w * 4 / 3), ext=ext, alt=alt, sizes="(max-width:760px) 40vw, 19vw", lazy=lazy)
+    top = [thumb(d["img"][0], d["img"][1], x["name"], False)]
+    for mid in US.GAL[slug][:3]:
+        top.append(thumb(mid, US.PH[mid][0], US.PH[mid][lg0], False))
+    if US.TOP_MOOD.get(slug):
+        m = US.TOP_MOOD[slug]
+        top.insert(2, thumb(m, "jpg", US.PH[m][lg0], False))
+    pic = "".join(top)
     body = "".join("<p>%s</p>" % b for b in x["body"])
     route = ""
     if x["route"]:
@@ -533,11 +544,12 @@ def uscita(t, c, slug, nxt):
         e = US.PH[mid]
         return '<figure class="%s" data-rv>%s<figcaption>%s</figcaption></figure>' % (
             cls, img(mid, w, h, ext=e[0], alt=e[lg], sizes=sizes), e[lg])
-    g = US.GAL[slug]
-    gal = ('<section class="us-gal wrap">%s%s%s</section>' % (
-        fig(g[0], 1200, 1500, "g1", "(max-width:760px) 100vw, 55vw"),
-        fig(g[1], 1200, 900, "g2", "(max-width:760px) 50vw, 38vw"),
-        fig(g[2], 1200, 900, "g3", "(max-width:760px) 50vw, 30vw")))
+    gal = ""
+    if slug in US.MID_MOOD:
+        a, b = US.MID_MOOD[slug]
+        gal = '<section class="us-mood wrap">%s%s</section>' % (
+            fig(a, min(US.NATIVE[a], 1000), round(min(US.NATIVE[a], 1000) * 5 / 4), "m1", "(max-width:760px) 100vw, 45vw"),
+            fig(b, min(US.NATIVE[b], 1000), round(min(US.NATIVE[b], 1000) * 5 / 4), "m2", "(max-width:760px) 100vw, 35vw"))
     n = 0
     def num():
         nonlocal n
@@ -603,7 +615,7 @@ def uscita(t, c, slug, nxt):
 <h1>{x['name']}</h1>
 <p class="us-tag">{x['tag']}</p>
 </section>
-<figure class="us-pic">{pic}</figure>
+<div class="us-pics wrap">{pic}</div>
 <section class="us-body wrap">
 <div class="us-text">
 <p class="lead">{x['lede']}</p>
@@ -614,19 +626,21 @@ def uscita(t, c, slug, nxt):
 </section>
 {gal}
 {sec}
-<section class="req wrap" id="richiesta">
-<div class="req-side">
-<p class="k">{lb['rq_k']}</p><h2>{rq_h}</h2>
-{rq_side}
-</div>
-<div class="req-form" id="rq"></div>
+<section class="us-req wrap" id="richiesta">
+<div><p class="k">{lb['rq_k']}</p><h2>{rq_h}</h2></div>
+<div class="us-req-r">{rq_side}<button type="button" class="btn btn-dark us-open">{lb['open_rq']}</button></div>
 </section>
+<dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
+<div class="rq-dlg-top"><div><p class="k">{lb['rq_k']}</p><h2 id="rq-dlg-h">{x['name']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
+<div class="req-form" id="rq"></div>
+</dialog>
 <section class="us-more wrap" aria-label="{lb['more']}"><header class="sh sh-row"><h2>{lb['more']}</h2><a class="lnk" href="{c['file']}">{lb['back']}</a></header><ul>{more}</ul></section>
 </main>
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
 <script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
+<script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
 </html>
