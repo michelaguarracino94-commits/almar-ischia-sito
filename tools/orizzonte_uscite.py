@@ -300,7 +300,7 @@ MID_MOOD = {"ischia-half-day": (APE, BLUE), "sant-angelo-and-ischia-ponte": (SNA
 LB["it"].update(close="Chiudi", open_rq="Richiedi ora", rq_note="Il modulo si apre qui sopra la pagina: scegli la data, quanti siete e come preferisci il pranzo.")
 LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many you are and how you’d like lunch.")
 
-# Foto del Golfo mandate da Michela il 18/12/2026 (caricate in Wix Media). [Diritti da confermare.]
+# Foto del Golfo mandate da Michela il 18/12/2026 (caricate in Wix Media). Permessi confermati da Michela il 18/12; il faro è Capo Miseno (confermato).
 G = dict(
     costiera="6477a99c6d7a46529bc967e5981efe81", far_tram="60acf7d42253489a80c6f2da47473b69", far_mare="eed51a3733b64412ab627d556926d21b",
     far_alto="419cf8b44b194570805ef82400a58534", far_blu="624cfe377abd4a899c2157c76b32fcd9", miseno="d0c2b447010e443d8d48595b0babb3f1",
