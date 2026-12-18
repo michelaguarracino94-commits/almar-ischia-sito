@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "11"
+CSS_V = "12"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -165,8 +165,9 @@ T = {
 
 OLD = "../acqua/"  # le pagine non ancora rifatte
 import orizzonte_uscite as US  # noqa: E402
+import orizzonte_pagine as PG  # noqa: E402
 LOCAL = {"it.html", "index.html", "esperienze.html", "experiences.html"}  # già in Orizzonte
-LOCAL |= {"flotta.html", "fleet.html"}
+LOCAL |= {"flotta.html", "fleet.html", "domande.html", "faq.html", "chi-siamo.html", "about.html", "partner.html", "partners.html"}
 LOCAL |= {"esperienza-%s.html" % x for x in US.ORDER} | {"experience-%s.html" % x for x in US.ORDER}
 
 
@@ -706,6 +707,82 @@ def barca(t, c):
 </html>
 """
 
+
+# ---------------------------------------------------------------------------
+# Domande, Chi siamo, Concierge e partner (18/12/2026): pagine corte, testi in orizzonte_pagine.py.
+def shell(t, c, b, body_cls, content):
+    lb = US.LB[t["lang"]]
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{b['title']}</title>
+<meta name="description" content="{b['desc']}">
+<link rel="alternate" hreflang="{t['other_lang']}" href="{b['other']}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/orizzonte.css?v={CSS_V}">
+</head>
+<body class="oz-barca {body_cls}" data-lang="{t['lang']}">
+<a class="skip" href="#main">{t['skip']}</a>
+{top_bar(t, b['file'], b['other'])}
+<main id="main">
+<section class="ph wrap">
+<p class="k">{b['k']}</p>
+<h1>{b['h1']}</h1>
+<p class="ph-intro">{b['intro']}</p>
+</section>
+{content}
+</main>
+<dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
+<div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
+<div class="req-form" data-richiesta></div>
+</dialog>
+{footer(t)}
+<script>{NAV_JS}</script>
+<script>{REVEAL_JS}</script>
+<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script>{DLG_JS}</script>
+<script type="module" src="/js/contatti.js?v=1"></script>
+</body>
+</html>
+"""
+
+
+def domande(t, c):
+    b = PG.FAQ[t["lang"]]
+    q = "".join("<details><summary>%s</summary><p>%s</p></details>" % x for x in b["q"])
+    content = f"""<section class="faq pg-faq wrap"><div class="faq-l">{q}</div>
+<div class="pg-end"><p>{b['end']}</p><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div></section>"""
+    return shell(t, c, b, "oz-pg", content)
+
+
+def chi_siamo(t, c):
+    b = PG.ABOUT[t["lang"]]
+    crew = "".join('<li><div class="pg-ph"><span>%s</span></div><h3>%s</h3><p>%s</p></li>' % x for x in b["crew"])
+    facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["facts"])
+    content = f"""<section class="pg-two wrap">
+<figure data-rv>{img("0d5838a374234dc6a0ec09842c5f9e18", 1200, 900, alt=b['alt'], sizes="(max-width:900px) 92vw, 45vw")}</figure>
+<div><h2>{b['h2']}</h2><p class="lead">{b['p']}</p><p class="pg-note">{b['story']}</p></div>
+</section>
+<section class="pg-crew wrap"><h2>{b['crew_h']}</h2><ul>{crew}</ul>
+<dl class="pg-dl">{facts}</dl></section>"""
+    return shell(t, c, b, "oz-pg", content)
+
+
+def partner(t, c):
+    b = PG.PARTNER[t["lang"]]
+    steps = "".join('<div><p class="num">%s</p><h3>%s</h3><p>%s</p></div>' % (n, a, d) for n, (a, d) in zip(("I", "II", "III"), b["steps"]))
+    desk = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["desk"])
+    content = f"""<section class="pg-steps wrap"><h2>{b['steps_h']}</h2><div class="pg-3">{steps}</div></section>
+<section class="extra pg-multi"><div class="wrap"><h2>{b['multi_h']}</h2><p class="lead">{b['multi']}</p><p>{b['multi2']}</p></div></section>
+<section class="pg-desk wrap"><h2>{b['desk_h']}</h2><dl class="pg-dl">{desk}</dl></section>"""
+    return shell(t, c, b, "oz-pg", content)
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for t in T.values():
@@ -724,6 +801,9 @@ def main():
         h = barca(t, c)
         open(os.path.join(OUT, BT[t["lang"]]["file"]), "w").write(h)
         print(BT[t["lang"]]["file"], len(h))
+        for fn, data in ((domande, PG.FAQ), (chi_siamo, PG.ABOUT), (partner, PG.PARTNER)):
+            h = fn(t, c)
+            open(os.path.join(OUT, data[t["lang"]]["file"]), "w").write(h)
 
 
 if __name__ == "__main__":

@@ -532,6 +532,34 @@ body.dlg-on{overflow:hidden}
 .boat-row .boat-g figure{grid-column:auto;grid-row:auto}
 @media (max-width:1100px){.days-car{grid-auto-columns:40%}}
 @media (max-width:760px){.boat-row .boat-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;grid-auto-rows:260px;overflow-x:auto;scrollbar-width:none}.boat-row .boat-g figure:first-child{grid-column:auto}.days-car{grid-auto-columns:72%;grid-template-columns:none}.car-b{width:40px;height:40px}}
+/* Domande, Chi siamo, Partner (18/12/2026) */
+.oz-pg h2{font:500 clamp(30px,3vw,44px)/1.08 var(--f-title);margin-bottom:24px}
+.pg-faq{display:block;padding-top:clamp(20px,2.4vw,36px)}
+.pg-faq .faq-l{max-width:900px}
+.pg-end{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+.pg-end p{font:500 italic 20px/1.4 var(--f-title)}
+.pg-two{display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,5vw,80px);align-items:center;padding-top:clamp(20px,2.4vw,36px);padding-bottom:clamp(40px,5vw,70px)}
+.pg-two img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pg-note{margin-top:22px;color:var(--muted);font-size:15px}
+.pg-crew,.pg-desk,.pg-steps{border-top:1px solid var(--line);padding-top:clamp(30px,3.4vw,48px);padding-bottom:clamp(40px,5vw,70px)}
+.pg-crew ul{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,36px);max-width:900px}
+.pg-ph{aspect-ratio:4/3;background:var(--stone);display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted);font:500 italic 15px/1.4 var(--f-title);margin-bottom:14px}
+.pg-crew h3{font:500 22px/1.2 var(--f-title)}
+.pg-crew li p{font-size:14px;color:var(--muted)}
+.pg-dl{margin:36px 0 0;border-top:1px solid var(--line);max-width:900px}
+.pg-dl div{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pg-dl dt{font:500 11px/1.7 var(--f-text);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.pg-dl dd{margin:0;font:500 18px/1.45 var(--f-title)}
+.pg-desk .pg-dl{margin-top:0}
+.pg-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.pg-3>div{border-top:1px solid var(--ink);padding-top:18px}
+.pg-3 .num{font-size:18px;margin-bottom:10px}
+.pg-3 h3{font:500 21px/1.25 var(--f-title);margin-bottom:8px}
+.pg-3 p:last-child{font-size:15px;color:var(--muted)}
+.pg-multi .wrap{max-width:900px;margin:0 auto}
+.pg-multi h2{color:var(--on-dark)}
+.pg-multi .lead{margin-bottom:16px}
+@media (max-width:900px){.pg-two,.pg-3,.pg-crew ul{grid-template-columns:1fr}.pg-dl div{grid-template-columns:1fr;gap:4px}}
 /* Meno etichette (18/12/2026): sopra i titoli di sezione resta solo il numero */
 .sh .k,.feat-txt>.k,.req-side>.k,.us-req .k{display:none}
 /* Le due fasce laterali su computer (18/12/2026): a sinistra logo, menu e lingua; a destra «Richiedi» */
