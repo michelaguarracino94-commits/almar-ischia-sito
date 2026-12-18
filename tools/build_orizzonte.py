@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "10"
+CSS_V = "11"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -48,7 +48,7 @@ def logo(tag="a", href="", cls="logo", label=""):
 
 T = {
     "it": dict(
-        lang="it", file="it.html", other="index.html", other_lang="en", other_label="EN",
+        lang="it", file="it.html", car_prev="Giornate precedenti", car_next="Giornate successive", other="index.html", other_lang="en", other_label="EN",
         title="Il Golfo di Napoli, dal mare · Almar Ischia",
         desc="Giornate private in barca da Marina di Forio, Ischia: il giro dell’isola, Capri, Procida, la Costiera Amalfitana, il tramonto.",
         skip="Vai al contenuto", menu="Menu", home="Almar Ischia, home",
@@ -105,7 +105,7 @@ T = {
         ig_label="Instagram @almar.ischia",
     ),
     "en": dict(
-        lang="en", file="index.html", other="it.html", other_lang="it", other_label="IT",
+        lang="en", file="index.html", car_prev="Previous days", car_next="Next days", other="it.html", other_lang="it", other_label="IT",
         title="The Gulf of Naples, from the sea · Almar Ischia",
         desc="Private boat days from Marina di Forio, Ischia: round the island, Capri, Procida, the Amalfi Coast, the sunset.",
         skip="Skip to content", menu="Menu", home="Almar Ischia, home",
@@ -189,6 +189,7 @@ ROT_JS = """(()=>{const r=document.querySelector(".rot"),v=document.querySelecto
 # Le foto si scoprono una volta sola quando entrano nello schermo.
 REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();"""
 DLG_JS = """(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();"""
+CAR_JS = """(()=>{const l=document.querySelector(".days-car");if(!l)return;const st=()=>{const c=l.querySelector("li");return c?c.getBoundingClientRect().width+26:300};document.querySelectorAll(".car-b").forEach(b=>b.addEventListener("click",()=>l.scrollBy({left:st()*+b.dataset.d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})));const u=()=>{const[a,z]=document.querySelectorAll(".car-b");a.disabled=l.scrollLeft<4;z.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-4};l.addEventListener("scroll",u,{passive:true});u()})();"""
 NAV_JS = """(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();"""
 
 
@@ -197,10 +198,20 @@ def page(t):
     nav = "".join('<a href="%s">%s</a>' % (L(f), n) for n, f in t["nav"])
     rot = "".join('<span%s>%s</span>' % (' class="on"' if i == 0 else "", w) for i, w in enumerate(t["rot"]))
     facts = "".join('<div><p class="k">%s</p><p>%s</p></div>' % f for f in t["facts"])
+    # 18/12/2026: in home tutta la carta, in fila, con le frecce (Michela)
+    known = {f: (mid, line, alt) for (f, mid, name, time, line, alt) in t["days"]}
+    pre = "esperienza-" if t["lang"] == "it" else "experience-"
     days = ""
-    for i, (f, mid, name, time, line, alt) in enumerate(t["days"], 1):
-        days += ('<li><a href="%s"><figure data-rv>%s</figure><p class="k">%02d · %s</p><h3>%s</h3><p>%s</p></a></li>'
-                 % (L(f), img(mid, 900, 1125, alt=alt, sizes="(max-width:700px) 92vw, (max-width:1100px) 45vw, 23vw"), i, time, name, line))
+    for slug in US.ORDER:
+        d = US.U[slug]; x = d[t["lang"]]; f = pre + slug + ".html"
+        mid, ext = d["img"]
+        line = x["tag"]
+        alt = x["name"]
+        if f in known:
+            mid, line, alt = known[f]; ext = "jpg"
+        meta = ("%02d · " % d["num"] if d["num"] else "") + US.LB[t["lang"]][d["kind"]]  # niente prezzi in home
+        days += ('<li><a href="%s"><figure>%s</figure><p class="k">%s</p><h3>%s</h3><p>%s</p></a></li>'
+                 % (L(f), img(mid, 900, 1125, ext=ext, alt=alt, sizes="(max-width:700px) 72vw, (max-width:1100px) 40vw, 22vw"), meta, x["name"], line))
     boat = ""
     for i, b in enumerate(BOAT):
         mid, ext = (b, "jpg") if isinstance(b, str) else b
@@ -244,13 +255,9 @@ def page(t):
 <a class="btn btn-light" href="{L(t['req_href'])}">{t['req_day']}</a>
 </div>
 </section>
-<section class="intro wrap">
-<p class="intro-t">{t['intro']}</p>
-<div class="facts">{facts}</div>
-</section>
 <section class="days wrap">
-<header class="sh"><p class="num">01</p><p class="k">{t['s1']}</p><h2>{t['s1h']}</h2></header>
-<ul class="days-l">{days}</ul>
+<header class="sh sh-row"><div><p class="num">01</p><p class="k">{t['s1']}</p><h2>{t['s1h']}</h2></div><div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="{t['car_prev']}">←</button><button type="button" class="car-b" data-d="1" aria-label="{t['car_next']}">→</button></div></header>
+<ul class="days-l days-car">{days}</ul>
 <p class="more"><a class="lnk" href="{L(t['days_href'])}">{t['all_days']}</a></p>
 </section>
 <section class="feat feat-rev wrap">
@@ -261,7 +268,7 @@ def page(t):
 <p class="meta">{t['s3meta']}</p>
 </div>
 </section>
-<section class="boat wrap">
+<section class="boat boat-row wrap">
 <header class="sh sh-split"><div><p class="num">03</p><p class="k">{t['s4']}</p><h2>{t['s4h']}</h2></div><div><p>{t['s4p']}</p><a class="lnk" href="{L(t['nav'][1][1])}">{t['s4link']}</a></div></header>
 <div class="boat-g">{boat}</div>
 </section>
@@ -269,19 +276,6 @@ def page(t):
 <section class="lbl" aria-label="Local, by local">
 <div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{lbl}</div></div>
 <div class="lbl-in"><p class="k">{t['lbl_k']}</p><p class="lbl-t">Local, <i>by local</i></p><p class="lbl-p">{t['lbl_p']}</p><a class="btn btn-light" href="{L(t['req_href'])}">{t['req_day']}</a></div>
-</section>
-<section class="faq wrap">
-<header class="sh"><p class="num">04</p><p class="k">{t['s5']}</p><h2>{t['s5h']}</h2></header>
-<div class="faq-l">{faq}</div>
-<p class="more"><a class="lnk" href="{L(t['faq_href'])}">{t['all_faq']}</a></p>
-</section>
-<section class="igp wrap" aria-label="Instagram">
-<header class="sh"><p class="num">05</p><p class="k">{t['ig_k']}</p><h2>{t['ig_h']}</h2></header>
-<div class="igp-card">
-<div class="igp-head"><span class="igp-av">{SOLE}</span><div><p class="igp-handle">almar.ischia</p><p class="igp-bio">{t['ig_bio']}</p></div><a class="btn btn-dark" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">{t['ig_follow']}</a></div>
-<ul class="igp-hl">{hl}</ul>
-<div class="igp-grid">{ig}</div>
-</div>
 </section>
 <footer class="foot">
 {logo(tag="div", cls="logo logo-big")}
@@ -292,6 +286,7 @@ def page(t):
 </footer>
 <script>{NAV_JS}</script>
 <script>{ROT_JS}</script>
+<script>{CAR_JS}</script>
 <script>{REVEAL_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
