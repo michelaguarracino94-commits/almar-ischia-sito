@@ -43,7 +43,7 @@ ABOUT = {
                      ("[Ritratto · equipaggio]", "[Nome]", "[Ruolo] · parla italiano e inglese")],
                facts=[("Licenze e assicurazioni", "[Autorizzazioni per noleggio e trasporto passeggeri, coperture assicurative, da confermare]"),
                       ("Dove trovarci", "Marina di Forio, Ischia · [pontile o posto barca, da confermare]")],
-               alt="La plancetta bagno, a poppa", alt2="La prua verso la costa", alt_top="La sera sulla costa di Ischia",
+               alt="Il porto di Forio", alt2="Forio, la cupola sul porto", alt_top="Forio vista dal porto",
                nums=[("Forio", "Marina di Forio, il nostro porto"), ("36", "piedi, un Fratelli Aprea di Sorrento"), ("10", "ospiti al massimo, un gruppo alla volta"), ("IT · EN", "le lingue a bordo")]),
     "en": dict(file="about.html", other="chi-siamo.html", title="About · Almar Ischia",
                desc="Almar, boats from Marina di Forio, on the west side of Ischia.",
@@ -55,7 +55,7 @@ ABOUT = {
                      ("[Portrait · crew]", "[Name]", "[Role] · speaks Italian and English")],
                facts=[("Licences and insurance", "[Authorisations for hire and passenger transport, insurance cover, to confirm]"),
                       ("Where to find us", "Marina di Forio, Ischia · [pier or berth, to confirm]")],
-               alt="The bathing platform at the stern", alt2="The bow towards the coast", alt_top="Evening on the coast of Ischia",
+               alt="The harbour at Forio", alt2="Forio, the dome above the harbour", alt_top="Forio from the harbour",
                nums=[("Forio", "Marina di Forio, our harbour"), ("36", "feet, a Fratelli Aprea from Sorrento"), ("10", "guests at most, one party at a time"), ("IT · EN", "spoken on board")]),
 }
 

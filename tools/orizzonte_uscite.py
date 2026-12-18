@@ -299,3 +299,49 @@ MID_MOOD = {"ischia-half-day": (APE, BLUE), "sant-angelo-and-ischia-ponte": (SNA
             "dinner-in-procida": (GOLD, APE), "your-own-day": (PASTA, GOLD)}
 LB["it"].update(close="Chiudi", open_rq="Richiedi ora", rq_note="Il modulo si apre qui sopra la pagina: scegli la data, quanti siete e come preferisci il pranzo.")
 LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many you are and how you’d like lunch.")
+
+# Foto del Golfo mandate da Michela il 18/12/2026 (caricate in Wix Media). [Diritti da confermare.]
+G = dict(
+    costiera="6477a99c6d7a46529bc967e5981efe81", far_tram="60acf7d42253489a80c6f2da47473b69", far_mare="eed51a3733b64412ab627d556926d21b",
+    far_alto="419cf8b44b194570805ef82400a58534", far_blu="624cfe377abd4a899c2157c76b32fcd9", miseno="d0c2b447010e443d8d48595b0babb3f1",
+    castello="f3706b549d404e2d87bfceb7e2731196", sa_mare="e1247ae16a384710943d9860cce85467", sa_porto="c8caefd9f75e4e4e9b3a96e52d3c2526",
+    boa="f10c2ef0cc9c423babd23565499af891", corricella="ce55e5c5c1c742e1adaab72b5b1cc446", reti="320fe3f4db4c42e0adc049f190a36b9b",
+    forio_porto="d0f8b6abff0946f68d93afd683730c27", forio_cupola="92149af3d7b540d2913f3ef0f10f7b6d", ponte="05c2a1f3b1d3412a97a9c3c0fb75870f",
+    forio="1d846e54e7764a609853ecbffb07f698")
+PH.update({
+    G["costiera"]: ("jpg", "La Costiera, verso Positano", "The Amalfi Coast, towards Positano"),
+    G["far_tram"]: ("jpg", "I Faraglioni al tramonto", "The Faraglioni at sunset"),
+    G["far_mare"]: ("jpg", "I Faraglioni dal mare", "The Faraglioni from the sea"),
+    G["far_alto"]: ("jpg", "I Faraglioni dall’alto", "The Faraglioni from above"),
+    G["far_blu"]: ("jpg", "Capri, i Faraglioni", "Capri, the Faraglioni"),
+    G["miseno"]: ("jpg", "Il faro di Capo Miseno", "The Capo Miseno lighthouse"),
+    G["castello"]: ("jpg", "Il Castello Aragonese", "The Castello Aragonese"),
+    G["sa_mare"]: ("jpg", "Sant’Angelo dal mare", "Sant’Angelo from the sea"),
+    G["sa_porto"]: ("jpg", "Il porticciolo di Sant’Angelo", "The little harbour of Sant’Angelo"),
+    G["boa"]: ("jpg", "Le barche alla boa sotto il Castello", "Boats on their moorings below the Castello"),
+    G["corricella"]: ("jpg", "La Corricella, Procida", "The Corricella, Procida"),
+    G["reti"]: ("jpg", "Le reti alla Corricella", "Nets on the quay at the Corricella"),
+    G["forio_porto"]: ("jpg", "Il porto di Forio", "The harbour at Forio"),
+    G["forio_cupola"]: ("jpg", "Forio, la cupola sul porto", "Forio, the dome above the harbour"),
+    G["ponte"]: ("jpg", "Ischia Ponte dal Castello", "Ischia Ponte from the Castello"),
+    G["forio"]: ("jpg", "Forio", "Forio"),
+})
+NATIVE.update({v: 1333 for v in G.values()})
+for k in ("far_tram", "far_alto", "sa_porto", "forio"):
+    NATIVE[G[k]] = 2000
+for k in ("far_mare", "far_blu", "sa_mare", "corricella"):
+    NATIVE[G[k]] = 1500
+_new = {
+    "ischia-round-the-island": ["castello", "boa", "sa_mare", "ponte"],
+    "ischia-and-procida": ["corricella", "reti", "ponte"],
+    "capri": ["far_mare", "far_blu", "far_alto", "far_tram"],
+    "amalfi-and-positano": ["costiera"],
+    "ischia-half-day": ["boa", "castello", "sa_mare"],
+    "sant-angelo-and-ischia-ponte": ["sa_porto", "sa_mare", "ponte", "castello"],
+    "the-sunset": ["forio", "forio_porto"],
+    "dinner-in-procida": ["reti", "corricella"],
+    "your-own-day": ["far_tram", "forio"],
+    "transfer": ["miseno", "corricella"],
+}
+for _s, _l in _new.items():
+    GAL[_s] = [G[k] for k in _l] + [m for m in GAL.get(_s, []) if m not in [G[k] for k in _l]]

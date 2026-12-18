@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "13"
+CSS_V = "14"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -63,11 +63,11 @@ T = {
                ("A bordo", "Skipper ed equipaggio di Ischia. Si parla italiano e inglese."),
                ("La richiesta", "Scegli la giornata e la data: ti rispondiamo noi per confermare.")],
         s1="Le giornate", s1h="Le più <i>amate</i>",
-        days=[("esperienza-ischia-and-procida.html", "9a7e1ef578df4eadb418b7c269853fca", "Ischia e Procida", "due isole",
+        days=[("esperienza-ischia-and-procida.html", "ce55e5c5c1c742e1adaab72b5b1cc446", "Ischia e Procida", "due isole",
                "La costa di Ischia, poi Procida e i suoi porticcioli visti dal mare.", "Procida, la Corricella"),
-              ("esperienza-capri.html", "d63acceb66444a50bfe1fffad806ca21", "Capri", "08:30–17:30",
+              ("esperienza-capri.html", "eed51a3733b64412ab627d556926d21b", "Capri", "08:30–17:30",
                "I Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa.", "I Faraglioni dalla prua"),
-              ("esperienza-amalfi-and-positano.html", "537e4c340eca4825b9718d64f55ac874", "Amalfi e Positano", "08:30–17:30",
+              ("esperienza-amalfi-and-positano.html", "6477a99c6d7a46529bc967e5981efe81", "Amalfi e Positano", "08:30–17:30",
                "I bagni lungo la costa e davanti ad Amalfi e Positano, il fiordo di Furore al ritorno.", "Positano dal mare"),
               ("esperienza-the-sunset.html", "e8e0658eea3441dbb8245157f6858364", "Il tramonto", "18:30–21:30",
                "Una caletta tutta per noi mentre il sole scende dietro Punta Imperatore.", "La sera sulla costa di Ischia")],
@@ -120,11 +120,11 @@ T = {
                ("On board", "Skipper and crew from Ischia. We speak Italian and English."),
                ("Your request", "Choose the day and the date: we reply to confirm.")],
         s1="Days at sea", s1h="The <i>favourites</i>",
-        days=[("experience-ischia-and-procida.html", "9a7e1ef578df4eadb418b7c269853fca", "Ischia and Procida", "two islands",
+        days=[("experience-ischia-and-procida.html", "ce55e5c5c1c742e1adaab72b5b1cc446", "Ischia and Procida", "two islands",
                "The coast of Ischia, then Procida and its little harbours seen from the sea.", "Procida, the Corricella"),
-              ("experience-capri.html", "d63acceb66444a50bfe1fffad806ca21", "Capri", "08:30–17:30",
+              ("experience-capri.html", "eed51a3733b64412ab627d556926d21b", "Capri", "08:30–17:30",
                "The Faraglioni from below, three hours on the island while we wait for you offshore.", "The Faraglioni from the bow"),
-              ("experience-amalfi-and-positano.html", "537e4c340eca4825b9718d64f55ac874", "Amalfi and Positano", "08:30–17:30",
+              ("experience-amalfi-and-positano.html", "6477a99c6d7a46529bc967e5981efe81", "Amalfi and Positano", "08:30–17:30",
                "Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.", "Positano from the sea"),
               ("experience-the-sunset.html", "e8e0658eea3441dbb8245157f6858364", "The sunset", "18:30–21:30",
                "A cove to ourselves while the sun sets behind Punta Imperatore.", "Evening on the Ischia coast")],
@@ -176,7 +176,7 @@ def link(f):
 
 BOAT = ["5c93f7542c5c4aa78c8d85bb2f39f8ba", "d0e570f02259452b97574cc94e7cc699", "619adfc6cd55423baeca7241f4f59b0a",
         "dcc8c13757f0451181bdab0a6b66ce40", ("829aeea2bcc84096a19769e3077a2976", "jpeg")]
-LBL = ["557582cecb4a44388309e799884bf1c7", "e8e0658eea3441dbb8245157f6858364", "6503c4bc7e79487f8f351cbbf72bc566",
+LBL = ["d0f8b6abff0946f68d93afd683730c27", "ce55e5c5c1c742e1adaab72b5b1cc446", "c8caefd9f75e4e4e9b3a96e52d3c2526", "f3706b549d404e2d87bfceb7e2731196", "624cfe377abd4a899c2157c76b32fcd9", "557582cecb4a44388309e799884bf1c7", "e8e0658eea3441dbb8245157f6858364", "6503c4bc7e79487f8f351cbbf72bc566",
        "daddb528b5a94c509d0503526f1b348d", "f19874adaf8d41bbb50abd360c13e9f4", "636aa4dc6f274e4581b12911e3dd338f",
        "ce714eed02f944c786151b26fa0f57c5", "d63acceb66444a50bfe1fffad806ca21", "537e4c340eca4825b9718d64f55ac874",
        "9a7e1ef578df4eadb418b7c269853fca", "b168e3354b034906acdd7d9b87656453", "ad578374e2b842e292e7218db9fa09c0"]
@@ -302,12 +302,12 @@ def page(t):
 # La carta delle giornate e il modulo di richiesta (testi approvati, come online
 # nell'anteprima acqua al 17/12/2026; lo sbarco si fa su richiesta, il porto è a parte: Michela, 17/12).
 # Il modulo è /js/richiesta-anteprima.js, lo stesso di acqua e navy: qui cambia solo l'aspetto.
-STRIP = [("ee13865c7112482f9556972eb2dc4f62", "I Faraglioni, Capri", "The Faraglioni, Capri"),
-         ("f39747b0e36c4b2c9321e21a19ce9efc", "Marina Corricella, Procida", "Marina Corricella, Procida"),
+STRIP = [("eed51a3733b64412ab627d556926d21b", "I Faraglioni, Capri", "The Faraglioni, Capri"),
+         ("ce55e5c5c1c742e1adaab72b5b1cc446", "La Corricella, Procida", "The Corricella, Procida"),
          ("9973be9d5ede41e38066efc19fb54cb0", "Positano", "Positano"),
-         ("d92c5eb306ad4883b9d58bb234516180", "Amalfi", "Amalfi"),
-         ("142e72b574d848d2a743199d1c6c39cc", "Una casa sul mare, Ischia", "A house on the sea, Ischia"),
-         ("d641550de0364b57ac289f0ba57c8fee", "Santo Stefano, davanti a Ventotene", "Santo Stefano, off Ventotene")]
+         ("6477a99c6d7a46529bc967e5981efe81", "La Costiera, verso Positano", "The Amalfi Coast, towards Positano"),
+         ("c8caefd9f75e4e4e9b3a96e52d3c2526", "Il porticciolo di Sant’Angelo", "The little harbour of Sant’Angelo"),
+         ("f3706b549d404e2d87bfceb7e2731196", "Il Castello Aragonese", "The Castello Aragonese")]
 SLUGS_FULL = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene"]
 SLUGS_HALF = ["ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida"]
 
@@ -793,13 +793,13 @@ def chi_siamo(t, c):
     crew = "".join('<li class="card card-dk" data-rv><span class="crew-s">%s</span><p class="crew-ph">%s</p><h3>%s</h3><p>%s</p></li>' % (SOLE, *x) for x in b["crew"])
     facts = "".join('<div class="card %s" data-rv><p class="k">%s</p><p class="cs-v">%s</p></div>' % (cl, *x) for cl, x in zip(("card-a", "card-b"), b["facts"]))
     content = f"""<section class="cover cover-cs">
-<div class="cover-ph">{img("e8e0658eea3441dbb8245157f6858364", 2000, 1125, alt=b['alt_top'], lazy=False, sizes="100vw")}</div>
+<div class="cover-ph">{img("1d846e54e7764a609853ecbffb07f698", 2000, 1125, alt=b['alt_top'], lazy=False, sizes="100vw")}</div>
 <div class="cover-t wrap"><p class="k">{b['k']}</p><h1>{b['h1']}</h1><p class="cover-p">{b['intro']}</p></div>
 </section>
 <section class="cs-forio wrap">
 <div class="cs-txt"><h2>{b['h2']}</h2><p class="lead-s">{b['p']}</p><p class="pg-note">{b['story']}</p></div>
-<div class="cs-ph"><figure class="f1" data-rv>{img("0d5838a374234dc6a0ec09842c5f9e18", 1000, 1250, alt=b['alt'], sizes="(max-width:900px) 60vw, 26vw")}</figure>
-<figure class="f2" data-rv>{img("619adfc6cd55423baeca7241f4f59b0a", 900, 900, alt=b['alt2'], sizes="(max-width:900px) 50vw, 20vw")}</figure></div>
+<div class="cs-ph"><figure class="f1" data-rv>{img("d0f8b6abff0946f68d93afd683730c27", 1000, 1250, alt=b['alt'], sizes="(max-width:900px) 60vw, 26vw")}</figure>
+<figure class="f2" data-rv>{img("92149af3d7b540d2913f3ef0f10f7b6d", 900, 900, alt=b['alt2'], sizes="(max-width:900px) 50vw, 20vw")}</figure></div>
 </section>
 {nums(b['nums'])}
 <section class="cs-crew"><div class="wrap"><h2>{b['crew_h']}</h2><ul>{crew}</ul></div></section>
