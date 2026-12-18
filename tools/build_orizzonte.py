@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "7"
+CSS_V = "8"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -166,6 +166,7 @@ T = {
 OLD = "../acqua/"  # le pagine non ancora rifatte
 import orizzonte_uscite as US  # noqa: E402
 LOCAL = {"it.html", "index.html", "esperienze.html", "experiences.html"}  # già in Orizzonte
+LOCAL |= {"flotta.html", "fleet.html"}
 LOCAL |= {"esperienza-%s.html" % x for x in US.ORDER} | {"experience-%s.html" % x for x in US.ORDER}
 
 
@@ -651,6 +652,112 @@ def uscita(t, c, slug, nxt):
 """
 
 
+
+# ---------------------------------------------------------------------------
+# La barca (17/12/2026): testi e foto come nell'anteprima acqua online.
+BT_DECK = [("1e09839c21c24aacb6ff6c811724af08", "Il prendisole a prua", "The sun pad on the bow"),
+           ("b3e9ac7652ca4b8587feb1edbd7d95f3", "Il pozzetto, sotto il tendalino", "The cockpit, under the canopy"),
+           ("1051e4bfbfbf4c54b9a1319e8c9cdd49", "Il divano a poppa", "The sofa at the stern"),
+           ("0d5838a374234dc6a0ec09842c5f9e18", "La plancetta bagno", "The bathing platform")]
+BT_BELOW = [("d74167b9fb5d45aba20c1ef1f7c267fa", "La dinette", "The dinette"),
+            ("a8422742df1a48198ce628a31addf2bf", "La cabina", "The cabin"),
+            ("354e2e4be90b4382ada67c4aab894a26", "La cucina", "The galley"),
+            ("18de9cce040d455cb776c57b50831c76", "Il tavolo e la cucina", "Table and galley")]
+BT_HERO = "bd0fac23be01497fac62a3b4d9263abd"
+BT = {
+    "it": dict(file="flotta.html", other="fleet.html", title="La barca · Almar Ischia",
+               desc="Fratelli Aprea, Sorrento 36: la barca di Almar, fino a dieci ospiti, con lo skipper a bordo.",
+               k="La barca", h1="Fratelli Aprea, <i>Sorrento 36</i>",
+               intro="Costruita dal cantiere Fratelli Aprea a Sorrento, sempre in mare con il nostro skipper a bordo. Un solo gruppo alla volta, fino a dieci ospiti.",
+               hero_alt="Fratelli Aprea, Sorrento 36",
+               lede="Un gozzo sorrentino fatto per stare in mare tutto il giorno: l’ombra del tendalino sul pozzetto, il prendisole a prua e la plancetta per scendere in acqua direttamente da poppa.",
+               spec=[("Modello", "Fratelli Aprea Sorrento 36"), ("Lunghezza", "10,9 m (36 piedi)"), ("Ospiti", "Fino a 10, un solo gruppo"),
+                     ("Equipaggio", "Sempre in mare con il nostro skipper a bordo"), ("A bordo si parla", "Italiano e inglese"),
+                     ("In coperta", "Tendalino sul pozzetto, prendisole a prua, plancetta bagno con scaletta a poppa"),
+                     ("Sottocoperta", "Cabina con letto matrimoniale, cucina con piano cottura, lavello e frigo, dinette")],
+               deck="In <i>coperta</i>", below="<i>Sotto</i>coperta", deck_k="Il giorno", below_k="Al riparo",
+               rq_p="Scegli la giornata e la data: ti rispondiamo noi per confermare."),
+    "en": dict(file="fleet.html", other="flotta.html", title="The boat · Almar Ischia",
+               desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
+               k="The boat", h1="Fratelli Aprea, <i>Sorrento 36</i>",
+               intro="Built by the Fratelli Aprea yard in Sorrento and always out with our skipper on board. One party at a time, up to ten guests.",
+               hero_alt="Fratelli Aprea, Sorrento 36",
+               lede="A Sorrento gozzo built for whole days at sea: shade under the canopy in the cockpit, the sun pad at the bow, and the bathing platform to slip into the water straight from the stern.",
+               spec=[("Model", "Fratelli Aprea Sorrento 36"), ("Length", "10.9 m (36 ft)"), ("Guests", "Up to 10, one party at a time"),
+                     ("Crew", "Always out with our skipper on board"), ("Spoken on board", "Italian and English"),
+                     ("On deck", "Canopy over the cockpit, sun pad on the bow, bathing platform with ladder at the stern"),
+                     ("Below deck", "Cabin with a double berth, galley with hob, sink and fridge, dinette")],
+               deck="On <i>deck</i>", below="<i>Below</i> deck", deck_k="By day", below_k="In the shade",
+               rq_p="Choose the day and the date: we write back to confirm."),
+}
+
+
+def barca(t, c):
+    b = BT[t["lang"]]
+    lb = US.LB[t["lang"]]
+    lang = 1 if t["lang"] == "it" else 2
+    fig = lambda x, i: '<figure class="bt-f%d" data-rv>%s<figcaption>%s</figcaption></figure>' % (
+        i, img(x[0], 1200, 1500, alt=x[lang], sizes="(max-width:760px) 92vw, 46vw"), x[lang])
+    deck = "".join(fig(x, i) for i, x in enumerate(BT_DECK, 1))
+    below = "".join(fig(x, i) for i, x in enumerate(BT_BELOW, 1))
+    spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["spec"])
+    steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, d) for i, (a, d) in enumerate(c["rq_steps"], 1))
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{b['title']}</title>
+<meta name="description" content="{b['desc']}">
+<link rel="alternate" hreflang="{t['other_lang']}" href="{b['other']}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/orizzonte.css?v={CSS_V}">
+</head>
+<body class="oz-barca" data-lang="{t['lang']}">
+<a class="skip" href="#main">{t['skip']}</a>
+{top_bar(t, b['file'], b['other'])}
+<main id="main">
+<section class="ph wrap">
+<p class="k">{b['k']}</p>
+<h1>{b['h1']}</h1>
+<p class="ph-intro">{b['intro']}</p>
+</section>
+<figure class="bt-hero wrap" data-rv>{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="(max-width:1440px) 92vw, 1300px")}</figure>
+<section class="bt-spec wrap">
+<p class="lead">{b['lede']}</p>
+<dl>{spec}</dl>
+</section>
+<section class="bt-sec wrap">
+<header class="sh"><p class="num">01</p><p class="k">{b['deck_k']}</p><h2>{b['deck']}</h2></header>
+<div class="bt-grid">{deck}</div>
+</section>
+<section class="bt-sec wrap">
+<header class="sh"><p class="num">02</p><p class="k">{b['below_k']}</p><h2>{b['below']}</h2></header>
+<div class="bt-grid bt-grid-rev">{below}</div>
+</section>
+<section class="req wrap" id="richiesta">
+<div class="req-side"><p class="num">03</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2><p class="lead">{b['rq_p']}</p></div>
+<div class="req-r"><ol class="req-steps">{steps}</ol><button type="button" class="btn btn-dark us-open">{lb['open_rq']}</button></div>
+</section>
+<dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
+<div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
+<div class="req-form" data-richiesta></div>
+</dialog>
+</main>
+{footer(t)}
+<script>{NAV_JS}</script>
+<script>{REVEAL_JS}</script>
+<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script>{DLG_JS}</script>
+<script type="module" src="/js/contatti.js?v=1"></script>
+</body>
+</html>
+"""
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for t in T.values():
@@ -666,6 +773,9 @@ def main():
             nxt = US.ORDER[(i + 1) % len(US.ORDER)]
             h = uscita(t, c, slug, nxt)
             open(os.path.join(OUT, c["pre"] + slug + ".html"), "w").write(h)
+        h = barca(t, c)
+        open(os.path.join(OUT, BT[t["lang"]]["file"]), "w").write(h)
+        print(BT[t["lang"]]["file"], len(h))
 
 
 if __name__ == "__main__":

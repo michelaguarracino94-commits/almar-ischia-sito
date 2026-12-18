@@ -454,6 +454,35 @@ body.dlg-on{overflow:hidden}
   .us-more ul{grid-template-columns:repeat(3,72vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--pad))}
   .us-more li{scroll-snap-align:start}
 }
+/* La barca (17/12/2026) */
+.bt-hero{margin-top:clamp(10px,2vw,24px)}
+.bt-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.bt-spec{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,100px);padding-top:clamp(45px,6vw,90px);padding-bottom:clamp(45px,6vw,90px)}
+.bt-spec dl{margin:0;border-top:1px solid var(--line)}
+.bt-spec dl div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bt-spec dt{font:500 11px/1.6 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bt-spec dd{margin:0;font:500 18px/1.45 var(--f-title)}
+.bt-sec{padding-bottom:clamp(45px,6vw,90px)}
+.bt-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,2.4vw,36px);align-items:start}
+.bt-grid figure{margin:0}
+.bt-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bt-grid .bt-f2{margin-top:clamp(60px,10vw,160px)}
+.bt-grid .bt-f3{width:78%;justify-self:end}
+.bt-grid .bt-f3 img{aspect-ratio:1/1}
+.bt-grid .bt-f4 img{aspect-ratio:3/2}
+.bt-grid-rev{grid-template-columns:5fr 7fr}
+.bt-grid-rev .bt-f2{margin-top:0}
+.bt-grid-rev .bt-f1{margin-top:clamp(60px,10vw,160px)}
+.bt-grid figcaption{font:500 italic 15px/1.4 var(--f-title);color:var(--muted);margin-top:10px}
+@media (max-width:1100px){
+  .bt-spec{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .bt-spec dl div{grid-template-columns:1fr;gap:4px}
+  .bt-grid,.bt-grid-rev{grid-template-columns:1fr 1fr;gap:14px}
+  .bt-grid .bt-f2,.bt-grid-rev .bt-f1{margin-top:40px}
+  .bt-grid .bt-f3{width:100%;margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){
   .rq-dlg[open]{animation:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
