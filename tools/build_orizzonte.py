@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "8"
+CSS_V = "10"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -233,7 +233,7 @@ def page(t):
 <header class="top">
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
 {logo(href=t['file'], label=t['home'])}
-<nav class="top-r" aria-label="Principale">{"".join('<a class="hide-m" href="%s">%s</a>' % (L(f), n) for n, f in t['nav'][:3])}<a href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="{L(t['req_href'])}">{t['req']}</a></nav>
+<nav class="top-r" aria-label="Principale">{"".join('<a class="hide-m" href="%s">%s</a>' % (L(f), n) for n, f in t['nav'][:3])}<a href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="{L(t['req_href'])}"><span class="rq-c" aria-hidden="true">→</span><span class="rq-s">{t['req']}</span><span class="rq-l">{t['req_day']}</span></a></nav>
 </header>
 <main id="main">
 <section class="hero">
@@ -253,26 +253,16 @@ def page(t):
 <ul class="days-l">{days}</ul>
 <p class="more"><a class="lnk" href="{L(t['days_href'])}">{t['all_days']}</a></p>
 </section>
-<section class="feat wrap">
-<figure class="feat-img" data-rv>{img("f19874adaf8d41bbb50abd360c13e9f4", 1600, 1200, alt=t['s2alt'], sizes="(max-width:900px) 100vw, 58vw")}</figure>
-<div class="feat-txt">
-<p class="num">02</p><p class="k">{t['s2']}</p><h2>{t['s2h']}</h2>
-<p class="lead">{t['s2lead']}</p>
-<p>{t['s2p']}</p>
-<p class="meta">{t['s2meta']}</p>
-<a class="lnk" href="{L(t['s2_href'])}">{t['s2link']}</a>
-</div>
-</section>
 <section class="feat feat-rev wrap">
 <figure class="feat-img" data-rv>{img("b168e3354b034906acdd7d9b87656453", 1200, 1500, alt=t['s3alt'], sizes="(max-width:900px) 100vw, 42vw")}</figure>
 <div class="feat-txt">
-<p class="num">03</p><p class="k">{t['s3']}</p><h2>{t['s3h']}</h2>
+<p class="num">02</p><p class="k">{t['s3']}</p><h2>{t['s3h']}</h2>
 <p class="lead">{t['s3lead']}</p>
 <p class="meta">{t['s3meta']}</p>
 </div>
 </section>
 <section class="boat wrap">
-<header class="sh sh-split"><div><p class="num">04</p><p class="k">{t['s4']}</p><h2>{t['s4h']}</h2></div><div><p>{t['s4p']}</p><a class="lnk" href="{L(t['nav'][1][1])}">{t['s4link']}</a></div></header>
+<header class="sh sh-split"><div><p class="num">03</p><p class="k">{t['s4']}</p><h2>{t['s4h']}</h2></div><div><p>{t['s4p']}</p><a class="lnk" href="{L(t['nav'][1][1])}">{t['s4link']}</a></div></header>
 <div class="boat-g">{boat}</div>
 </section>
 </main>
@@ -281,12 +271,12 @@ def page(t):
 <div class="lbl-in"><p class="k">{t['lbl_k']}</p><p class="lbl-t">Local, <i>by local</i></p><p class="lbl-p">{t['lbl_p']}</p><a class="btn btn-light" href="{L(t['req_href'])}">{t['req_day']}</a></div>
 </section>
 <section class="faq wrap">
-<header class="sh"><p class="num">05</p><p class="k">{t['s5']}</p><h2>{t['s5h']}</h2></header>
+<header class="sh"><p class="num">04</p><p class="k">{t['s5']}</p><h2>{t['s5h']}</h2></header>
 <div class="faq-l">{faq}</div>
 <p class="more"><a class="lnk" href="{L(t['faq_href'])}">{t['all_faq']}</a></p>
 </section>
 <section class="igp wrap" aria-label="Instagram">
-<header class="sh"><p class="num">06</p><p class="k">{t['ig_k']}</p><h2>{t['ig_h']}</h2></header>
+<header class="sh"><p class="num">05</p><p class="k">{t['ig_k']}</p><h2>{t['ig_h']}</h2></header>
 <div class="igp-card">
 <div class="igp-head"><span class="igp-av">{SOLE}</span><div><p class="igp-handle">almar.ischia</p><p class="igp-bio">{t['ig_bio']}</p></div><a class="btn btn-dark" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">{t['ig_follow']}</a></div>
 <ul class="igp-hl">{hl}</ul>
@@ -410,7 +400,7 @@ def top_bar(t, file, other):
     return f"""<header class="top solid">
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
 {logo(href=t['file'], label=t['home'])}
-<nav class="top-r" aria-label="Principale">{right}<a href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="#richiesta">{t['req']}</a></nav>
+<nav class="top-r" aria-label="Principale">{right}<a href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="#richiesta"><span class="rq-c" aria-hidden="true">→</span><span class="rq-s">{t['req']}</span><span class="rq-l">{t['req_day']}</span></a></nav>
 </header>"""
 
 
@@ -475,23 +465,19 @@ def carta(t, c):
 <ol class="cr">{rows(c['rows_half'], SLUGS_HALF, 7)}</ol>
 <p class="cr-note">{c['prices']}</p>
 </section>
-<section class="pair wrap" id="pair">
-<header class="sh"><p class="num">03</p><p class="k">{c['pair_k']}</p><h2>{c['pair_h']}</h2></header>
-<ul class="pair-l">{pair}</ul>
-</section>
 <section class="extra" id="extra">
 <div class="wrap extra-in">
 <div><p class="k">{c['tr_h']}</p><h2>{c['tr_route']}</h2><p>{c['tr_p']}</p><a class="lnk" href="{L(c['tr_href'])}">{c['tr_link']}</a></div>
 <div><p class="k">{c['own_h']}</p><h2>{c['own_route']}</h2><p>{c['own_p']}</p><a class="lnk" href="{L(c['own_href'])}">{c['own_link']}</a></div>
 </div>
 </section>
-<section class="always wrap" id="a-bordo">
-<header class="sh sh-split"><div><p class="num">04</p><p class="k">{c['al_k']}</p><h2>{c['al_h']}</h2></div><div><p>{c['al_n']}</p></div></header>
-<ul class="al-l">{al}</ul>
+<section class="us-info us-c2 wrap" id="a-bordo">
+<div id="pair"><h2>{c['pair_h']}</h2>{"".join('<div class="us-o"><h3>%s</h3><p class="cr-p">%s</p></div>' % x for x in c['pair'])}</div>
+<div><h2>{c['al_h']}</h2><ul class="us-l">{al}</ul><p class="us-no">{c['al_n']}</p></div>
 </section>
 <section class="req wrap" id="richiesta">
 <div class="req-side">
-<p class="num">05</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
+<p class="num">03</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
 <p class="lead">{c['rq_p']}</p>
 </div>
 <div class="req-r"><ol class="req-steps">{steps}</ol><button type="button" class="btn btn-dark us-open">{US.LB[t['lang']]['open_rq']}</button></div>
@@ -555,43 +541,25 @@ def uscita(t, c, slug, nxt):
         gal = '<section class="us-mood wrap">%s%s</section>' % (
             fig(a, min(US.NATIVE[a], 1000), round(min(US.NATIVE[a], 1000) * 5 / 4), "m1", "(max-width:760px) 100vw, 45vw"),
             fig(b, min(US.NATIVE[b], 1000), round(min(US.NATIVE[b], 1000) * 5 / 4), "m2", "(max-width:760px) 100vw, 35vw"))
-    n = 0
-    def num():
-        nonlocal n
-        n += 1
-        return "%02d" % n
-    sec = ""
-    ln = US.lunch(slug, t["lang"])
-    if ln:
-        le = US.PH[US.LUNCH_PH]
-        sec += ('<section class="us-lunch wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header>'
-                '<div class="us-lunch-in"><figure data-rv>%s</figure><ul>%s</ul></div></section>'
-                % (num(), lb["lunch_k"], lb["lunch_h"], img(US.LUNCH_PH, 900, 1100, ext=le[0], alt=le[lg], sizes="(max-width:760px) 100vw, 30vw"),
-                   "".join('<li><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></li>' % o for o in ln)))
+    # 18/12/2026: pagina corta, come la scheda di una camera d'albergo: tutto il resto in tre colonne
+    cols = []
     if d["kind"] not in ("own", "transfer"):
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
-        sec += ('<section class="always wrap"><header class="sh"><p class="num">%s</p><p class="k">%s</p><h2>%s</h2></header>'
-                '<ul class="al-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></section>'
-                % (num(), lb["incl_k"], lb["incl_h"], "".join("<li>%s</li>" % a for a in al), lb["no"], x["no"]))
+        cols.append('<div><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></div>'
+                    % (lb["incl_h"], "".join("<li>%s</li>" % a_ for a_ in al), lb["no"], x["no"]))
+    ln = US.lunch(slug, t["lang"])
+    if ln:
+        cols.append('<div><h2>%s</h2>%s</div>' % (lb["lunch_h"], "".join(
+            '<div class="us-o"><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></div>' % o for o in ln)))
     know = list(x["know"]) + ([lb["land"]] if d["kind"] not in ("own", "transfer") else [])
     if know:
-        sec += ('<section class="us-know wrap"><p class="k">%s</p><ul>%s</ul></section>'
-                % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
+        cols.append('<div><h2>%s</h2><ul class="us-l">%s</ul></div>' % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
+    sec = '<section class="us-info wrap us-c%d">%s</section>' % (len(cols), "".join(cols)) if cols else ""
+    gal = ""
     if d["kind"] == "transfer":
-        rq_h, rq_side = lb["tr_h"], ""
+        rq_h = lb["tr_h"]
     else:
         rq_h = lb["own_h"] if d["kind"] == "own" else lb["rq_h"]
-        steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, b)
-                        for i, (a, b) in enumerate(c["rq_steps"], 1))
-        rq_side = '<ol class="req-steps">%s</ol>' % steps
-    i0 = US.ORDER.index(slug)
-    more = ""
-    for k in range(1, 4):
-        o = US.ORDER[(i0 + k) % len(US.ORDER)]
-        od, ox = US.U[o], US.U[o][t["lang"]]
-        more += ('<li><a href="%s%s.html"><figure>%s</figure><p class="k">%s</p><h3>%s</h3><p class="us-m-p">%s</p></a></li>'
-                 % (pre, o, img(od["img"][0], 800, 1000, ext=od["img"][1], alt=ox["name"], sizes="(max-width:760px) 70vw, 30vw"),
-                    lb[od["kind"]], ox["name"], ox["price"]))
     title = "%s · Almar Ischia" % x["name"]
     desc = html.escape(x["lede"], quote=True)
     t2 = dict(t, file=t["file"])
@@ -631,15 +599,10 @@ def uscita(t, c, slug, nxt):
 </section>
 {gal}
 {sec}
-<section class="us-req wrap" id="richiesta">
-<div><p class="k">{lb['rq_k']}</p><h2>{rq_h}</h2></div>
-<div class="us-req-r">{rq_side}<button type="button" class="btn btn-dark us-open">{lb['open_rq']}</button></div>
-</section>
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{lb['rq_k']}</p><h2 id="rq-dlg-h">{x['name']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" id="rq"></div>
 </dialog>
-<section class="us-more wrap" aria-label="{lb['more']}"><header class="sh sh-row"><h2>{lb['more']}</h2><a class="lnk" href="{c['file']}">{lb['back']}</a></header><ul>{more}</ul></section>
 </main>
 {footer(t)}
 <script>{NAV_JS}</script>
@@ -696,8 +659,8 @@ def barca(t, c):
     b = BT[t["lang"]]
     lb = US.LB[t["lang"]]
     lang = 1 if t["lang"] == "it" else 2
-    fig = lambda x, i: '<figure class="bt-f%d" data-rv>%s<figcaption>%s</figcaption></figure>' % (
-        i, img(x[0], 1200, 1500, alt=x[lang], sizes="(max-width:760px) 92vw, 46vw"), x[lang])
+    fig = lambda x, i: '<li><figure data-rv>%s<figcaption>%s</figcaption></figure></li>' % (
+        img(x[0], 800, 1000, alt=x[lang], sizes="(max-width:760px) 62vw, 22vw"), x[lang])
     deck = "".join(fig(x, i) for i, x in enumerate(BT_DECK, 1))
     below = "".join(fig(x, i) for i, x in enumerate(BT_BELOW, 1))
     spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["spec"])
@@ -729,20 +692,10 @@ def barca(t, c):
 <figure class="bt-hero wrap" data-rv>{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="(max-width:1440px) 92vw, 1300px")}</figure>
 <section class="bt-spec wrap">
 <p class="lead">{b['lede']}</p>
-<dl>{spec}</dl>
+<div><dl>{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
 </section>
-<section class="bt-sec wrap">
-<header class="sh"><p class="num">01</p><p class="k">{b['deck_k']}</p><h2>{b['deck']}</h2></header>
-<div class="bt-grid">{deck}</div>
-</section>
-<section class="bt-sec wrap">
-<header class="sh"><p class="num">02</p><p class="k">{b['below_k']}</p><h2>{b['below']}</h2></header>
-<div class="bt-grid bt-grid-rev">{below}</div>
-</section>
-<section class="req wrap" id="richiesta">
-<div class="req-side"><p class="num">03</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2><p class="lead">{b['rq_p']}</p></div>
-<div class="req-r"><ol class="req-steps">{steps}</ol><button type="button" class="btn btn-dark us-open">{lb['open_rq']}</button></div>
-</section>
+<section class="bt-row wrap"><h2>{b['deck']}</h2><ul>{deck}</ul></section>
+<section class="bt-row wrap"><h2>{b['below']}</h2><ul>{below}</ul></section>
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" data-richiesta></div>
