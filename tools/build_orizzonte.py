@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "12"
+CSS_V = "13"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -191,6 +191,8 @@ ROT_JS = """(()=>{const r=document.querySelector(".rot"),v=document.querySelecto
 REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();"""
 DLG_JS = """(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();"""
 CAR_JS = """(()=>{const l=document.querySelector(".days-car");if(!l)return;const st=()=>{const c=l.querySelector("li");return c?c.getBoundingClientRect().width+26:300};document.querySelectorAll(".car-b").forEach(b=>b.addEventListener("click",()=>l.scrollBy({left:st()*+b.dataset.d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})));const u=()=>{const[a,z]=document.querySelectorAll(".car-b");a.disabled=l.scrollLeft<4;z.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-4};l.addEventListener("scroll",u,{passive:true});u()})();"""
+SHOW_JS = """(()=>{const sh=document.querySelector(".us-show");if(!sh)return;const im=[...sh.querySelectorAll("img")];const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;if(n===k)return;im[k].classList.remove("on");im[n].loading="eager";im[n].classList.add("on");k=n};if(!rm&&im.length>1)setInterval(()=>{if(Date.now()-t>6000)go(k+1)},4500);const ol=document.querySelector(".us-route ol");if(!ol)return;const li=[...ol.children];ol.classList.add("js");const f=()=>{const y=innerHeight*.55;let a=-1;li.forEach((l,i)=>{const r=l.getBoundingClientRect();if(r.top<y)a=i});li.forEach((l,i)=>{l.classList.toggle("done",i<=a);l.classList.toggle("on",i===a)});const r0=ol.getBoundingClientRect();ol.style.setProperty("--p",Math.max(0,Math.min(1,(y-r0.top)/r0.height)));if(a>=0&&a!==ol._a){ol._a=a;t=Date.now();go(a+1)}};addEventListener("scroll",f,{passive:true});f()})();"""
+GAL_JS = """(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".gal").forEach(g=>{const im=[...g.querySelectorAll(".gal-main img")],b=[...g.querySelectorAll(".gal-t button")],cap=g.querySelector(".gal-cap");let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;im[k].classList.remove("on");b[k].classList.remove("on");b[k].setAttribute("aria-pressed","false");k=n;im[k].classList.add("on");b[k].classList.add("on");b[k].setAttribute("aria-pressed","true");cap.textContent=b[k].dataset.c};b.forEach((x,i)=>{x.addEventListener("click",()=>{t=Date.now();go(i)});x.addEventListener("mouseenter",()=>{t=Date.now();go(i)})});if(!rm)setInterval(()=>{if(Date.now()-t>7000)go(k+1)},5000)})})();"""
 NAV_JS = """(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();"""
 
 
@@ -249,6 +251,7 @@ def page(t):
 </header>
 <main id="main">
 <section class="hero">
+{logo(tag="div", cls="logo hero-mark")}
 <div class="hero-media"><video class="hero-v" autoplay muted loop playsinline preload="auto" poster="{POSTER}" aria-label="{t['video_label']}"><source media="(max-width:899px) and (orientation:portrait)" src="{VIDEO_TEL}" type="video/mp4"><source src="{VIDEO_PC}" type="video/mp4"></video></div>
 <div class="hero-txt">
 <p class="k">{t['kicker']}</p>
@@ -467,11 +470,11 @@ def carta(t, c):
 <div><p class="k">{c['own_h']}</p><h2>{c['own_route']}</h2><p>{c['own_p']}</p><a class="lnk" href="{L(c['own_href'])}">{c['own_link']}</a></div>
 </div>
 </section>
-<section class="us-info us-c2 wrap" id="a-bordo">
-<div id="pair"><h2>{c['pair_h']}</h2>{"".join('<div class="us-o"><h3>%s</h3><p class="cr-p">%s</p></div>' % x for x in c['pair'])}</div>
-<div><h2>{c['al_h']}</h2><ul class="us-l">{al}</ul><p class="us-no">{c['al_n']}</p></div>
+<section class="us-info us-c2 us-cards wrap" id="a-bordo">
+<div id="pair" class="card card-b" data-rv><h2>{c['pair_h']}</h2>{"".join('<div class="us-o"><h3>%s</h3><p class="cr-p">%s</p></div>' % x for x in c['pair'])}</div>
+<div class="card card-a" data-rv><h2>{c['al_h']}</h2><ul class="us-l">{al}</ul><p class="us-no">{c['al_n']}</p></div>
 </section>
-<section class="req wrap" id="richiesta">
+<section class="req req-card wrap" id="richiesta">
 <div class="req-side">
 <p class="num">03</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
 <p class="lead">{c['rq_p']}</p>
@@ -516,6 +519,12 @@ def uscita(t, c, slug, nxt):
         m = US.TOP_MOOD[slug]
         top.insert(2, thumb(m, "jpg", US.PH[m][lg0], False))
     pic = "".join(top)
+    # 18/12/2026 (Michela: «troppe scritte senza foto, crea delle movimentazioni»): foto che cambiano accanto ai prezzi
+    show_ids = [(d["img"][0], d["img"][1], x["name"])] + [(m, US.PH[m][0], US.PH[m][lg0]) for m in US.GAL[slug]]
+    if US.TOP_MOOD.get(slug):
+        m = US.TOP_MOOD[slug]; show_ids.insert(2, (m, "jpg", US.PH[m][lg0]))
+    show = "".join(img(mid, 900, 675, ext=e, alt=a, cls="on" if i == 0 else "", sizes="(max-width:900px) 92vw, 30vw", lazy=i > 0)
+                   for i, (mid, e, a) in enumerate(show_ids))
     body = "".join("<p>%s</p>" % b for b in x["body"])
     route = ""
     if x["route"]:
@@ -541,16 +550,16 @@ def uscita(t, c, slug, nxt):
     cols = []
     if d["kind"] not in ("own", "transfer"):
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
-        cols.append('<div><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></div>'
+        cols.append('<div class="card card-a" data-rv><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></div>'
                     % (lb["incl_h"], "".join("<li>%s</li>" % a_ for a_ in al), lb["no"], x["no"]))
     ln = US.lunch(slug, t["lang"])
     if ln:
-        cols.append('<div><h2>%s</h2>%s</div>' % (lb["lunch_h"], "".join(
+        cols.append('<div class="card card-b" data-rv><h2>%s</h2>%s</div>' % (lb["lunch_h"], "".join(
             '<div class="us-o"><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></div>' % o for o in ln)))
     know = list(x["know"]) + ([lb["land"]] if d["kind"] not in ("own", "transfer") else [])
     if know:
-        cols.append('<div><h2>%s</h2><ul class="us-l">%s</ul></div>' % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
-    sec = '<section class="us-info wrap us-c%d">%s</section>' % (len(cols), "".join(cols)) if cols else ""
+        cols.append('<div class="card card-c" data-rv><h2>%s</h2><ul class="us-l">%s</ul></div>' % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
+    sec = '<section class="us-info us-cards wrap us-c%d">%s</section>' % (len(cols), "".join(cols)) if cols else ""
     gal = ""
     if d["kind"] == "transfer":
         rq_h = lb["tr_h"]
@@ -591,7 +600,7 @@ def uscita(t, c, slug, nxt):
 {body}
 {route}
 </div>
-<aside class="us-facts"><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></aside>
+<aside class="us-facts"><div class="us-show" aria-hidden="true">{show}</div><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></aside>
 </section>
 {gal}
 {sec}
@@ -603,6 +612,7 @@ def uscita(t, c, slug, nxt):
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
+<script>{SHOW_JS}</script>
 <script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
@@ -635,7 +645,9 @@ BT = {
                      ("In coperta", "Tendalino sul pozzetto, prendisole a prua, plancetta bagno con scaletta a poppa"),
                      ("Sottocoperta", "Cabina con letto matrimoniale, cucina con piano cottura, lavello e frigo, dinette")],
                deck="In <i>coperta</i>", below="<i>Sotto</i>coperta", deck_k="Il giorno", below_k="Al riparo",
-               rq_p="Scegli la giornata e la data: ti rispondiamo noi per confermare."),
+               rq_p="Scegli la giornata e la data: ti rispondiamo noi per confermare.",
+               nums=[("10,9 m", "di lunghezza, 36 piedi"), ("10", "ospiti al massimo"), ("1", "gruppo alla volta"), ("IT · EN", "le lingue a bordo")],
+               skip=("Lunghezza", "Ospiti", "A bordo si parla")),
     "en": dict(file="fleet.html", other="flotta.html", title="The boat · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
                k="The boat", h1="Fratelli Aprea, <i>Sorrento 36</i>",
@@ -647,20 +659,36 @@ BT = {
                      ("On deck", "Canopy over the cockpit, sun pad on the bow, bathing platform with ladder at the stern"),
                      ("Below deck", "Cabin with a double berth, galley with hob, sink and fridge, dinette")],
                deck="On <i>deck</i>", below="<i>Below</i> deck", deck_k="By day", below_k="In the shade",
-               rq_p="Choose the day and the date: we write back to confirm."),
+               rq_p="Choose the day and the date: we write back to confirm.",
+               nums=[("10.9 m", "long, 36 feet"), ("10", "guests at most"), ("1", "party at a time"), ("IT · EN", "spoken on board")],
+               skip=("Length", "Guests", "Spoken on board")),
 }
+
+
+def gallery(items, lang, dark=False, title="", k=""):
+    """Una foto grande che cambia da sola (o al passaggio del mouse sulle miniature) e le miniature con il nome."""
+    lg = 1 if lang == "it" else 2
+    main = "".join(img(x[0], 1400, 1050, alt=x[lg], cls="on" if i == 0 else "", sizes="(max-width:900px) 92vw, 58vw", lazy=True)
+                   for i, x in enumerate(items))
+    th = "".join('<li><button type="button" class="%s" data-c="%s" aria-pressed="%s">%s<span>%s</span></button></li>'
+                 % ("on" if i == 0 else "", x[lg], "true" if i == 0 else "false",
+                    img(x[0], 400, 300, alt="", sizes="160px"), x[lg]) for i, x in enumerate(items))
+    return f"""<section class="gal{' gal-dark' if dark else ''}"><div class="gal-in wrap">
+<div class="gal-txt"><p class="k">{k}</p><h2>{title}</h2><ul class="gal-t">{th}</ul></div>
+<figure class="gal-main" data-rv><div class="gal-f">{main}</div><figcaption class="gal-cap">{items[0][lg]}</figcaption></figure>
+</div></section>"""
+
+
+def nums(items):
+    return '<section class="nums wrap">%s</section>' % "".join(
+        '<div class="card %s" data-rv><p class="nums-n">%s</p><p class="nums-l">%s</p></div>' % (cl, n, l)
+        for cl, (n, l) in zip(("card-a", "card-b", "card-a", "card-c"), items))
 
 
 def barca(t, c):
     b = BT[t["lang"]]
     lb = US.LB[t["lang"]]
-    lang = 1 if t["lang"] == "it" else 2
-    fig = lambda x, i: '<li><figure data-rv>%s<figcaption>%s</figcaption></figure></li>' % (
-        img(x[0], 800, 1000, alt=x[lang], sizes="(max-width:760px) 62vw, 22vw"), x[lang])
-    deck = "".join(fig(x, i) for i, x in enumerate(BT_DECK, 1))
-    below = "".join(fig(x, i) for i, x in enumerate(BT_BELOW, 1))
-    spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["spec"])
-    steps = "".join('<li><span class="num">%d</span><p class="k">%s</p><p>%s</p></li>' % (i, a, d) for i, (a, d) in enumerate(c["rq_steps"], 1))
+    spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["spec"] if x[0] not in b["skip"])
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -676,22 +704,21 @@ def barca(t, c):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/css/orizzonte.css?v={CSS_V}">
 </head>
-<body class="oz-barca" data-lang="{t['lang']}">
+<body class="oz-barca oz-bt" data-lang="{t['lang']}">
 <a class="skip" href="#main">{t['skip']}</a>
 {top_bar(t, b['file'], b['other'])}
 <main id="main">
-<section class="ph wrap">
-<p class="k">{b['k']}</p>
-<h1>{b['h1']}</h1>
-<p class="ph-intro">{b['intro']}</p>
+<section class="cover">
+<div class="cover-ph">{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="100vw")}</div>
+<div class="cover-t wrap"><p class="k">{b['k']}</p><h1>{b['h1']}</h1></div>
 </section>
-<figure class="bt-hero wrap" data-rv>{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="(max-width:1440px) 92vw, 1300px")}</figure>
-<section class="bt-spec wrap">
-<p class="lead">{b['lede']}</p>
-<div><dl>{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
+{nums(b['nums'])}
+<section class="bt-intro wrap">
+<div><p class="ph-intro">{b['intro']}</p><p class="lead-s">{b['lede']}</p></div>
+<div class="card card-b" data-rv><dl class="spec">{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
 </section>
-<section class="bt-row wrap"><h2>{b['deck']}</h2><ul>{deck}</ul></section>
-<section class="bt-row wrap"><h2>{b['below']}</h2><ul>{below}</ul></section>
+{gallery(BT_DECK, t['lang'], title=b['deck'], k=b['deck_k'])}
+{gallery(BT_BELOW, t['lang'], dark=True, title=b['below'], k=b['below_k'])}
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" data-richiesta></div>
@@ -700,6 +727,7 @@ def barca(t, c):
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
+<script>{GAL_JS}</script>
 <script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
@@ -710,7 +738,7 @@ def barca(t, c):
 
 # ---------------------------------------------------------------------------
 # Domande, Chi siamo, Concierge e partner (18/12/2026): pagine corte, testi in orizzonte_pagine.py.
-def shell(t, c, b, body_cls, content):
+def shell(t, c, b, body_cls, content, ph=True):
     lb = US.LB[t["lang"]]
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -731,11 +759,7 @@ def shell(t, c, b, body_cls, content):
 <a class="skip" href="#main">{t['skip']}</a>
 {top_bar(t, b['file'], b['other'])}
 <main id="main">
-<section class="ph wrap">
-<p class="k">{b['k']}</p>
-<h1>{b['h1']}</h1>
-<p class="ph-intro">{b['intro']}</p>
-</section>
+{('<section class="ph wrap"><p class="k">%s</p><h1>%s</h1><p class="ph-intro">%s</p></section>' % (b['k'], b['h1'], b['intro'])) if ph else ''}
 {content}
 </main>
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
@@ -756,22 +780,31 @@ def shell(t, c, b, body_cls, content):
 def domande(t, c):
     b = PG.FAQ[t["lang"]]
     q = "".join("<details><summary>%s</summary><p>%s</p></details>" % x for x in b["q"])
-    content = f"""<section class="faq pg-faq wrap"><div class="faq-l">{q}</div>
-<div class="pg-end"><p>{b['end']}</p><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div></section>"""
-    return shell(t, c, b, "oz-pg", content)
+    content = f"""<section class="fq wrap">
+<div class="fq-side"><p class="k">{b['k']}</p><h1>{b['h1']}</h1><p class="fq-intro">{b['intro']}</p>
+<div class="card card-c"><p>{b['end']}</p><a class="btn btn-light" href="#richiesta">{t['req']}</a><p class="fq-wa">{t['wa']}</p></div></div>
+<div class="fq-l">{q}</div>
+</section>"""
+    return shell(t, c, b, "oz-pg oz-fq", content, ph=False)
 
 
 def chi_siamo(t, c):
     b = PG.ABOUT[t["lang"]]
-    crew = "".join('<li><div class="pg-ph"><span>%s</span></div><h3>%s</h3><p>%s</p></li>' % x for x in b["crew"])
-    facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["facts"])
-    content = f"""<section class="pg-two wrap">
-<figure data-rv>{img("0d5838a374234dc6a0ec09842c5f9e18", 1200, 900, alt=b['alt'], sizes="(max-width:900px) 92vw, 45vw")}</figure>
-<div><h2>{b['h2']}</h2><p class="lead">{b['p']}</p><p class="pg-note">{b['story']}</p></div>
+    crew = "".join('<li class="card card-dk" data-rv><span class="crew-s">%s</span><p class="crew-ph">%s</p><h3>%s</h3><p>%s</p></li>' % (SOLE, *x) for x in b["crew"])
+    facts = "".join('<div class="card %s" data-rv><p class="k">%s</p><p class="cs-v">%s</p></div>' % (cl, *x) for cl, x in zip(("card-a", "card-b"), b["facts"]))
+    content = f"""<section class="cover cover-cs">
+<div class="cover-ph">{img("e8e0658eea3441dbb8245157f6858364", 2000, 1125, alt=b['alt_top'], lazy=False, sizes="100vw")}</div>
+<div class="cover-t wrap"><p class="k">{b['k']}</p><h1>{b['h1']}</h1><p class="cover-p">{b['intro']}</p></div>
 </section>
-<section class="pg-crew wrap"><h2>{b['crew_h']}</h2><ul>{crew}</ul>
-<dl class="pg-dl">{facts}</dl></section>"""
-    return shell(t, c, b, "oz-pg", content)
+<section class="cs-forio wrap">
+<div class="cs-txt"><h2>{b['h2']}</h2><p class="lead-s">{b['p']}</p><p class="pg-note">{b['story']}</p></div>
+<div class="cs-ph"><figure class="f1" data-rv>{img("0d5838a374234dc6a0ec09842c5f9e18", 1000, 1250, alt=b['alt'], sizes="(max-width:900px) 60vw, 26vw")}</figure>
+<figure class="f2" data-rv>{img("619adfc6cd55423baeca7241f4f59b0a", 900, 900, alt=b['alt2'], sizes="(max-width:900px) 50vw, 20vw")}</figure></div>
+</section>
+{nums(b['nums'])}
+<section class="cs-crew"><div class="wrap"><h2>{b['crew_h']}</h2><ul>{crew}</ul></div></section>
+<section class="cs-facts wrap">{facts}</section>"""
+    return shell(t, c, b, "oz-pg oz-cs", content, ph=False)
 
 
 def partner(t, c):
