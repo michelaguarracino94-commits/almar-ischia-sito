@@ -345,3 +345,8 @@ _new = {
 }
 for _s, _l in _new.items():
     GAL[_s] = [G[k] for k in _l] + [m for m in GAL.get(_s, []) if m not in [G[k] for k in _l]]
+
+# 18/12/2026, Michela: «cambia queste foto» (schede di mezza giornata, Sant'Angelo e Cena a Procida in home)
+for _s, _k in (("ischia-half-day", "boa"), ("sant-angelo-and-ischia-ponte", "sa_porto"), ("dinner-in-procida", "reti")):
+    U[_s]["img"] = (G[_k], "jpg")
+    GAL[_s] = [m for m in GAL[_s] if m != G[_k]]

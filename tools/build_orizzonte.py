@@ -78,7 +78,7 @@ T = {
         s2meta="09:00–16:00 · quattro bagni", s2link="Richiedi questa giornata", s2alt="Sant’Angelo, Ischia",
         s3="Il pranzo", s3h="Il pranzo, <i>scegli tu</i>",
         s3lead="A bordo, alla boa: sempre pesce, con il pescato fresco del giorno. Oppure a terra, al tavolo che scegli tu, o che ti suggeriamo noi.",
-        s3meta="A bordo o a terra: i dettagli in ogni uscita", s3alt="Limoni di Ischia",
+        s3meta="A bordo o a terra: i dettagli in ogni uscita", s3alt="Il pranzo a bordo",
         s4="La barca", s4h="Fratelli Aprea, <i>Sorrento 36</i>",
         s4p="Fino a 10 ospiti, un solo gruppo alla volta. Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette. Sopra, il tendalino sul pozzetto, il prendisole a prua e la plancetta bagno con la scaletta a poppa.",
         s4link="La barca",
@@ -135,7 +135,7 @@ T = {
         s2meta="09:00–16:00 · four swims", s2link="Request this day", s2alt="Sant’Angelo, Ischia",
         s3="Lunch", s3h="Lunch, <i>your way</i>",
         s3lead="On board, moored offshore: always fish, with the fresh catch of the day. Or ashore, at the table you choose, or one we suggest.",
-        s3meta="On board or ashore: the details are on each outing", s3alt="Lemons from Ischia",
+        s3meta="On board or ashore: the details are on each outing", s3alt="Lunch on board",
         s4="The boat", s4h="Fratelli Aprea, <i>Sorrento 36</i>",
         s4p="Up to 10 guests, one party at a time. Below deck, a cabin with a double berth, the galley and the dinette. Above, the canopy over the cockpit, the sun pad on the bow and the bathing platform with its ladder at the stern.",
         s4link="The boat",
@@ -265,7 +265,7 @@ def page(t):
 <p class="more"><a class="lnk" href="{L(t['days_href'])}">{t['all_days']}</a></p>
 </section>
 <section class="feat feat-rev wrap">
-<figure class="feat-img" data-rv>{img("b168e3354b034906acdd7d9b87656453", 1200, 1500, alt=t['s3alt'], sizes="(max-width:900px) 100vw, 42vw")}</figure>
+<figure class="feat-img" data-rv>{img("f6d26f56606b417b962eb28d93b67ba9", 1080, 1350, alt=t['s3alt'], sizes="(max-width:900px) 100vw, 42vw")}</figure>
 <div class="feat-txt">
 <p class="num">02</p><p class="k">{t['s3']}</p><h2>{t['s3h']}</h2>
 <p class="lead">{t['s3lead']}</p>
