@@ -1,0 +1,4 @@
+/* Ghiaccio: Turquoise #447F98, Slate Blue #629BB5, Platinum #DADEE1, Glacier #B9D8E1, Ice Blue #D6EBF3 (testo scuro e piede scuriti per leggibilita) */
+:root{--sand:#D6EBF3;--sand2:#DADEE1;--sky:#B9D8E1;--earth:#447F98;--earth2:#2F6176;--ink:#1E3A47;--muted:#3F5A66;--line:#C4DBE3;--deep:#2F6176;--paper:#D6EBF3;--btn:#629BB5;--btn2:#74A8BF;--btn-ink:#1E3A47}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

@@ -1,0 +1,5 @@
+/* Capri: Skyline #E0DEE1, Cliffside #9A8A7A, Soft Green #B6B184, Italian Ocean #518EA5, Greenery #2C3830 (grigi di testo derivati da Cliffside per leggibilita) */
+:root{--sand:#E0DEE1;--sand2:#B6B184;--sky:#B6B184;--earth:#518EA5;--earth2:#2C3830;--ink:#2C3830;--muted:#5C564E;--line:#CCC6C3;--deep:#2C3830;--paper:#E0DEE1;--btn:#2C3830;--btn2:#518EA5;--btn-ink:#E0DEE1}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}
+.lbl::after{background:color-mix(in srgb,#9A8A7A 55%,var(--deep))!important;opacity:.62}

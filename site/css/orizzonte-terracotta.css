@@ -1,0 +1,13 @@
+/* Almar · direzione «Terracotta» (tavola di stile del 17/12/2026), da caricare DOPO orizzonte.css.
+   Cambia solo i colori: fondo bianco, caratteri, impaginazione, testi e foto restano quelli di Orizzonte.
+   Non è la scelta di Michela (che ha scelto Orizzonte): serve solo per il confronto finale. */
+:root{
+  --ink:#1F3B57; --ink-rgb:31,59,87; --ink-deep:#152B41;   /* blu Procida */
+  --bg:#F6F6F4; --bg-rgb:246,246,244;                       /* fondo bianco come Orizzonte (Michela, 19/12: «lo sfondo mi piace sempre bianco») */
+  --paper:#FFFFFF;
+  --stone:#DADAD5; --stone-light:#E7E6E1;                  /* pietra neutra come Orizzonte */
+  --acc:#B0532F; --acc-t:#93442A;                           /* terracotta: ciò che si clicca e il logo */
+  --on-dark:#FAF6EF; --on-dark-rgb:250,246,239;
+  --dark:var(--ink);
+  --action:var(--acc); --action-deep:#8F4225;
+}

@@ -1,0 +1,5 @@
+/* Cipria: cipria, grigio azzurro, cammello */
+:root{--sand:#f2ebe6;--sand2:#ecdbd0;--sky:#d4dee3;--earth:#4f6375;--earth2:#435463;--ink:#3b3837;--muted:#665e5a;--line:#e1d5cc;--deep:#536371;
+--paper:#f6f0ec;--frame:#7d93a6;--pat:#e8d3c6;--card:#cfdae0;--card-ink:#3b3837;--btn:#bfa281;--btn-ink:var(--ink);--btn2:#ccb291}
+.foot{background:#59697a}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--ink)!important}.btn:hover{background:var(--btn2)}

@@ -1,0 +1,8 @@
+assets/*.mp4
+renders/
+node_modules/
+.hyperframes/
+boards/stills/*.png
+review/
+grade/*.png
+grade/*.jpg

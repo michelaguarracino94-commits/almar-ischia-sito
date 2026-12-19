@@ -1,0 +1,4 @@
+/* Mare: Sherwin-Williams Endless Sea SW 9150 #32586E, White Sand SW 9582 #EDECE7, Tradewind SW 6218 #C2CFCF, Sands of Time SW 6101 #BCA38B */
+:root{--sand:#EDECE7;--sand2:#BCA38B;--sky:#C2CFCF;--earth:#32586E;--earth2:#284757;--ink:#22333D;--muted:#4F5D63;--line:#D6D9D6;--deep:#32586E;--paper:#EDECE7;--btn:#32586E;--btn2:#284757;--btn-ink:#EDECE7}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

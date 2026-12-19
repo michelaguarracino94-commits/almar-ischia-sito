@@ -1,0 +1,4 @@
+/* Riviera: Tan #D8BA98, Maroon #7F0303, Alabaster #EFE8DF, Light blue #96C0CE, Midnight blue #0F414A */
+:root{--sand:#EFE8DF;--sand2:#D8BA98;--sky:#96C0CE;--earth:#7F0303;--earth2:#5E0202;--ink:#0F414A;--muted:#3E5A60;--line:#DDD2C4;--deep:#0F414A;--paper:#EFE8DF;--btn:#7F0303;--btn2:#5E0202;--btn-ink:#EFE8DF}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}
