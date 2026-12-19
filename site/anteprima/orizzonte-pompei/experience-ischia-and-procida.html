@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/orizzonte.css?v=18">
-<link rel="stylesheet" href="/css/orizzonte-pompei.css?v=18">
+<link rel="stylesheet" href="/css/orizzonte.css?v=19">
+<link rel="stylesheet" href="/css/orizzonte-pompei.css?v=19">
 </head>
 <body class="oz-carta oz-uscita" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +54,8 @@
 <script>(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();</script>
 <script>(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();</script>
 <script>(()=>{const sh=document.querySelector(".us-show");if(!sh)return;const im=[...sh.querySelectorAll("img")];const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;if(n===k)return;im[k].classList.remove("on");im[n].loading="eager";im[n].classList.add("on");k=n};if(!rm&&im.length>1)setInterval(()=>{if(Date.now()-t>6000)go(k+1)},4500);const ol=document.querySelector(".us-route ol");if(!ol)return;const li=[...ol.children];ol.classList.add("js");const f=()=>{const y=innerHeight*.55;let a=-1;li.forEach((l,i)=>{const r=l.getBoundingClientRect();if(r.top<y)a=i});li.forEach((l,i)=>{l.classList.toggle("done",i<=a);l.classList.toggle("on",i===a)});const r0=ol.getBoundingClientRect();ol.style.setProperty("--p",Math.max(0,Math.min(1,(y-r0.top)/r0.height)));if(a>=0&&a!==ol._a){ol._a=a;t=Date.now();go(a+1)}};addEventListener("scroll",f,{passive:true});f()})();</script>
-<script type="module">import { mountRequest } from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), { slug: "ischia-and-procida", lang: "en" });</script>
-<script>(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();</script>
+<script type="module">import { mountRequest } from "/js/richiesta-orizzonte.js?v=1";mountRequest(document.getElementById("rq"), { slug: "ischia-and-procida", lang: "en" });</script>
+<script>(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href$="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));if(location.hash==="#richiesta"){d.showModal();document.body.classList.add("dlg-on")}d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
 </html>

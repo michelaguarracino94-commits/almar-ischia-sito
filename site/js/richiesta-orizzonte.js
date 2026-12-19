@@ -1,0 +1,240 @@
+// Booking form (12 December 2026; worded as «Prenota» / «Book» since 14 December, Michela's choice): no calendar, no online payment. The guest picks an outing from the
+// menu or a free request, a date, how many people and, for a full day, lunch on board or not.
+// Requests go to the Wix Forms form "Richiesta Almar" and arrive in the Wix dashboard (Forms, and the contact list).
+// 16 December 2026 (ideas from Airbabo's form, approved by Michela): boarding point, people with − and +, phone with the country
+// prefix, the reply time under the button, «my dates are flexible», and Transfer in the menu (it sends the guest to WhatsApp).
+// Boarding point and flexible dates travel inside the message, so the Wix form keeps the same fields.
+// Copy for the Orizzonte preview only (19 December 2026, Michela approved the review of the request path): «Richiedi» wording,
+// room for special requests in the message, lunch no longer compulsory, «Your stay at sea» in the menu (sent to Wix as a
+// free request, its name at the top of the message, so the Wix form keeps the same fields). acqua and navy keep richiesta-anteprima.js.
+import { wixRequest } from "/js/wix/client.js";
+import { WA, waHref } from "/js/contatti.js?v=1";   // the WhatsApp number lives only in contatti.js
+
+const FORM_ID = "c954b9f0-3467-481c-96e9-396ffdb065a0";
+const FULL = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene"];
+const OUTINGS = [
+  ["ischia-round-the-island", "Ischia, il giro dell’isola", "Ischia, round the island"],
+  ["ischia-and-procida", "Ischia e Procida", "Ischia and Procida"],
+  ["capri", "Capri", "Capri"],
+  ["amalfi-and-positano", "Amalfi e Positano", "Amalfi and Positano"],
+  ["sorrento", "Sorrento", "Sorrento"],
+  ["ventotene", "Ventotene", "Ventotene"],
+  ["ischia-half-day", "Ischia, mezza giornata", "Ischia, half day"],
+  ["sant-angelo-and-ischia-ponte", "Sant’Angelo e Ischia Ponte", "Sant’Angelo and Ischia Ponte"],
+  ["the-sunset", "Il tramonto", "The sunset"],
+  ["dinner-in-procida", "Cena a Procida", "Dinner in Procida"],
+  ["your-stay-at-sea", "Il tuo soggiorno in mare", "Your stay at sea"],
+  ["richiesta-libera", "Richiesta libera", "Something else"],
+  ["transfer", "Transfer", "Transfer"]
+];
+// Short list of country prefixes; «altro» lets the guest type their own with the +
+const PREFIX = [["+39", "Italia", "Italy"], ["+44", "Regno Unito", "United Kingdom"], ["+1", "Stati Uniti", "United States"], ["+49", "Germania", "Germany"],
+  ["+33", "Francia", "France"], ["+41", "Svizzera", "Switzerland"], ["+34", "Spagna", "Spain"], ["+31", "Paesi Bassi", "Netherlands"], ["", "Altro", "Other"]];
+const T = {
+  it: {
+    title: "Richiedi la tua giornata", exp: "La giornata", full: "Giornate intere", other: "Mezze giornate e sera",
+    free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Pranzo a bordo", without: "Pranzo a terra, al ristorante",
+    name: "Nome", email: "Email", phone: "Telefono (facoltativo)", msg: "Messaggio", msgHint: "Facoltativo. Un’occasione da festeggiare, un’allergia, un bambino a bordo, una giornata diversa: scrivici tutto qui.",
+    msgStay: "Quanti giorni pensi di restare e cosa ti piacerebbe fare.",
+    board: "Imbarco", boardForio: "Marina di Forio", boardHotel: "Il pontile del mio hotel", boardOther: "Un altro porto del Golfo", boardWhere: "Quale hotel o porto?",
+    less: "Una persona in meno", more: "Una persona in più", prefix: "Prefisso", prefixOther: "Altro: scrivi il prefisso con il + nel numero",
+    flex: "Le mie date sono flessibili", reply: "Ti rispondiamo [entro … ore].",
+    trH: "Il transfer si chiede su WhatsApp", trP: "Scrivici data, orario, da dove a dove e quanti siete: ti mandiamo il preventivo. Disponibile 24 ore su 24.",
+    msgBoard: "Imbarco", msgFlex: "Date flessibili: sì",
+    send: "Invia la richiesta", sending: "Invio…", or: "oppure", wa: "Chiedi su WhatsApp",
+    waHi: "Ciao Almar, vorrei informazioni su:", waDate: "Data", waPeople: "Persone", waName: "Nome", req: "Campo da compilare", bad: "Controlla questo campo",
+    done: "Richiesta ricevuta", doneP: "Grazie. Ti rispondiamo [entro … ore] con la disponibilità e una proposta su misura. Se hai fretta, scrivici su WhatsApp.",
+    fail: "La richiesta non è partita. Riprova tra poco, o scrivici su WhatsApp.",
+    note: "Nessun pagamento adesso. La giornata si conferma con un acconto del 30%, il saldo 24 ore prima.",
+    meteo: "Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."
+  },
+  en: {
+    title: "Request your day", exp: "Your day", full: "Full days", other: "Half days and evenings",
+    free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "Lunch on board", without: "Lunch ashore, at a restaurant",
+    name: "Name", email: "Email", phone: "Phone (optional)", msg: "Message", msgHint: "Optional. Something to celebrate, an allergy, a little one on board, a different day: tell us everything here.",
+    msgStay: "How many days you’re staying and what you’d like to do.",
+    board: "Boarding", boardForio: "Marina di Forio", boardHotel: "My hotel’s jetty", boardOther: "Another harbour in the Gulf", boardWhere: "Which hotel or harbour?",
+    less: "One person less", more: "One person more", prefix: "Prefix", prefixOther: "Other: type the prefix with the + in the number",
+    flex: "My dates are flexible", reply: "We reply [within … hours].",
+    trH: "Transfers are arranged on WhatsApp", trP: "Send us the date, the time, from where to where and how many of you there are: we’ll send a quote. Available 24 hours a day.",
+    msgBoard: "Boarding", msgFlex: "Flexible dates: yes",
+    send: "Send your request", sending: "Sending…", or: "or", wa: "Ask on WhatsApp",
+    waHi: "Hello Almar, I’d like to know more about:", waDate: "Date", waPeople: "People", waName: "Name", req: "Please fill this in", bad: "Please check this",
+    done: "Request received", doneP: "Thank you. We’ll reply [within … hours] with availability and a tailored proposal. In a hurry? Message us on WhatsApp.",
+    fail: "Your request didn’t go through. Try again shortly, or message us on WhatsApp.",
+    note: "Nothing to pay now. A 30% deposit confirms the day, the balance is due 24 hours before.",
+    meteo: "If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you."
+  }
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let n = 0;
+// The few rules the new parts need, added once (the rest of the form is styled in rifinitura.css)
+const CSS = ".rq form>[hidden]{display:none!important}.rq .rq-step{display:flex;align-items:stretch}.rq-step input{text-align:center;flex:1;min-width:0;-moz-appearance:textfield}" +
+  ".rq-step input::-webkit-inner-spin-button,.rq-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}" +
+  ".rq .rq-step button{margin:0;grid-column:auto;flex:0 0 44px;border:1px solid var(--line,currentColor);background:transparent;color:inherit;font:inherit;font-size:20px;cursor:pointer;padding:0}" +
+  ".rq-tel{display:flex;gap:8px}.rq-tel select{flex:0 0 auto;width:auto}.rq-tel input{flex:1;min-width:0}" +
+  ".rq .rq-chk{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:40px;font-size:15px!important;letter-spacing:0!important}" +
+  ".rq .rq-chk input{flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:currentColor}" +
+  ".rq .rq-reply{grid-column:1/-1;font-size:13px;margin:-4px 0 0;opacity:.85}.rq-tr{grid-column:1/-1}.rq-tr[hidden],.rq-where[hidden]{display:none}.rq-tr h3{margin:0 0 6px;font-size:18px}.rq-tr p{margin:0}";
+function addCss() {
+  if (document.getElementById("rq-css")) return;
+  const st = document.createElement("style"); st.id = "rq-css"; st.textContent = CSS; document.head.appendChild(st);
+}
+
+export function mountRequest(el, { slug = "", lang = "it", heading = false } = {}) {
+  const L = T[lang] || T.it;
+  addCss();
+  const id = "rq" + (++n);
+  if (slug === "your-own-day") slug = "richiesta-libera";
+  if (!OUTINGS.some((o) => o[0] === slug)) slug = "";
+  const nameOf = (o) => (lang === "it" ? o[1] : o[2]);
+  const opt = (o) => '<option value="' + o[0] + '"' + (o[0] === slug ? " selected" : "") + ">" + esc(nameOf(o)) + "</option>";
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  el.classList.add("rq");
+  el.innerHTML =
+    (heading ? '<p class="label">' + esc(L.title) + "</p>" : "") +
+    '<form novalidate>' +
+    '<div class="rq-f rq-wide"><label for="' + id + 'e">' + esc(L.exp) + '</label><select id="' + id + 'e" name="esperienza" required>' +
+      (slug ? "" : '<option value="" selected disabled>—</option>') +
+      '<optgroup label="' + esc(L.full) + '">' + OUTINGS.slice(0, 6).map(opt).join("") + "</optgroup>" +
+      '<optgroup label="' + esc(L.other) + '">' + OUTINGS.slice(6, 10).map(opt).join("") + "</optgroup>" +
+      '<optgroup label="' + esc(L.free) + '">' + OUTINGS.slice(10).map(opt).join("") + "</optgroup></select></div>" +
+    '<div class="rq-tr" hidden><h3>' + esc(L.trH) + "</h3><p>" + esc(L.trP) + "</p></div>" +
+    '<div class="rq-f"><label for="' + id + 'd">' + esc(L.date) + '</label><input id="' + id + 'd" name="data" type="date" min="' + today + '" required></div>' +
+    '<div class="rq-f"><label for="' + id + 'p">' + esc(L.people) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.less) + '">−</button>' +
+      '<input id="' + id + 'p" name="persone" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required>' +
+      '<button type="button" data-step="1" aria-label="' + esc(L.more) + '">+</button></div></div>' +
+    '<div class="rq-f rq-wide"><label for="' + id + 'b">' + esc(L.board) + '</label><select id="' + id + 'b" name="imbarco">' +
+      '<option value="forio">' + esc(L.boardForio) + '</option><option value="hotel">' + esc(L.boardHotel) + '</option><option value="altro">' + esc(L.boardOther) + "</option></select></div>" +
+    '<div class="rq-f rq-wide rq-where" hidden><label for="' + id + 'w">' + esc(L.boardWhere) + '</label><input id="' + id + 'w" name="dove" maxlength="120" disabled required></div>' +
+    '<fieldset class="rq-f rq-wide rq-lunch" hidden><legend>' + esc(L.lunch) + "</legend>" +
+      '<label class="rq-r"><input type="radio" name="pranzo" value="con-pranzo"> ' + esc(L.with) + "</label>" +
+      // "senza-pranzo" = no lunch on board (the guests eat ashore): the value stays the same as in the Wix form
+      '<label class="rq-r"><input type="radio" name="pranzo" value="senza-pranzo"> ' + esc(L.without) + "</label></fieldset>" +
+    '<div class="rq-f"><label for="' + id + 'n">' + esc(L.name) + '</label><input id="' + id + 'n" name="nome" autocomplete="given-name" required></div>' +
+    '<div class="rq-f"><label for="' + id + 'm">' + esc(L.email) + '</label><input id="' + id + 'm" name="email" type="email" autocomplete="email" required></div>' +
+    '<div class="rq-f rq-wide"><label for="' + id + 't">' + esc(L.phone) + '</label><div class="rq-tel"><select name="prefisso" aria-label="' + esc(L.prefix) + '">' +
+      PREFIX.map((x) => '<option value="' + x[0] + '"' + (x[0] === (lang === "it" ? "+39" : "+44") ? " selected" : "") + ">" + esc((lang === "it" ? x[1] : x[2]) + (x[0] ? " " + x[0] : "")) + "</option>").join("") +
+      '</select><input id="' + id + 't" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel"></div></div>' +
+    '<label class="rq-chk rq-wide"><input type="checkbox" name="flessibili" value="si"> ' + esc(L.flex) + "</label>" +
+    '<div class="rq-f rq-wide"><label for="' + id + 'x">' + esc(L.msg) + '</label><textarea id="' + id + 'x" name="messaggio" rows="3" maxlength="1000" aria-describedby="' + id + 'h"></textarea><p class="rq-h" id="' + id + 'h">' + esc(L.msgHint) + "</p></div>" +
+    '<p class="rq-err" role="alert" hidden></p>' +
+    '<button class="btn btn-solid" type="submit">' + esc(L.send) + "</button>" +
+    '<p class="rq-reply">' + esc(L.reply) + "</p>" +
+    '<p class="rq-or"><span>' + esc(L.or) + "</span></p>" +
+    '<a class="btn rq-wa" href="#" target="_blank" rel="noopener">' + esc(L.wa) + "</a>" +
+    '<p class="rq-note">' + esc(L.note) + "</p>" +
+    '<p class="rq-note">' + esc(L.meteo) + "</p>" +
+    "</form>";
+
+  const form = el.querySelector("form");
+  const sel = form.elements.esperienza;
+  const lunchSet = form.querySelector(".rq-lunch");
+  const syncLunch = () => {
+    const on = FULL.includes(sel.value);
+    lunchSet.hidden = !on;
+    form.querySelectorAll('input[name="pranzo"]').forEach((r) => { r.disabled = !on; });
+  };
+  sel.addEventListener("change", syncLunch);
+  syncLunch();
+  const hint = form.querySelector(".rq-h");
+  const syncHint = () => { hint.textContent = sel.value === "your-stay-at-sea" ? L.msgStay : L.msgHint; };
+  sel.addEventListener("change", syncHint);
+  syncHint();
+
+  // Transfer: no form, only WhatsApp (the request fields are hidden and switched off)
+  const trBox = form.querySelector(".rq-tr");
+  const parts = [...form.children].filter((c) => c !== trBox && c !== sel.closest(".rq-f") && !c.classList.contains("rq-wa") && !c.classList.contains("rq-err"));
+  const syncTransfer = () => {
+    const tr = sel.value === "transfer";
+    trBox.hidden = !tr;
+    for (const c of parts) if (!c.classList.contains("rq-lunch") && !c.classList.contains("rq-where")) c.hidden = tr;
+    if (tr) { lunchSet.hidden = true; whereBox.hidden = true; } else { syncLunch(); syncBoard(); }
+    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch") && !f.closest(".rq-where")) f.disabled = tr; });
+  };
+  // Boarding: the hotel's or harbour's name only when it isn't Marina di Forio
+  const board = form.elements.imbarco;
+  const whereBox = form.querySelector(".rq-where");
+  const syncBoard = () => { const on = board.value !== "forio"; whereBox.hidden = !on; form.elements.dove.disabled = !on; };
+  board.addEventListener("change", syncBoard);
+  syncBoard();
+  sel.addEventListener("change", syncTransfer);
+  syncTransfer();
+  // People: − and +, from 1 to 10
+  const ppl = form.elements.persone;
+  form.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    const v = Math.min(10, Math.max(1, (parseInt(ppl.value, 10) || 0) + Number(b.dataset.step)));
+    ppl.value = v; ppl.dispatchEvent(new Event("input", { bubbles: true })); check(ppl);
+  }));
+
+  const mark = (input, msg) => {
+    const box = input.closest(".rq-f");
+    let p = box.querySelector(".rq-e");
+    if (!msg) { input.removeAttribute("aria-invalid"); if (p) p.remove(); return; }
+    input.setAttribute("aria-invalid", "true");
+    if (!p) { p = document.createElement("p"); p.className = "rq-e"; box.appendChild(p); }
+    p.textContent = msg;
+  };
+  const check = (input) => {
+    if (input.disabled || input.type === "radio" || input.type === "checkbox" || !input.closest(".rq-f")) return true;
+    const ok = input.checkValidity();
+    mark(input, ok ? "" : input.validity.valueMissing ? L.req : L.bad);
+    return ok;
+  };
+  // WhatsApp: the same request, already written, with whatever the guest has filled in so far
+  const waLink = form.querySelector(".rq-wa");
+  const boardLine = (v) => L.msgBoard + ": " + board.options[board.selectedIndex].text + (v.imbarco !== "forio" && v.dove && v.dove.trim() ? " (" + v.dove.trim() + ")" : "");
+  if (!WA) waLink.removeAttribute("target");
+  const waText = () => {
+    const v = Object.fromEntries(new FormData(form).entries());
+    const o = OUTINGS.find((x) => x[0] === v.esperienza);
+    const lines = [L.waHi + " " + (o ? nameOf(o) : "")];
+    if (o && FULL.includes(o[0]) && v.pranzo) lines.push(v.pranzo === "con-pranzo" ? L.with : L.without);
+    if (v.data) lines.push(L.waDate + ": " + v.data.split("-").reverse().join("/"));
+    if (v.persone && v.esperienza !== "transfer") lines.push(L.waPeople + ": " + v.persone);
+    if (v.imbarco && v.esperienza !== "transfer") lines.push(boardLine(v));
+    if (v.flessibili) lines.push(L.msgFlex);
+    if (v.nome && v.nome.trim()) lines.push(L.waName + ": " + v.nome.trim());
+    if (v.messaggio && v.messaggio.trim()) lines.push(v.messaggio.trim());
+    return lines.join("\n");
+  };
+  // without the number the button stays visible (it's a preview) but opens nothing
+  const syncWa = () => { waLink.href = waHref(waText()) || "#"; };
+  form.addEventListener("input", syncWa);
+  form.addEventListener("change", syncWa);
+  syncWa();
+  form.addEventListener("focusout", (e) => { if (e.target.name) check(e.target); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sel.value === "transfer") return;
+    const err = form.querySelector(".rq-err");
+    err.hidden = true;
+    let first = null;
+    for (const f of form.querySelectorAll("input:not([type=radio]),select,textarea")) if (!check(f) && !first) first = f;
+    if (first) { first.focus(); return; }
+    const v = Object.fromEntries(new FormData(form).entries());
+    const submissions = { nome: v.nome.trim(), email: v.email.trim(), esperienza: v.esperienza, data: v.data, persone: Number(v.persone) };
+    if (v.telefono && v.telefono.trim()) {
+      const num = v.telefono.replace(/[^\d+]/g, "");
+      submissions.telefono = num.charAt(0) === "+" || !v.prefisso ? num : v.prefisso + num.replace(/^0{2}/, "");
+    }
+    if (!lunchSet.hidden && v.pranzo) submissions.pranzo = v.pranzo;
+    const extra = [boardLine(v)].concat(v.flessibili ? [L.msgFlex] : []);
+    if (v.esperienza === "your-stay-at-sea") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
+    submissions.messaggio = extra.join("\n") + (v.messaggio && v.messaggio.trim() ? "\n\n" + v.messaggio.trim() : "");
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = L.sending;
+    try {
+      await wixRequest("/form-submission-service/v4/submissions", { method: "POST", body: { submission: { formId: FORM_ID, submissions } } });
+      el.innerHTML = (heading ? '<p class="label">' + esc(L.title) + "</p>" : "") + '<div class="rq-done" tabindex="-1"><h3>' + esc(L.done) + "</h3><p>" + esc(L.doneP) + "</p></div>";
+      el.querySelector(".rq-done").focus();
+    } catch (x) {
+      err.textContent = L.fail; err.hidden = false;
+      btn.disabled = false; btn.textContent = L.send;
+    }
+  });
+}
+
+// The experiences page: any element marked data-richiesta gets the form, with no outing chosen yet.
+document.querySelectorAll("[data-richiesta]").forEach((el) => mountRequest(el, { lang: document.body.dataset.lang === "it" ? "it" : "en", heading: false }));

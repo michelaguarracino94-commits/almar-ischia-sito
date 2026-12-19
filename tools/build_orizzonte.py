@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "18"
+CSS_V = "19"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -201,7 +201,7 @@ IG_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 ROT_JS = """(()=>{const r=document.querySelector(".rot"),v=document.querySelector(".hero-v");if(!r||!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}const w=[...r.children],T=[[2.5,1],[4.5,0],[7,2],[9,0],[11.5,3],[99,0]];let k=-1;const f=()=>{const t=v.currentTime;let n=0;for(const[e,i]of T)if(t<e){n=i;break}if(n!==k){w.forEach((x,j)=>x.classList.toggle("on",j===n));k=n}requestAnimationFrame(f)};requestAnimationFrame(f)})();"""
 # Le foto si scoprono una volta sola quando entrano nello schermo.
 REVEAL_JS = """(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();"""
-DLG_JS = """(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();"""
+DLG_JS = """(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href$="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));if(location.hash==="#richiesta"){d.showModal();document.body.classList.add("dlg-on")}d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();"""
 CAR_JS = """(()=>{const l=document.querySelector(".days-car");if(!l)return;const st=()=>{const c=l.querySelector("li");return c?c.getBoundingClientRect().width+26:300};document.querySelectorAll(".car-b").forEach(b=>b.addEventListener("click",()=>l.scrollBy({left:st()*+b.dataset.d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})));const u=()=>{const[a,z]=document.querySelectorAll(".car-b");a.disabled=l.scrollLeft<4;z.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-4};l.addEventListener("scroll",u,{passive:true});u()})();"""
 SHOW_JS = """(()=>{const sh=document.querySelector(".us-show");if(!sh)return;const im=[...sh.querySelectorAll("img")];const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;if(n===k)return;im[k].classList.remove("on");im[n].loading="eager";im[n].classList.add("on");k=n};if(!rm&&im.length>1)setInterval(()=>{if(Date.now()-t>6000)go(k+1)},4500);const ol=document.querySelector(".us-route ol");if(!ol)return;const li=[...ol.children];ol.classList.add("js");const f=()=>{const y=innerHeight*.55;let a=-1;li.forEach((l,i)=>{const r=l.getBoundingClientRect();if(r.top<y)a=i});li.forEach((l,i)=>{l.classList.toggle("done",i<=a);l.classList.toggle("on",i===a)});const r0=ol.getBoundingClientRect();ol.style.setProperty("--p",Math.max(0,Math.min(1,(y-r0.top)/r0.height)));if(a>=0&&a!==ol._a){ol._a=a;t=Date.now();go(a+1)}};addEventListener("scroll",f,{passive:true});f()})();"""
 GAL_JS = """(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".gal").forEach(g=>{const im=[...g.querySelectorAll(".gal-main img")],b=[...g.querySelectorAll(".gal-t button")],cap=g.querySelector(".gal-cap");let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;im[k].classList.remove("on");b[k].classList.remove("on");b[k].setAttribute("aria-pressed","false");k=n;im[k].classList.add("on");b[k].classList.add("on");b[k].setAttribute("aria-pressed","true");cap.textContent=b[k].dataset.c};b.forEach((x,i)=>{x.addEventListener("click",()=>{t=Date.now();go(i)});x.addEventListener("mouseenter",()=>{t=Date.now();go(i)})});if(!rm)setInterval(()=>{if(Date.now()-t>7000)go(k+1)},5000)})})();"""
@@ -515,7 +515,7 @@ def carta(t, c):
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
-<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script type="module" src="/js/richiesta-orizzonte.js?v=1"></script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
@@ -641,7 +641,7 @@ def uscita(t, c, slug, nxt):
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
 <script>{SHOW_JS}</script>
-<script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{'your-own-day' if d['kind'] == 'multi' else slug}", lang: "{t['lang']}" }});</script>
+<script type="module">import {{ mountRequest }} from "/js/richiesta-orizzonte.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
@@ -761,7 +761,7 @@ def barca(t, c):
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
 <script>{GAL_JS}</script>
-<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script type="module" src="/js/richiesta-orizzonte.js?v=1"></script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
@@ -802,7 +802,7 @@ def shell(t, c, b, body_cls, content, ph=True):
 {footer(t)}
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
-<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
+<script type="module" src="/js/richiesta-orizzonte.js?v=1"></script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>

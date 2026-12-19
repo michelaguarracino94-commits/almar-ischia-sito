@@ -286,7 +286,7 @@ h2 i,h1 i{font-weight:400}
 .req-form .rq-step input{border-bottom:1px solid rgba(var(--ink-rgb),.35)}
 .req-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 .req-form fieldset legend{width:100%;margin-bottom:12px}
-.req-form .rq-r,.req-form.rq .rq-c{display:flex;align-items:center;gap:10px;font:400 16px/1.4 var(--f-text);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.req-form .rq-r,.req-form.rq .rq-chk{display:flex;align-items:center;gap:10px;font:400 16px/1.4 var(--f-text);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
 .req-form input[type=radio],.req-form input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;margin:0}
 .req-form .rq-h{font-size:13px;color:var(--muted)}
 .req-form form>.btn{justify-self:stretch;text-align:center;cursor:pointer;margin-top:6px}
@@ -797,3 +797,4 @@ h1 em,h2 em,h3 em,.lbl-t em,.intro-t em,.lead em{color:rgba(var(--ink-rgb),.55)}
   .occ{grid-template-columns:1fr;gap:22px}
   .occ-h,.occ-p{grid-column:1}
 }
+.req-form .rq-note+.rq-note{border-top:0;padding-top:0;margin-top:-6px}

@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/orizzonte.css?v=18">
-<link rel="stylesheet" href="/css/orizzonte-terracotta.css?v=18">
+<link rel="stylesheet" href="/css/orizzonte.css?v=19">
+<link rel="stylesheet" href="/css/orizzonte-terracotta.css?v=19">
 </head>
 <body class="oz-barca oz-bt" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +54,8 @@
 <script>(()=>{const d=document.querySelector("details.menu");if(!d)return;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});const b=document.querySelector(".top"),h=document.querySelector(".hero");if(b&&h&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>b.classList.toggle("solid",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(h)})();</script>
 <script>(()=>{const q=document.querySelectorAll("[data-rv]");if(!q.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"});q.forEach(s=>{s.classList.add("rv");o.observe(s)});addEventListener("scroll",function f(){for(const s of q)if(!s.classList.contains("in")&&s.getBoundingClientRect().top<innerHeight){s.classList.add("in");o.unobserve(s)}},{passive:true})})();</script>
 <script>(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".gal").forEach(g=>{const im=[...g.querySelectorAll(".gal-main img")],b=[...g.querySelectorAll(".gal-t button")],cap=g.querySelector(".gal-cap");let k=0,t=0;const go=n=>{n=(n+im.length)%im.length;im[k].classList.remove("on");b[k].classList.remove("on");b[k].setAttribute("aria-pressed","false");k=n;im[k].classList.add("on");b[k].classList.add("on");b[k].setAttribute("aria-pressed","true");cap.textContent=b[k].dataset.c};b.forEach((x,i)=>{x.addEventListener("click",()=>{t=Date.now();go(i)});x.addEventListener("mouseenter",()=>{t=Date.now();go(i)})});if(!rm)setInterval(()=>{if(Date.now()-t>7000)go(k+1)},5000)})})();</script>
-<script type="module" src="/js/richiesta-anteprima.js?v=1"></script>
-<script>(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();</script>
+<script type="module" src="/js/richiesta-orizzonte.js?v=1"></script>
+<script>(()=>{const d=document.getElementById("rq-dlg");if(!d||!d.showModal)return;const o=e=>{e.preventDefault();d.showModal();document.body.classList.add("dlg-on")};document.querySelectorAll('a[href$="#richiesta"],.us-open').forEach(a=>a.addEventListener("click",o));if(location.hash==="#richiesta"){d.showModal();document.body.classList.add("dlg-on")}d.querySelector(".rq-x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>document.body.classList.remove("dlg-on"))})();</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
 </html>
