@@ -776,3 +776,24 @@ h1 em,h2 em,h3 em,.lbl-t em,.intro-t em,.lead em{color:rgba(var(--ink-rgb),.55)}
 .req-card .num,.card-c .num,.gal-dark .num,.pg-multi .num,.foot .num{color:var(--acc)}
 .us-route ol.js li{opacity:.66}
 .boat-g:focus-visible,.strip:focus-visible,.us-pics:focus-visible{outline:2px solid var(--acc-t);outline-offset:4px}
+/* Testi v3 (19/12/2026): la firma sotto il titolo, «A bordo, solo il meglio», «Ci pensiamo noi», «Una richiesta?» */
+.hero-sig{grid-column:1;font:400 clamp(18px,1.7vw,24px)/1.35 var(--f-title);opacity:.92;margin-top:-6px}
+.hero-txt .btn{grid-column:2;grid-row:2/4;align-self:end}
+.feat-txt .best{margin-top:20px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.feat-txt .best strong{color:var(--ink);font-weight:500}
+.occ{display:grid;grid-template-columns:repeat(12,1fr);gap:30px;padding-top:clamp(56px,6.5vw,96px);padding-bottom:clamp(56px,6.5vw,96px)}
+.occ-h{grid-column:1/6}
+.occ-h .k{margin:8px 0 18px}
+.occ-h h2{font:400 clamp(30px,3.2vw,46px)/1.12 var(--f-title)}
+.occ-p{grid-column:7/13;align-self:end}
+.occ-p p{font-size:16px;line-height:1.7}
+.occ-p p+p{margin-top:14px;color:var(--muted)}
+.occ-p .btn{margin-top:28px}
+.us-ask{margin-top:14px;font-size:15px;line-height:1.6}
+.us-ask strong{font-weight:500}
+@media (max-width:760px){
+  .hero-sig{margin-top:0}
+  .hero-txt .btn{grid-column:1;grid-row:auto}
+  .occ{grid-template-columns:1fr;gap:22px}
+  .occ-h,.occ-p{grid-column:1}
+}

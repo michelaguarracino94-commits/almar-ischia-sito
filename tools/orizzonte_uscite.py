@@ -5,7 +5,7 @@
 # I dati che mancano restano tra parentesi quadre.
 
 ORDER = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene",
-         "ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida", "your-own-day", "transfer"]
+         "ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida", "your-stay-at-sea", "your-own-day", "transfer"]
 
 FULL = ORDER[:6]
 
@@ -29,13 +29,13 @@ def lunch(slug, lang):
         return None
     if lang == "it":
         return [("Pranzo a bordo", (ANCHOR["it"].get(slug) or "Il pranzo servito alla boa, tutta la giornata in mare.") +
-                 " Sempre a base di pesce, con il pescato fresco del giorno; drink e vino inclusi, e una cantinetta di bordo per le richieste degli ospiti.",
+                 " Con il pescato fresco del giorno, o con un menù diverso se preferisci; drink e vino inclusi, e una cantinetta di bordo per le richieste degli ospiti.",
                  "a prezzo fisso"),
                 ("Sosta pranzo al ristorante", (ASHORE["it"].get(slug) or "Un tavolo a terra lungo il percorso.") +
                  " Il ristorante lo scegli tu, oppure te ne consigliamo uno noi e ti prenotiamo il tavolo.",
                  "il conto del ristorante è vostro")]
     return [("Lunch on board", (ANCHOR["en"].get(slug) or "Lunch served on board, moored offshore, the whole day on the water.") +
-             " Always fish, with the fresh catch of the day; drinks and wine included, and a small wine cellar on board for whatever guests ask for.",
+             " With the fresh catch of the day, or a different menu if you prefer; drinks and wine included, and a small wine cellar on board for whatever guests ask for.",
              "at a fixed price"),
             ("Lunch stop at a restaurant", (ASHORE["en"].get(slug) or "A table ashore on the route.") +
              " Choose your own restaurant, or let us suggest one and book the table for you.",
@@ -180,15 +180,31 @@ U = {
                 body=["The waiting time in Procida is part of the rate. Back when dinner is over, by 23:00; extra hours on request."],
                 route_k="", route=[], know=[], no="dinner, mooring fees in Procida",
                 extra=["Waiting time in Procida", "Blankets for the return"])),
+    "your-stay-at-sea": dict(
+        kind="multi", num=None, img=("e1247ae16a384710943d9860cce85467", "jpg"),
+        it=dict(name="Il tuo soggiorno in mare", tag="più giorni · su misura", time="giorno per giorno, su misura", price="[prezzo]",
+                btn="Richiedi il tuo soggiorno in mare",
+                lede="Per chi resta qualche giorno a Ischia e vuole vivere l’isola dal mare.",
+                body=["Ogni giorno un’uscita diversa: il giro dell’isola, Capri, un tramonto con cena a Procida. Il programma lo costruiamo con te, giorno per giorno, seguendo il vento e i tuoi impegni a terra.",
+                      "Ogni mattina ti veniamo a prendere al molo del tuo hotel o a Marina di Forio, con la stessa barca e le stesse persone. Che, dal secondo giorno, sanno già dove ti piace fare il bagno, a che ora pranzare e cosa tenere in fresco per te."],
+                route_k="", route=[], no="",
+                know=["Scegli tu quanti giorni, senza un minimo.", "Un prezzo più vantaggioso rispetto alle giornate singole.", "[Prezzo o sconto, se volete indicarlo]"]),
+        en=dict(name="Your stay at sea", tag="several days · made to measure", time="day by day, made to measure", price="[price]",
+                btn="Request your stay at sea",
+                lede="For guests staying a few days on Ischia who want to live the island from the sea.",
+                body=["A different outing every day: around the island, Capri, a sunset and dinner on Procida. We build the programme with you, day by day, around the wind and your plans ashore.",
+                      "Every morning we collect you at your hotel pier or in Marina di Forio, with the same boat and the same people. Who, by the second day, already know where you like to swim, when you like to have lunch and what to keep chilled for you."],
+                route_k="", route=[], no="",
+                know=["You choose how many days, no minimum.", "A better rate than booking single days.", "[Price or discount, if you want to show it]"])),
     "your-own-day": dict(
         kind="own", num=None, img=("1e09839c21c24aacb6ff6c811724af08", "jpg"),
         it=dict(name="La tua giornata", tag="su misura · feste, sorprese, shooting", time="su misura", price="su richiesta",
-                lede="Una giornata costruita intorno a te: un percorso diverso, una giornata più lunga, un tavolo nel ristorante che scegli tu, oppure qualcosa da festeggiare.",
+                lede="Tu ci dici come la immagini, noi ci occupiamo di ogni dettaglio: il percorso, gli orari, il pranzo, la festa.",
                 body=["<strong>Su richiesta:</strong> una festa o una sorpresa a bordo, per un compleanno o un anniversario; una torta preparata per l’occasione; uno shooting a bordo con un fotografo professionista; un pranzo speciale, anche sushi.",
                       "Raccontaci cosa hai in mente e costruiamo la giornata insieme. Mandaci la data o qualche data possibile, quanti siete e il tuo hotel, e cosa vorresti vedere, mangiare o festeggiare."],
                 route_k="", route=[], know=[], no=""),
         en=dict(name="Your own day", tag="made to measure · celebrations, surprises, photo shoots", time="made to measure", price="on request",
-                lede="A day built around you: a different route, a longer day, a table at the restaurant you choose, or something to celebrate.",
+                lede="You tell us how you picture it; we take care of every detail: the route, the timing, the lunch, the celebration.",
                 body=["<strong>On request:</strong> a celebration or a surprise on board, for a birthday or an anniversary; a cake made for the day; a photo shoot on board with a professional photographer; a special lunch, sushi included.",
                       "Tell us what you have in mind and we put the day together with you. Send us the date or a few dates, how many of you and your hotel, and what you’d like to see, eat or celebrate."],
                 route_k="", route=[], know=[], no="")),
@@ -210,7 +226,7 @@ U = {
 
 # Etichette comuni
 LB = {
-    "it": dict(full="Giornata intera", half="Mezza giornata", evening="Sera", own="Su misura", transfer="Transfer",
+    "it": dict(full="Giornata intera", half="Mezza giornata", evening="Sera", multi="Più giorni", own="Su misura", transfer="Transfer",
                back="La carta", next="La prossima", time="Orari", board="Imbarco", boardV="Marina di Forio o il pontile del tuo hotel",
                guests="A bordo", guestsV="Fino a 10 ospiti, un solo gruppo", price="Prezzo",
                priceN="la barca intera, IVA inclusa, in bassa stagione (aprile, maggio, ottobre, novembre)",
@@ -218,7 +234,7 @@ LB = {
                know_k="Da sapere", land="Lo sbarco si può sempre chiedere: il costo del porto è a parte.",
                rq_k="La richiesta", rq_h="Richiedi <i>questa giornata</i>", tr_h="Chiedi <i>il preventivo</i>",
                own_h="Raccontaci <i>la tua giornata</i>", crumb="Le giornate"),
-    "en": dict(full="Full day", half="Half day", evening="Evening", own="Made to measure", transfer="Transfers",
+    "en": dict(full="Full day", half="Half day", evening="Evening", multi="Several days", own="Made to measure", transfer="Transfers",
                back="The menu", next="Next", time="Hours", board="Boarding", boardV="Marina di Forio or your hotel’s jetty",
                guests="On board", guestsV="Up to 10 guests, one party", price="Price",
                priceN="the whole boat, VAT included, in low season (April, May, October, November)",
@@ -294,9 +310,11 @@ LUNCH_PH = PASTA
 # una foto d'atmosfera nella fila in alto, e due a metà pagina dove non c'è il pranzo
 TOP_MOOD = {"ischia-round-the-island": BLUE, "ischia-and-procida": SNACK, "capri": APE, "amalfi-and-positano": BLUE, "sorrento": SNACK,
             "ventotene": APE, "ischia-half-day": SNACK, "sant-angelo-and-ischia-ponte": APE, "the-sunset": GOLD, "dinner-in-procida": TOAST,
-            "your-own-day": BLUE, "transfer": None}
+            "your-own-day": BLUE, "your-stay-at-sea": SNACK, "transfer": None}
 MID_MOOD = {"ischia-half-day": (APE, BLUE), "sant-angelo-and-ischia-ponte": (SNACK, BLUE), "the-sunset": (TOAST, APE),
-            "dinner-in-procida": (GOLD, APE), "your-own-day": (PASTA, GOLD)}
+            "dinner-in-procida": (GOLD, APE), "your-own-day": (PASTA, GOLD), "your-stay-at-sea": (TOAST, BLUE)}
+LB["it"]["ask"] = "<strong>Una richiesta?</strong> Una torta, un brindisi, un ristorante in particolare, un’intolleranza da segnalare: dicci tutto, ci pensiamo noi."
+LB["en"]["ask"] = "<strong>Any requests?</strong> A cake, a toast, a particular restaurant, a dietary need: tell us everything, we’ll take care of it."
 LB["it"].update(close="Chiudi", open_rq="Richiedi ora", rq_note="Il modulo si apre qui sopra la pagina: scegli la data, quanti siete e come preferisci il pranzo.")
 LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many you are and how you’d like lunch.")
 
@@ -342,6 +360,7 @@ _new = {
     "dinner-in-procida": ["reti", "corricella"],
     "your-own-day": ["far_tram", "forio"],
     "transfer": ["miseno", "corricella"],
+    "your-stay-at-sea": ["far_mare", "corricella", "forio"],
 }
 for _s, _l in _new.items():
     GAL[_s] = [G[k] for k in _l] + [m for m in GAL.get(_s, []) if m not in [G[k] for k in _l]]

@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "17"
+CSS_V = "18"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -59,6 +59,7 @@ T = {
         rot=["Il Golfo di Napoli,", "Ischia,", "Capri,", "la Costiera,"], script="dal mare",
         video_label="Il golfo dalla barca e dall’alto: Ischia, Capri, Positano e la Costiera",
         intro="Un solo gruppo alla volta, fino a dieci ospiti, sul nostro Fratelli Aprea.",
+        sig="Il mare è tuo. Al resto pensiamo noi.",
         facts=[("Imbarco", "Da Marina di Forio o dal pontile del tuo hotel, in tutto il Golfo."),
                ("A bordo", "Skipper ed equipaggio di Ischia. Si parla italiano e inglese."),
                ("La richiesta", "Scegli la giornata e la data: ti rispondiamo noi per confermare.")],
@@ -77,13 +78,18 @@ T = {
         s2p="Punta Imperatore e il suo faro. Sorgeto, dove l’acqua termale sgorga in mare. Sant’Angelo, l’antico borgo di pescatori. I Maronti, la spiaggia più lunga dell’isola. Il Castello Aragonese sul suo isolotto. L’ordine cambia con il vento: prima il mare, poi il programma.",
         s2meta="09:00–16:00 · quattro bagni", s2link="Richiedi questa giornata", s2alt="Sant’Angelo, Ischia",
         s3="Il pranzo", s3h="Il pranzo, <i>scegli tu</i>",
-        s3lead="A bordo, alla boa: sempre pesce, con il pescato fresco del giorno. Oppure a terra, al tavolo che scegli tu, o che ti suggeriamo noi.",
+        s3lead="A bordo, alla boa, con il pescato del giorno, o con un menù diverso se preferisci. Oppure a terra: dicci cosa ti va e ti riserviamo il tavolo giusto, nel posto giusto.",
+        s3best="<strong>A bordo, solo il meglio.</strong> Il Prosecco per brindare, i vini e gli stuzzichini del territorio, scelti uno per uno da produttori che conosciamo, tra Ischia e la Campania. E se c’è un vino che ami, o qualcosa che vorresti trovare a bordo al tuo arrivo, diccelo prima: faremo il possibile perché ti aspetti già in fresco.",
         s3meta="A bordo o a terra: i dettagli in ogni uscita", s3alt="Il pranzo a bordo",
         s4="La barca", s4h="Fratelli Aprea, <i>Sorrento 36</i>",
-        s4p="Fino a 10 ospiti, un solo gruppo alla volta. Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette. Sopra, il tendalino sul pozzetto, il prendisole a prua e la plancetta bagno con la scaletta a poppa.",
+        s4p="Un solo gruppo a bordo, il tuo: fino a dieci ospiti, con il nostro skipper. Sottocoperta una cabina con letto matrimoniale, la cucina e la dinette. Sopra, il tendalino sul pozzetto, il prendisole a prua e la plancetta bagno con la scaletta a poppa.",
         s4link="La barca",
         boat_alt=["Il prendisole a prua e il tendalino", "Il tricolore a poppa e la scia", "La prua verso la costa",
                   "La fiancata con la scritta Fratelli Aprea", "Il camminamento laterale"],
+        occ_h="Un compleanno, una proposta, <i>una sorpresa.</i>",
+        occ_p=["Raccontaci l’occasione e la prepariamo con te, nei dettagli: la torta, i fiori, un brindisi al tramonto, il fotografo a bordo, il tavolo al ristorante. Fiori e fotografo sono extra: te li indichiamo nella proposta, prima di confermare.",
+               "E se c’è un’allergia, un’intolleranza o un bambino piccolo, diccelo prima: a bordo abbiamo i giubbotti di salvataggio anche per i più piccoli, e la giornata la organizziamo intorno a voi."],
+        occ_btn="Raccontaci la tua occasione", occ_href="esperienza-your-own-day.html", occ_k="Ci pensiamo noi",
         lbl_k="Da Marina di Forio", lbl_p="Ischia e il Golfo visti dal mare, con chi ci vive.",
         s5="Domande", s5h="Prima di <i>chiedere</i>",
         faq=[("Cibo e bevande sono compresi?",
@@ -116,6 +122,7 @@ T = {
         rot=["The Gulf of Naples,", "Ischia,", "Capri,", "the Amalfi Coast,"], script="from the sea",
         video_label="The gulf from the boat and from above: Ischia, Capri, Positano and the Amalfi Coast",
         intro="One party at a time, up to ten guests, on our Fratelli Aprea.",
+        sig="The sea is yours. We take care of the rest.",
         facts=[("Boarding", "From Marina di Forio or your hotel’s jetty, anywhere in the Gulf."),
                ("On board", "Skipper and crew from Ischia. We speak Italian and English."),
                ("Your request", "Choose the day and the date: we reply to confirm.")],
@@ -134,13 +141,18 @@ T = {
         s2p="Punta Imperatore and its lighthouse. Sorgeto, where hot springs run into the sea. Sant’Angelo, the old fishing village. The Maronti, the island’s longest beach. The Castello Aragonese on its islet. The order changes with the wind: sea first, plan second.",
         s2meta="09:00–16:00 · four swims", s2link="Request this day", s2alt="Sant’Angelo, Ischia",
         s3="Lunch", s3h="Lunch, <i>your way</i>",
-        s3lead="On board, moored offshore: always fish, with the fresh catch of the day. Or ashore, at the table you choose, or one we suggest.",
+        s3lead="On board, at the buoy, with the catch of the day, or a different menu if you prefer. Or ashore: tell us what you’re in the mood for and we’ll reserve the right table, in the right place.",
+        s3best="<strong>On board, only the best.</strong> Prosecco for the toast, local wines and nibbles, each one chosen from producers we know, on Ischia and across Campania. And if there’s a wine you love, or something you’d like waiting for you when you step aboard, let us know beforehand: we’ll do our best to have it chilled and ready.",
         s3meta="On board or ashore: the details are on each outing", s3alt="Lunch on board",
         s4="The boat", s4h="Fratelli Aprea, <i>Sorrento 36</i>",
-        s4p="Up to 10 guests, one party at a time. Below deck, a cabin with a double berth, the galley and the dinette. Above, the canopy over the cockpit, the sun pad on the bow and the bathing platform with its ladder at the stern.",
+        s4p="One party on board, yours: up to ten guests, with our skipper. Below deck, a cabin with a double berth, the galley and the dinette. Above, the canopy over the cockpit, the sun pad on the bow and the bathing platform with its ladder at the stern.",
         s4link="The boat",
         boat_alt=["The sun pad on the bow and the canopy", "The tricolour at the stern and the wake", "The bow towards the coast",
                   "The hull with the Fratelli Aprea lettering", "The side deck"],
+        occ_h="A birthday, a proposal, <i>a surprise.</i>",
+        occ_p=["Tell us about the occasion and we’ll plan it with you, down to the details: the cake, the flowers, a toast at sunset, a photographer on board, the table ashore. Flowers and photographer are extras: we’ll include them in your proposal, before you confirm.",
+               "And if someone has an allergy, a dietary need or you’re travelling with a little one, let us know beforehand: we have life jackets for the youngest on board too, and we’ll shape the day around you."],
+        occ_btn="Tell us about your occasion", occ_href="experience-your-own-day.html", occ_k="We take care of it",
         lbl_k="From Marina di Forio", lbl_p="Ischia and the Gulf from the sea, with people who live here.",
         s5="Questions", s5h="Before <i>you ask</i>",
         faq=[("Are food and drinks included?",
@@ -256,6 +268,7 @@ def page(t):
 <div class="hero-txt">
 <p class="k">{t['kicker']}</p>
 <h1 aria-label="{t['rot'][0]} {t['script']}"><span class="rot" aria-hidden="true">{rot}</span> <i aria-hidden="true">{t['script']}</i></h1>
+<p class="hero-sig">{t['sig']}</p>
 <a class="btn btn-light" href="{L(t['req_href'])}">{t['req_day']}</a>
 </div>
 </section>
@@ -269,6 +282,7 @@ def page(t):
 <div class="feat-txt">
 <p class="num">02</p><p class="k">{t['s3']}</p><h2>{t['s3h']}</h2>
 <p class="lead">{t['s3lead']}</p>
+<p class="best">{t['s3best']}</p>
 <p class="meta">{t['s3meta']}</p>
 </div>
 </section>
@@ -280,6 +294,10 @@ def page(t):
 <section class="lbl" aria-label="Local, by local">
 <div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{lbl}</div></div>
 <div class="lbl-in"><p class="lbl-t">Local, <i>by local</i></p><p class="lbl-p">{t['lbl_p']}</p></div>
+</section>
+<section class="occ wrap" aria-labelledby="occ-h">
+<div class="occ-h"><p class="num">04</p><p class="k">{t['occ_k']}</p><h2 id="occ-h">{t['occ_h']}</h2></div>
+<div class="occ-p">{"".join('<p>%s</p>' % p for p in t['occ_p'])}<a class="btn btn-dark" href="{L(t['occ_href'])}">{t['occ_btn']}</a></div>
 </section>
 <footer class="foot">
 {logo(tag="div", cls="logo logo-big")}
@@ -317,8 +335,8 @@ C = {
         title="Le giornate in mare · Almar Ischia",
         desc="Tutte le giornate in barca private da Marina di Forio, con orari, percorsi e prezzi da bassa stagione.",
         k="Le giornate", h1="La carta <i>del mare</i>",
-        intro="Giornate private sul nostro Fratelli Aprea, un solo gruppo a bordo, fino a dieci ospiti.",
-        jump=[("#full", "Giornate intere"), ("#half", "Mezze giornate e sera"), ("#pair", "Il pranzo"), ("#extra", "Transfer e fuori carta"), ("#richiesta", "Richiedi")],
+        intro="Le giornate che amiamo di più, sul nostro Fratelli Aprea, solo per te e i tuoi ospiti, fino a dieci. Considerale un punto di partenza: ognuna si adatta a te, ai tuoi orari, ai tuoi gusti, a chi viene con te.",
+        jump=[("#full", "Giornate intere"), ("#half", "Mezze giornate e sera"), ("#multi", "Più giorni"), ("#pair", "Il pranzo"), ("#extra", "Transfer e fuori carta"), ("#richiesta", "Richiedi")],
         full="Giornate intere", half="Mezze giornate <i>e sera</i>",
         rows_full=[("Ischia, il giro dell’isola", "Punta Imperatore · Sorgeto · Sant’Angelo · i Maronti · il Castello Aragonese", "09:00–16:00 · quattro bagni", "da € 1.500"),
                    ("Ischia e Procida", "la costa di Ischia, poi Procida e i suoi porticcioli visti dal mare", "due isole", "da € 1.700"),
@@ -330,6 +348,8 @@ C = {
                    ("Sant’Angelo e Ischia Ponte", "i mesi tranquilli: il giro dell’isola, un’ora a terra in ciascuno", "aprile, maggio, ottobre, novembre", "[prezzo]"),
                    ("Il tramonto", "una caletta tutta per noi mentre il sole scende dietro Punta Imperatore", "18:30–21:30", "da € 400"),
                    ("Cena a Procida", "alla Corricella all’imbrunire; restiamo alla boa mentre ceni", "dalle 18:30", "da € 500")],
+        multi="Più giorni",
+        rows_multi=[("Il tuo soggiorno in mare", "quanti giorni vuoi della tua vacanza, ogni giorno un mare diverso, scelto insieme a te", "più giorni", "[prezzo]")],
         prices="Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, un solo gruppo alla volta, fino a 10 persone. Lo sbarco si può sempre chiedere: il costo del porto è a parte.",
         pair_k="Con le giornate intere", pair_h="Il pranzo, <i>scegli tu</i>",
         pair=[("Pranzo a bordo, alla boa", "a prezzo fisso"),
@@ -338,14 +358,14 @@ C = {
         tr_p="privati, nei due sensi, bagagli a bordo · giorno e notte · preventivo su richiesta",
         tr_link="Chiedi un preventivo", tr_href="esperienza-transfer.html",
         own_h="Fuori carta", own_route="La tua giornata",
-        own_p="un percorso diverso, una giornata più lunga, qualcosa da festeggiare · su richiesta",
+        own_p="un percorso solo tuo, una giornata più lunga, una festa da preparare, un’esigenza particolare: chiedi, ci pensiamo noi",
         own_link="Richiedi una giornata", own_href="esperienza-your-own-day.html",
         al_k="Sempre a bordo", al_h="Compreso <i>nel prezzo</i>", al_p="In ogni uscita.",
         al=["Skipper ed equipaggio", "Carburante e ormeggi", "Teli mare per ogni ospite", "Acqua, bibite e ghiaccio",
-            "Un aperitivo", "Attrezzatura da snorkeling", "Assicurazione e diritti portuali"],
+            "Prosecco, vini e stuzzichini del territorio, da produttori che conosciamo", "Il tuo vino preferito a bordo, su richiesta: l’eventuale supplemento te lo indichiamo prima", "Attrezzatura da snorkeling", "Assicurazione e diritti portuali"],
         al_n="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo. Il pranzo lo scegli tu: a bordo, a prezzo fisso, o in un ristorante lungo il percorso.",
         rq_k="La richiesta", rq_h="Richiedi <i>la tua giornata</i>",
-        rq_p="Scegli l’uscita della carta o scrivici cosa hai in mente, con la data e quanti siete. Ti rispondiamo noi per confermare.",
+        rq_p="Scegli una giornata della carta, oppure raccontaci la tua. Ci bastano la data, quanti siete e cosa vi farebbe piacere: se c’è qualcosa da festeggiare, un’allergia, un bambino piccolo a bordo. Ti rispondiamo noi, con una proposta su misura e la conferma.",
         rq_steps=[("La richiesta", "Scegli l’uscita, la data e quanti siete."), ("La risposta", "Ti scriviamo per confermare disponibilità e dettagli."),
                   ("La conferma", "Un acconto del 30% conferma la giornata, il saldo è 24 ore prima.")],
         view="Vedi la giornata",
@@ -355,8 +375,8 @@ C = {
         title="Days at sea · Almar Ischia",
         desc="All the private boat days from Marina di Forio, with times, routes and low-season prices.",
         k="Days at sea", h1="The sea <i>menu</i>",
-        intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
-        jump=[("#full", "Full days"), ("#half", "Half days and evenings"), ("#pair", "Lunch"), ("#extra", "Transfers and off the menu"), ("#richiesta", "Request")],
+        intro="The days we love most, on our Fratelli Aprea, just for you and your guests, up to ten. Think of them as a starting point: each one adapts to you, your timing, your tastes, the people with you.",
+        jump=[("#full", "Full days"), ("#half", "Half days and evenings"), ("#multi", "Several days"), ("#pair", "Lunch"), ("#extra", "Transfers and off the menu"), ("#richiesta", "Request")],
         full="Full days", half="Half days <i>and evenings</i>",
         rows_full=[("Ischia, round the island", "Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese", "09:00–16:00 · four swims", "from € 1,500"),
                    ("Ischia and Procida", "the coast of Ischia, then Procida and its little harbours seen from the water", "two islands", "from € 1,700"),
@@ -368,6 +388,8 @@ C = {
                    ("Sant’Angelo and Ischia Ponte", "the quiet months: round the island, an hour ashore at each", "April, May, October, November", "[price]"),
                    ("The sunset", "a cove to ourselves while the sun goes down behind Punta Imperatore", "18:30–21:30", "from € 400"),
                    ("Dinner in Procida", "into the Corricella at dusk; we wait offshore while you dine", "from 18:30", "from € 500")],
+        multi="Several days",
+        rows_multi=[("Your stay at sea", "as many days of your holiday as you like, a different sea each day, chosen with you", "several days", "[price]")],
         prices="Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, one group at a time, up to 10 people. You can always ask to go ashore: the harbour fee is extra.",
         pair_k="With a full day", pair_h="Lunch, <i>your way</i>",
         pair=[("Lunch on board, moored offshore", "at a fixed price"),
@@ -376,14 +398,14 @@ C = {
         tr_p="private, both ways, luggage on board · day and night · quoted on request",
         tr_link="Ask for a quote", tr_href="experience-transfer.html",
         own_h="Off the menu", own_route="Your own day",
-        own_p="a different route, a longer day, something to celebrate · on request",
+        own_p="a route of your own, a longer day, a celebration to prepare, a particular need: just ask, we’ll take care of it",
         own_link="Plan your own day", own_href="experience-your-own-day.html",
         al_k="Always on board", al_h="Included <i>in the price</i>", al_p="On every outing.",
         al=["Skipper and crew", "Fuel and moorings", "Beach towels for every guest", "Water, soft drinks and ice",
-            "An aperitivo", "Snorkelling gear", "Insurance and harbour dues"],
+            "Prosecco, local wines and nibbles from producers we know", "Your favourite wine on board, on request: any supplement is shown to you beforehand", "Snorkelling gear", "Insurance and harbour dues"],
         al_n="Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf. Lunch is your choice: on board, at a fixed price, or at a restaurant on the route.",
         rq_k="Your request", rq_h="Request <i>your day</i>",
-        rq_p="Pick an outing from the menu or tell us what you have in mind, with the date and how many you are. We reply to confirm.",
+        rq_p="Pick a day from the menu, or tell us about yours. All we need is the date, how many you are and what you’d enjoy: something to celebrate, an allergy, a little one on board. We’ll reply with a tailored proposal and the confirmation.",
         rq_steps=[("The request", "Choose the outing, the date and how many you are."), ("The reply", "We write back to confirm availability and details."),
                   ("The confirmation", "A 30% deposit confirms the day, the balance is due 24 hours before.")],
         view="See the day",
@@ -464,6 +486,10 @@ def carta(t, c):
 <ol class="cr">{rows(c['rows_half'], SLUGS_HALF, 7)}</ol>
 <p class="cr-note">{c['prices']}</p>
 </section>
+<section class="carta wrap" id="multi">
+<header class="sh"><p class="num">03</p><h2>{c['multi']}</h2></header>
+<ol class="cr">{rows(c['rows_multi'], ["your-stay-at-sea"], 11)}</ol>
+</section>
 <section class="extra" id="extra">
 <div class="wrap extra-in">
 <div><p class="k">{c['tr_h']}</p><h2>{c['tr_route']}</h2><p>{c['tr_p']}</p><a class="lnk" href="{L(c['tr_href'])}">{c['tr_link']}</a></div>
@@ -476,7 +502,7 @@ def carta(t, c):
 </section>
 <section class="req req-card wrap" id="richiesta">
 <div class="req-side">
-<p class="num">03</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
+<p class="num">04</p><p class="k">{c['rq_k']}</p><h2>{c['rq_h']}</h2>
 <p class="lead">{c['rq_p']}</p>
 </div>
 <div class="req-r"><ol class="req-steps">{steps}</ol><button type="button" class="btn btn-dark us-open">{US.LB[t['lang']]['open_rq']}</button></div>
@@ -531,10 +557,10 @@ def uscita(t, c, slug, nxt):
         route = '<div class="us-route"><p class="k">%s</p><ol>%s</ol></div>' % (
             x["route_k"], "".join("<li><span>%s</span></li>" % r for r in x["route"]))
     facts = ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["time"], x["time"]) +
-             ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["board"], lb["boardV"]) if d["kind"] != "own" else "") +
+             ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["board"], lb["boardV"]) if d["kind"] not in ("own", "multi") else "") +
              "<div><dt>%s</dt><dd>%s</dd></div>" % (lb["guests"], lb["guestsV"]) +
              '<div class="us-price"><dt>%s</dt><dd>%s%s</dd></div>' % (
-                 lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer") else ""))
+                 lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer", "multi") else ""))
     lg = 1 if t["lang"] == "it" else 2
     def fig(mid, w, h, cls, sizes):
         e = US.PH[mid]
@@ -548,15 +574,17 @@ def uscita(t, c, slug, nxt):
             fig(b, min(US.NATIVE[b], 1000), round(min(US.NATIVE[b], 1000) * 5 / 4), "m2", "(max-width:760px) 100vw, 35vw"))
     # 18/12/2026: pagina corta, come la scheda di una camera d'albergo: tutto il resto in tre colonne
     cols = []
-    if d["kind"] not in ("own", "transfer"):
+    if d["kind"] not in ("own", "transfer", "multi"):
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
-        cols.append('<div class="card card-a" data-rv><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p></div>'
-                    % (lb["incl_h"], "".join("<li>%s</li>" % a_ for a_ in al), lb["no"], x["no"]))
+        cols.append('<div class="card card-a" data-rv><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p><p class="us-ask">%s</p></div>'
+                    % (lb["incl_h"], "".join("<li>%s</li>" % a_ for a_ in al), lb["no"], x["no"], lb["ask"]))
     ln = US.lunch(slug, t["lang"])
     if ln:
         cols.append('<div class="card card-b" data-rv><h2>%s</h2>%s</div>' % (lb["lunch_h"], "".join(
             '<div class="us-o"><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></div>' % o for o in ln)))
     know = list(x["know"]) + ([lb["land"]] if d["kind"] not in ("own", "transfer") else [])
+    if d["kind"] == "multi":
+        know.append(lb["ask"])
     if know:
         cols.append('<div class="card card-c" data-rv><h2>%s</h2><ul class="us-l">%s</ul></div>' % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
     sec = '<section class="us-info us-cards wrap us-c%d">%s</section>' % (len(cols), "".join(cols)) if cols else ""
@@ -600,7 +628,7 @@ def uscita(t, c, slug, nxt):
 {body}
 {route}
 </div>
-<aside class="us-facts"><div class="us-show" aria-hidden="true">{show}</div><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></aside>
+<aside class="us-facts"><div class="us-show" aria-hidden="true">{show}</div><dl>{facts}</dl><a class="btn btn-dark" href="#richiesta">{x.get('btn', t['req'])}</a></aside>
 </section>
 {gal}
 {sec}
@@ -613,7 +641,7 @@ def uscita(t, c, slug, nxt):
 <script>{NAV_JS}</script>
 <script>{REVEAL_JS}</script>
 <script>{SHOW_JS}</script>
-<script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{slug}", lang: "{t['lang']}" }});</script>
+<script type="module">import {{ mountRequest }} from "/js/richiesta-anteprima.js?v=1";mountRequest(document.getElementById("rq"), {{ slug: "{'your-own-day' if d['kind'] == 'multi' else slug}", lang: "{t['lang']}" }});</script>
 <script>{DLG_JS}</script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
@@ -637,7 +665,7 @@ BT = {
     "it": dict(file="flotta.html", other="fleet.html", title="La barca · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: la barca di Almar, fino a dieci ospiti, con lo skipper a bordo.",
                k="La barca", h1="Fratelli Aprea, <i>Sorrento 36</i>",
-               intro="Costruita dal cantiere Fratelli Aprea a Sorrento, sempre in mare con il nostro skipper a bordo. Un solo gruppo alla volta, fino a dieci ospiti.",
+               intro="Un Fratelli Aprea costruito a Sorrento, tenuto con cura e sempre con il nostro skipper a bordo. Per un giorno è la tua barca: un solo gruppo, fino a dieci ospiti.",
                hero_alt="Fratelli Aprea, Sorrento 36",
                lede="Un gozzo sorrentino fatto per stare in mare tutto il giorno: l’ombra del tendalino sul pozzetto, il prendisole a prua e la plancetta per scendere in acqua direttamente da poppa.",
                spec=[("Modello", "Fratelli Aprea Sorrento 36"), ("Lunghezza", "10,9 m (36 piedi)"), ("Ospiti", "Fino a 10, un solo gruppo"),
@@ -651,7 +679,7 @@ BT = {
     "en": dict(file="fleet.html", other="flotta.html", title="The boat · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
                k="The boat", h1="Fratelli Aprea, <i>Sorrento 36</i>",
-               intro="Built by the Fratelli Aprea yard in Sorrento and always out with our skipper on board. One party at a time, up to ten guests.",
+               intro="A Fratelli Aprea built in Sorrento, kept with care and always with our skipper on board. For a day it is your boat: one party, up to ten guests.",
                hero_alt="Fratelli Aprea, Sorrento 36",
                lede="A Sorrento gozzo built for whole days at sea: shade under the canopy in the cockpit, the sun pad at the bow, and the bathing platform to slip into the water straight from the stern.",
                spec=[("Model", "Fratelli Aprea Sorrento 36"), ("Length", "10.9 m (36 ft)"), ("Guests", "Up to 10, one party at a time"),
@@ -813,10 +841,11 @@ def chi_siamo(t, c):
 
 def partner(t, c):
     b = PG.PARTNER[t["lang"]]
+    L = link
     steps = "".join('<div><p class="num">%s</p><h3>%s</h3><p>%s</p></div>' % (n, a, d) for n, (a, d) in zip(("I", "II", "III"), b["steps"]))
     desk = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["desk"])
     content = f"""<section class="pg-steps wrap"><h2>{b['steps_h']}</h2><div class="pg-3">{steps}</div></section>
-<section class="extra pg-multi"><div class="wrap"><h2>{b['multi_h']}</h2><p class="lead">{b['multi']}</p><p>{b['multi2']}</p></div></section>
+<section class="extra pg-multi"><div class="wrap"><h2>{b['multi_h']}</h2><p class="lead">{b['multi']}</p><p>{b['multi2']}</p><a class="lnk" href="{L(b['multi_href'])}">{b['multi_link']}</a></div></section>
 <section class="pg-desk wrap"><h2>{b['desk_h']}</h2><dl class="pg-dl">{desk}</dl></section>"""
     return shell(t, c, b, "oz-pg", content)
 
