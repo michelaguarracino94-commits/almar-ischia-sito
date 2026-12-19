@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "15"
+CSS_V = "16"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -245,7 +245,7 @@ def page(t):
 <body class="oz-home">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top">
-<details class="menu"><summary><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
+<details class="menu"><summary aria-label="{t['menu']}"><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
 {logo(href=t['file'], label=t['home'])}
 <nav class="top-r" aria-label="Principale">{"".join('<a class="hide-m" href="%s">%s</a>' % (L(f), n) for n, f in t['nav'][:3])}<a href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="{L(t['req_href'])}"><span class="rq-c" aria-hidden="true">→</span><span class="rq-s">{t['req']}</span><span class="rq-l">{t['req_day']}</span></a></nav>
 </header>
@@ -274,12 +274,12 @@ def page(t):
 </section>
 <section class="boat boat-row wrap">
 <header class="sh sh-split"><div><p class="num">03</p><p class="k">{t['s4']}</p><h2>{t['s4h']}</h2></div><div><p>{t['s4p']}</p><a class="lnk" href="{L(t['nav'][1][1])}">{t['s4link']}</a></div></header>
-<div class="boat-g">{boat}</div>
+<div class="boat-g" tabindex="0" role="region" aria-label="{t['s4link']}">{boat}</div>
 </section>
 </main>
 <section class="lbl" aria-label="Local, by local">
 <div class="lbl-ph" aria-hidden="true"><div class="lbl-row">{lbl}</div></div>
-<div class="lbl-in"><p class="k">{t['lbl_k']}</p><p class="lbl-t">Local, <i>by local</i></p><p class="lbl-p">{t['lbl_p']}</p><a class="btn btn-light" href="{L(t['req_href'])}">{t['req_day']}</a></div>
+<div class="lbl-in"><p class="lbl-t">Local, <i>by local</i></p><p class="lbl-p">{t['lbl_p']}</p></div>
 </section>
 <footer class="foot">
 {logo(tag="div", cls="logo logo-big")}
@@ -397,7 +397,7 @@ def top_bar(t, file, other):
     nav = "".join('<a href="%s"%s>%s</a>' % (L(f), ' aria-current="page"' if f == file else "", n) for n, f in t["nav"])
     right = "".join('<a class="hide-m" href="%s"%s>%s</a>' % (L(f), ' aria-current="page"' if f == file else "", n) for n, f in t["nav"][:3])
     return f"""<header class="top solid">
-<details class="menu"><summary><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
+<details class="menu"><summary aria-label="{t['menu']}"><span class="burger" aria-hidden="true"></span><span>{t['menu']}</span></summary><nav aria-label="Menu">{nav}</nav></details>
 {logo(href=t['file'], label=t['home'])}
 <nav class="top-r" aria-label="Principale">{right}<a href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_label']}</a><a class="top-req" href="#richiesta"><span class="rq-c" aria-hidden="true">→</span><span class="rq-s">{t['req']}</span><span class="rq-l">{t['req_day']}</span></a></nav>
 </header>"""
@@ -454,7 +454,7 @@ def carta(t, c):
 <p class="ph-intro">{c['intro']}</p>
 <nav class="ph-jump" aria-label="{c['k']}">{jump}</nav>
 </section>
-<div class="strip wrap">{strip}</div>
+<div class="strip wrap" tabindex="0" role="region" aria-label="{c['k']}">{strip}</div>
 <section class="carta wrap" id="full">
 <header class="sh"><p class="num">01</p><h2>{c['full']}</h2></header>
 <ol class="cr">{rows(c['rows_full'], SLUGS_FULL, 1)}</ol>
@@ -593,7 +593,7 @@ def uscita(t, c, slug, nxt):
 <h1>{x['name']}</h1>
 <p class="us-tag">{x['tag']}</p>
 </section>
-<div class="us-pics wrap">{pic}</div>
+<div class="us-pics wrap" tabindex="0" role="region" aria-label="{x['name']}">{pic}</div>
 <section class="us-body wrap">
 <div class="us-text">
 <p class="lead">{x['lede']}</p>
@@ -646,7 +646,7 @@ BT = {
                      ("Sottocoperta", "Cabina con letto matrimoniale, cucina con piano cottura, lavello e frigo, dinette")],
                deck="In <i>coperta</i>", below="<i>Sotto</i>coperta", deck_k="Il giorno", below_k="Al riparo",
                rq_p="Scegli la giornata e la data: ti rispondiamo noi per confermare.",
-               nums=[("10,9 m", "di lunghezza, 36 piedi"), ("10", "ospiti al massimo"), ("1", "gruppo alla volta"), ("IT · EN", "le lingue a bordo")],
+               line=["10,9 m, 36 piedi", "fino a 10 ospiti", "un solo gruppo alla volta", "a bordo si parla italiano e inglese"],
                skip=("Lunghezza", "Ospiti", "A bordo si parla")),
     "en": dict(file="fleet.html", other="flotta.html", title="The boat · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
@@ -660,7 +660,7 @@ BT = {
                      ("Below deck", "Cabin with a double berth, galley with hob, sink and fridge, dinette")],
                deck="On <i>deck</i>", below="<i>Below</i> deck", deck_k="By day", below_k="In the shade",
                rq_p="Choose the day and the date: we write back to confirm.",
-               nums=[("10.9 m", "long, 36 feet"), ("10", "guests at most"), ("1", "party at a time"), ("IT · EN", "spoken on board")],
+               line=["10.9 m, 36 feet", "up to 10 guests", "one party at a time", "Italian and English spoken on board"],
                skip=("Length", "Guests", "Spoken on board")),
 }
 
@@ -674,9 +674,14 @@ def gallery(items, lang, dark=False, title="", k=""):
                  % ("on" if i == 0 else "", x[lg], "true" if i == 0 else "false",
                     img(x[0], 400, 300, alt="", sizes="160px"), x[lg]) for i, x in enumerate(items))
     return f"""<section class="gal{' gal-dark' if dark else ''}"><div class="gal-in wrap">
-<div class="gal-txt"><p class="k">{k}</p><h2>{title}</h2><ul class="gal-t">{th}</ul></div>
+<div class="gal-txt">{'<p class="k">%s</p>' % k if k else ''}<h2>{title}</h2><ul class="gal-t">{th}</ul></div>
 <figure class="gal-main" data-rv><div class="gal-f">{main}</div><figcaption class="gal-cap">{items[0][lg]}</figcaption></figure>
 </div></section>"""
+
+
+def facts_line(items):
+    """Una sola riga di dati (19/12: i quattro riquadri con i numeri sapevano di modello già pronto)."""
+    return '<p class="facts-line wrap">%s</p>' % "<span>·</span>".join(items)
 
 
 def nums(items):
@@ -710,15 +715,15 @@ def barca(t, c):
 <main id="main">
 <section class="cover">
 <div class="cover-ph">{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="100vw")}</div>
-<div class="cover-t wrap"><p class="k">{b['k']}</p><h1>{b['h1']}</h1></div>
+<div class="cover-t wrap"><h1>{b['h1']}</h1></div>
 </section>
-{nums(b['nums'])}
+{facts_line(b['line'])}
 <section class="bt-intro wrap">
 <div><p class="ph-intro">{b['intro']}</p><p class="lead-s">{b['lede']}</p></div>
 <div class="card card-b" data-rv><dl class="spec">{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
 </section>
-{gallery(BT_DECK, t['lang'], title=b['deck'], k=b['deck_k'])}
-{gallery(BT_BELOW, t['lang'], dark=True, title=b['below'], k=b['below_k'])}
+{gallery(BT_DECK, t['lang'], title=b['deck'])}
+{gallery(BT_BELOW, t['lang'], dark=True, title=b['below'])}
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" data-richiesta></div>
@@ -794,14 +799,13 @@ def chi_siamo(t, c):
     facts = "".join('<div class="card %s" data-rv><p class="k">%s</p><p class="cs-v">%s</p></div>' % (cl, *x) for cl, x in zip(("card-a", "card-b"), b["facts"]))
     content = f"""<section class="cover cover-cs">
 <div class="cover-ph">{img("1d846e54e7764a609853ecbffb07f698", 2000, 1125, alt=b['alt_top'], lazy=False, sizes="100vw")}</div>
-<div class="cover-t wrap"><p class="k">{b['k']}</p><h1>{b['h1']}</h1><p class="cover-p">{b['intro']}</p></div>
+<div class="cover-t wrap"><h1>{b['h1']}</h1><p class="cover-p">{b['intro']}</p></div>
 </section>
 <section class="cs-forio wrap">
 <div class="cs-txt"><h2>{b['h2']}</h2><p class="lead-s">{b['p']}</p><p class="pg-note">{b['story']}</p></div>
 <div class="cs-ph"><figure class="f1" data-rv>{img("d0f8b6abff0946f68d93afd683730c27", 1000, 1250, alt=b['alt'], sizes="(max-width:900px) 60vw, 26vw")}</figure>
 <figure class="f2" data-rv>{img("92149af3d7b540d2913f3ef0f10f7b6d", 900, 900, alt=b['alt2'], sizes="(max-width:900px) 50vw, 20vw")}</figure></div>
 </section>
-{nums(b['nums'])}
 <section class="cs-crew"><div class="wrap"><h2>{b['crew_h']}</h2><ul>{crew}</ul></div></section>
 <section class="cs-facts wrap">{facts}</section>"""
     return shell(t, c, b, "oz-pg oz-cs", content, ph=False)

@@ -745,3 +745,14 @@ body.dlg-on{overflow:hidden}
 i,em{font-style:normal}
 h1 em,h2 em,h3 em,.lbl-t em,.intro-t em,.lead em{color:rgba(19,35,58,.55)}
 .card-c h2 em,.card-c h3 em,.gal-dark em,.cover em,.hero em,.req-card em,.cs-crew em{color:rgba(246,246,244,.7)}
+
+/* 19/12/2026, revisione «anti-AI»: una riga di dati al posto dei riquadri con i numeri */
+.facts-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding-top:clamp(22px,2.4vw,34px);padding-bottom:clamp(6px,1vw,12px);font:400 clamp(18px,1.5vw,22px)/1.4 var(--f-title);color:var(--ink);border-bottom:1px solid var(--line)}
+.facts-line span{color:var(--acc)}
+
+/* 19/12/2026, controllo di accessibilità: l'ottone dei numeri piccoli su fondo chiaro diventa più scuro per leggersi (contrasto 5:1) */
+:root{--acc-t:#83632F}
+.num,.cr-n{color:var(--acc-t)}
+.req-card .num,.card-c .num,.gal-dark .num,.pg-multi .num,.foot .num{color:var(--acc)}
+.us-route ol.js li{opacity:.66}
+.boat-g:focus-visible,.strip:focus-visible,.us-pics:focus-visible{outline:2px solid var(--acc-t);outline-offset:4px}
