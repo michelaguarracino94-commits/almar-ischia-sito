@@ -841,6 +841,29 @@ def main():
         for fn, data in ((domande, PG.FAQ), (chi_siamo, PG.ABOUT), (partner, PG.PARTNER)):
             h = fn(t, c)
             open(os.path.join(OUT, data[t["lang"]]["file"]), "w").write(h)
+    varianti()
+
+
+# Le stesse pagine con i colori delle direzioni scartate, su fondo bianco, da confrontare
+# (Michela, 19/12/2026: «mettile online come anteprime separate»). Cambia solo il foglio dei colori.
+VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei"}
+
+
+def varianti():
+    link = '<link rel="stylesheet" href="/css/orizzonte.css?v=%s">' % CSS_V
+    for k, nome in VARIANTI.items():
+        out = OUT + "-" + k
+        os.makedirs(out, exist_ok=True)
+        extra = link + '\n<link rel="stylesheet" href="/css/orizzonte-%s.css?v=%s">' % (k, CSS_V)
+        for f in sorted(os.listdir(OUT)):
+            if not f.endswith(".html"):
+                continue
+            h = open(os.path.join(OUT, f)).read()
+            assert link in h, f
+            h = h.replace(link, extra, 1)
+            h = h.replace("<title>", "<title>[%s] " % nome, 1)
+            open(os.path.join(out, f), "w").write(h)
+        print(out, "ok")
 
 
 if __name__ == "__main__":
