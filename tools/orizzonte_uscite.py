@@ -112,10 +112,10 @@ U = {
                        "Amalfi, con il campanile del Duomo visto dall’acqua", "Il fiordo di Furore, al ritorno"],
                 know=[], no="sbarchi e ormeggi a terra, ingresso alla Grotta dello Smeraldo"),
         en=dict(name="Amalfi and Positano", tag="08:30–17:30 · the Amalfi Coast", time="08:30–17:30", price="from € 2,300",
-                lede="The long one: across the gulf at first light, then the coast seen the way it was meant to be seen. Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.",
+                lede="The long one: across the Gulf at first light, then the coast seen the way it was meant to be seen. Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.",
                 body=["If you’d like time ashore in Amalfi or Positano, going ashore is on request: the harbour fee is extra."],
                 route_k="The day, stop by stop",
-                route=["Across the gulf", "Positano from the sea, houses stacked up to the mountain", "Swims along the coast",
+                route=["Across the Gulf", "Positano from the sea, houses stacked up to the mountain", "Swims along the coast",
                        "Amalfi, the cathedral bell tower seen from the water", "The Furore fjord, on the way back"],
                 know=[], no="landing and mooring fees ashore, the Grotta dello Smeraldo entrance")),
     "sorrento": dict(
@@ -125,7 +125,7 @@ U = {
                 body=["[Percorso, orari e soste bagno — da confermare]"], route_k="", route=[], know=[],
                 no="sbarco e ormeggio a Sorrento, biglietti d’ingresso"),
         en=dict(name="Sorrento", tag="the Sorrento peninsula", time="[hours]", price="[price]",
-                lede="Across the gulf to the Sorrento peninsula: the town on its cliffs seen from the water, swims in the coves along the coast, then time ashore in Sorrento.",
+                lede="Across the Gulf to the Sorrento peninsula: the town on its cliffs seen from the water, swims in the coves along the coast, then time ashore in Sorrento.",
                 body=["[Route, times and swim stops — to confirm]"], route_k="", route=[], know=[],
                 no="landing and mooring fees in Sorrento, entrance fees")),
     "ventotene": dict(
@@ -171,12 +171,12 @@ U = {
     "dinner-in-procida": dict(
         kind="evening", num=10, img=("f39747b0e36c4b2c9321e21a19ce9efc", "jpg"), extra_in=True,
         it=dict(name="Cena a Procida", tag="partenza alle 18:30 · sera", time="dalle 18:30, rientro entro le 23:00", price="da € 500",
-                lede="Fino a Procida, ed entrata alla Corricella all’imbrunire, il porticciolo più bello del Golfo. Restiamo alla boa mentre ceni, poi rientriamo con le luci alle spalle.",
+                lede="Fino a Procida, per entrare all’imbrunire alla Corricella, il porticciolo più bello del Golfo. Restiamo alla boa mentre ceni, poi rientriamo con le luci alle spalle.",
                 body=["L’attesa a Procida è compresa nella tariffa. Rientro a fine cena, entro le 23:00; ore in più su richiesta."],
                 route_k="", route=[], know=[], no="cena, ormeggio a Procida",
                 extra=["Attesa a Procida", "Coperte per il ritorno"]),
         en=dict(name="Dinner in Procida", tag="out at 18:30 · evening", time="from 18:30, back by 23:00", price="from € 500",
-                lede="Across to Procida and into the Corricella at dusk, the best-looking harbour in the gulf. We wait moored offshore while you eat, then run home with the lights behind us.",
+                lede="Across to Procida and into the Corricella at dusk, the best-looking harbour in the Gulf. We wait moored offshore while you eat, then run home with the lights behind us.",
                 body=["The waiting time in Procida is part of the rate. Back when dinner is over, by 23:00; extra hours on request."],
                 route_k="", route=[], know=[], no="dinner, mooring fees in Procida",
                 extra=["Waiting time in Procida", "Blankets for the return"])),
@@ -206,7 +206,7 @@ U = {
         en=dict(name="Your own day", tag="made to measure · celebrations, surprises, photo shoots", time="made to measure", price="on request",
                 lede="You tell us how you picture it; we take care of every detail: the route, the timing, the lunch, the celebration.",
                 body=["<strong>On request:</strong> a celebration or a surprise on board, for a birthday or an anniversary; a cake made for the day; a photo shoot on board with a professional photographer; a special lunch, sushi included.",
-                      "Tell us what you have in mind and we put the day together with you. Send us the date or a few dates, how many of you and your hotel, and what you’d like to see, eat or celebrate."],
+                      "Tell us what you have in mind and we’ll put the day together with you. Send us the date or a few dates, how many of you there are, your hotel, and what you’d like to see, eat or celebrate."],
                 route_k="", route=[], know=[], no="")),
     "transfer": dict(
         kind="transfer", num=None, img=("d24e450af0504fc099bf12cf93681d4f", "jpg"),
@@ -218,7 +218,7 @@ U = {
                 know=["[Tempi di traversata — da confermare]"], no=""),
         en=dict(name="Transfers", tag="private, both ways · day and night", time="24 hours a day", price="quote on request",
                 lede="Private transfers between Forio, or your hotel’s jetty, and the harbours of the Gulf, in either direction, with your luggage on board.",
-                body=["Available 24 hours a day. Quotes are arranged on WhatsApp: send us the date, the time, from where to where and how many of you."],
+                body=["Available 24 hours a day. Quotes are arranged on WhatsApp: send us the date, the time, from where to where and how many of you there are."],
                 route_k="Destinations",
                 route=["Naples · Molo Beverello or Mergellina, for flights and trains", "Procida", "Capri", "Sorrento", "Positano", "Amalfi"],
                 know=["[Crossing times — to confirm]"], no="")),
@@ -316,7 +316,7 @@ MID_MOOD = {"ischia-half-day": (APE, BLUE), "sant-angelo-and-ischia-ponte": (SNA
 LB["it"]["ask"] = "<strong>Una richiesta?</strong> Una torta, un brindisi, un ristorante in particolare, un’intolleranza da segnalare: dicci tutto, ci pensiamo noi."
 LB["en"]["ask"] = "<strong>Any requests?</strong> A cake, a toast, a particular restaurant, a dietary need: tell us everything, we’ll take care of it."
 LB["it"].update(close="Chiudi", open_rq="Richiedi ora", rq_note="Il modulo si apre qui sopra la pagina: scegli la data, quanti siete e come preferisci il pranzo.")
-LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many you are and how you’d like lunch.")
+LB["en"].update(close="Close", open_rq="Request now", rq_note="The form opens right over the page: choose the date, how many of you there are and how you’d like lunch.")
 
 # Foto del Golfo mandate da Michela il 18/12/2026 (caricate in Wix Media). Permessi confermati da Michela il 18/12; il faro è Capo Miseno (confermato).
 G = dict(
