@@ -3,7 +3,7 @@
 Elenco tenuto da Claude su richiesta di Michela (19/12/2026). Si spunta man mano.
 
 ## Velocità (controllo Lighthouse del 19/12/2026)
-- [ ] Pubblicare le foto più leggere di «Local, by local» (già pronte nel progetto, non ancora online).
+- [x] Pubblicare le foto più leggere di «Local, by local» (online dal 20/12).
 - [ ] Valutare una versione più leggera del video d'apertura per i telefoni (oggi circa 7 MB, si può portare a circa 4 MB): da confrontare con Michela prima di sceglierla.
 - [ ] Ricontrollare la velocità della home da telefono dopo questi due punti (oggi 85 su 100, apertura in circa 4 secondi).
 
