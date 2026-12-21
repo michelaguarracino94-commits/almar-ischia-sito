@@ -798,3 +798,15 @@ h1 em,h2 em,h3 em,.lbl-t em,.intro-t em,.lead em{color:rgba(var(--ink-rgb),.55)}
   .occ-h,.occ-p{grid-column:1}
 }
 .req-form .rq-note+.rq-note{border-top:0;padding-top:0;margin-top:-6px}
+
+/* Barca (21/12/2026, Michela: niente fascia blu per la sottocoperta). Seconda galleria chiara e speculare, gallerie più raccolte. */
+.oz-barca .gal{padding:clamp(32px,3.6vw,56px) 0}
+.oz-barca .gal+.gal{padding-top:0}
+.gal-rev .gal-in{grid-template-columns:7fr 4fr}
+.gal-rev .gal-txt{order:2}
+.gal-rev .gal-in{border-top:1px solid var(--line);padding-top:clamp(32px,3.6vw,56px)}
+.oz-barca .gal-t{grid-template-columns:1fr 1fr;gap:6px}
+.oz-barca .gal-t button{grid-template-columns:1fr;gap:8px;font-size:15px}
+.oz-barca .gal-t img{width:100%;height:auto;aspect-ratio:4/3}
+.oz-barca .cover-ph img{object-position:50% 45%}
+@media (max-width:900px){.gal-rev .gal-in{grid-template-columns:1fr}.gal-rev .gal-txt{order:0}.oz-barca .gal-t{grid-template-columns:1fr 1fr 1fr}.oz-barca .gal-t button{font-size:13px}.oz-barca .gal-rev .gal-t{grid-template-columns:repeat(4,1fr)}}

@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "19"
+CSS_V = "20"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -653,20 +653,22 @@ def uscita(t, c, slug, nxt):
 # ---------------------------------------------------------------------------
 # La barca (17/12/2026): testi e foto come nell'anteprima acqua online.
 BT_DECK = [("1e09839c21c24aacb6ff6c811724af08", "Il prendisole a prua", "The sun pad on the bow"),
-           ("b3e9ac7652ca4b8587feb1edbd7d95f3", "Il pozzetto, sotto il tendalino", "The cockpit, under the canopy"),
+           ("9531115dd5a74031b5275ef8986d158f", "Il pozzetto, visto da poppa", "The cockpit, seen from the stern"),
+           ("8de8596c22e249acb96c30e1ce26ab89", "La plancia, al riparo del tendalino", "The helm, under the canopy", "jpeg"),
            ("1051e4bfbfbf4c54b9a1319e8c9cdd49", "Il divano a poppa", "The sofa at the stern"),
-           ("0d5838a374234dc6a0ec09842c5f9e18", "La plancetta bagno", "The bathing platform")]
+           ("0d5838a374234dc6a0ec09842c5f9e18", "La plancetta bagno", "The bathing platform"),
+           ("b324076439ad4fae8d165e98ed737d18", "Fratelli Aprea, Sorrento 1890", "Fratelli Aprea, Sorrento 1890")]
 BT_BELOW = [("d74167b9fb5d45aba20c1ef1f7c267fa", "La dinette", "The dinette"),
             ("a8422742df1a48198ce628a31addf2bf", "La cabina", "The cabin"),
             ("354e2e4be90b4382ada67c4aab894a26", "La cucina", "The galley"),
             ("18de9cce040d455cb776c57b50831c76", "Il tavolo e la cucina", "Table and galley")]
-BT_HERO = "bd0fac23be01497fac62a3b4d9263abd"
+BT_HERO = "6db904686708493aa0e72bbd1637dd97"  # 21/12: la barca in navigazione, dall'alto (prima: il primo piano della scritta)
 BT = {
     "it": dict(file="flotta.html", other="fleet.html", title="La barca · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: la barca di Almar, fino a dieci ospiti, con lo skipper a bordo.",
                k="La barca", h1="Fratelli Aprea, <i>Sorrento 36</i>",
                intro="Un Fratelli Aprea costruito a Sorrento, tenuto con cura e sempre con il nostro skipper a bordo. Per un giorno è la tua barca: un solo gruppo, fino a dieci ospiti.",
-               hero_alt="Fratelli Aprea, Sorrento 36",
+               hero_alt="Il Fratelli Aprea Sorrento 36 in navigazione, visto dall’alto",
                lede="Un gozzo sorrentino fatto per stare in mare tutto il giorno: l’ombra del tendalino sul pozzetto, il prendisole a prua e la plancetta per scendere in acqua direttamente da poppa.",
                spec=[("Modello", "Fratelli Aprea Sorrento 36"), ("Lunghezza", "10,9 m (36 piedi)"), ("Ospiti", "Fino a 10, un solo gruppo"),
                      ("Equipaggio", "Sempre in mare con il nostro skipper a bordo"), ("A bordo si parla", "Italiano e inglese"),
@@ -680,7 +682,7 @@ BT = {
                desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
                k="The boat", h1="Fratelli Aprea, <i>Sorrento 36</i>",
                intro="A Fratelli Aprea built in Sorrento, kept with care and always with our skipper on board. For a day it is your boat: one party, up to ten guests.",
-               hero_alt="Fratelli Aprea, Sorrento 36",
+               hero_alt="The Fratelli Aprea Sorrento 36 under way, seen from above",
                lede="A Sorrento gozzo built for whole days at sea: shade under the canopy in the cockpit, the sun pad at the bow, and the bathing platform to slip into the water straight from the stern.",
                spec=[("Model", "Fratelli Aprea Sorrento 36"), ("Length", "10.9 m (36 ft)"), ("Guests", "Up to 10, one party at a time"),
                      ("Crew", "Always out with our skipper on board"), ("Spoken on board", "Italian and English"),
@@ -693,15 +695,15 @@ BT = {
 }
 
 
-def gallery(items, lang, dark=False, title="", k=""):
+def gallery(items, lang, dark=False, title="", k="", rev=False):
     """Una foto grande che cambia da sola (o al passaggio del mouse sulle miniature) e le miniature con il nome."""
     lg = 1 if lang == "it" else 2
-    main = "".join(img(x[0], 1400, 1050, alt=x[lg], cls="on" if i == 0 else "", sizes="(max-width:900px) 92vw, 58vw", lazy=True)
+    main = "".join(img(x[0], 1400, 1050, ext=x[3] if len(x) > 3 else "jpg", alt=x[lg], cls="on" if i == 0 else "", sizes="(max-width:900px) 92vw, 58vw", lazy=True)
                    for i, x in enumerate(items))
     th = "".join('<li><button type="button" class="%s" data-c="%s" aria-pressed="%s">%s<span>%s</span></button></li>'
                  % ("on" if i == 0 else "", x[lg], "true" if i == 0 else "false",
-                    img(x[0], 400, 300, alt="", sizes="160px"), x[lg]) for i, x in enumerate(items))
-    return f"""<section class="gal{' gal-dark' if dark else ''}"><div class="gal-in wrap">
+                    img(x[0], 400, 300, ext=x[3] if len(x) > 3 else "jpg", alt="", sizes="160px"), x[lg]) for i, x in enumerate(items))
+    return f"""<section class="gal{' gal-dark' if dark else ''}{' gal-rev' if rev else ''}"><div class="gal-in wrap">
 <div class="gal-txt">{'<p class="k">%s</p>' % k if k else ''}<h2>{title}</h2><ul class="gal-t">{th}</ul></div>
 <figure class="gal-main" data-rv><div class="gal-f">{main}</div><figcaption class="gal-cap">{items[0][lg]}</figcaption></figure>
 </div></section>"""
@@ -751,7 +753,7 @@ def barca(t, c):
 <div class="card card-b" data-rv><dl class="spec">{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
 </section>
 {gallery(BT_DECK, t['lang'], title=b['deck'])}
-{gallery(BT_BELOW, t['lang'], dark=True, title=b['below'])}
+{gallery(BT_BELOW, t['lang'], rev=True, title=b['below'])}
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" data-richiesta></div>
