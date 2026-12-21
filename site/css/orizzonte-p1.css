@@ -1,0 +1,11 @@
+/* Almar · palette proposta da Michela il 21/12/2026 (immagine 1), da caricare DOPO orizzonte.css.
+   Cambia solo i colori: fondo bianco, caratteri, impaginazione, testi e foto restano quelli di Orizzonte.
+   Non è una scelta: serve per il confronto. */
+:root{
+  --ink:#2E5A72; --ink-rgb:46,90,114; --ink-deep:#22475B;  /* il #6096B4 della palette non regge i testi (contrasto 3,2): per testi e bottoni una sua versione più scura */
+  --bg:#F7F7F5; --bg-rgb:247,247,245; --paper:#FFFFFF;
+  --stone:#BDCDD6; --stone-light:#EEE9DA;
+  --acc:#93BFCF; --acc-t:#2E5A72;
+  --on-dark:#FFFFFF; --on-dark-rgb:255,255,255;
+  --dark:#6096B4; --action:var(--ink); --action-deep:var(--ink-deep);
+}
