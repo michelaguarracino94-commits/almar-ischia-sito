@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "22"
+CSS_V = "23"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -299,6 +299,14 @@ def page(t):
 <div class="occ-h"><p class="num">04</p><p class="k">{t['occ_k']}</p><h2 id="occ-h">{t['occ_h']}</h2></div>
 <div class="occ-p">{"".join('<p>%s</p>' % p for p in t['occ_p'])}<a class="btn btn-dark" href="{L(t['occ_href'])}">{t['occ_btn']}</a></div>
 </section>
+<section class="igp wrap" aria-label="Instagram">
+<header class="sh"><p class="num">05</p><h2>{t['ig_h']}</h2></header>
+<div class="igp-card">
+<div class="igp-head"><span class="igp-av">{SOLE}</span><div><p class="igp-handle">almar.ischia</p><p class="igp-bio">{t['ig_bio']}</p></div><a class="btn btn-dark" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">{t['ig_follow']}</a></div>
+<ul class="igp-hl">{hl}</ul>
+<div class="igp-grid">{ig}</div>
+</div>
+</section>
 <footer class="foot">
 {logo(tag="div", cls="logo logo-big")}
 <p class="foot-sea">Can’t wait to <i>sea</i> you</p>
@@ -336,7 +344,7 @@ C = {
         desc="Tutte le giornate in barca private da Marina di Forio, con orari, percorsi e prezzi da bassa stagione.",
         k="Le giornate", h1="La carta <i>del mare</i>",
         intro="Le giornate che amiamo di più, sul nostro Fratelli Aprea, solo per te e i tuoi ospiti, fino a dieci. Considerale un punto di partenza: ognuna si adatta a te, ai tuoi orari, ai tuoi gusti, a chi viene con te.",
-        jump=[("#full", "Giornate intere"), ("#half", "Mezze giornate e sera"), ("#multi", "Più giorni"), ("#pair", "Il pranzo"), ("#extra", "Transfer e fuori carta"), ("#richiesta", "Richiedi")],
+        jump=[("#full", "Giornate intere"), ("#half", "Mezze giornate e sera"), ("#multi", "Più giorni"), ("#special", "Uscita speciale"), ("#pair", "Il pranzo"), ("#extra", "Transfer e fuori carta"), ("#richiesta", "Richiedi")],
         full="Giornate intere", half="Mezze giornate <i>e sera</i>",
         rows_full=[("Ischia, il giro dell’isola", "Punta Imperatore · Sorgeto · Sant’Angelo · i Maronti · il Castello Aragonese", "partenza circa alle 09:30 · circa 7 ore", "da € 1.500"),
                    ("Ischia e Procida", "la costa di Ischia, poi Procida e i suoi porticcioli visti dal mare", "partenza circa alle 09:30 · circa 7 ore", "da € 1.700"),
@@ -349,6 +357,7 @@ C = {
                    ("Il tramonto", "una caletta tutta per noi mentre il sole scende dietro Punta Imperatore", "18:00–21:30", "da € 400"),
                    ("Cena a Procida", "alla Corricella all’imbrunire; restiamo alla boa mentre ceni", "dalle 18:30", "da € 500")],
         multi="Più giorni",
+        special="Uscita speciale", rows_special=[("America’s Cup, Napoli 2027", "la Coppa nel Golfo di Napoli: le regate dal mare, con noi, o da terra con il transfer", "maggio–luglio 2027", "[tariffa]")],
         rows_multi=[("Il tuo soggiorno in mare", "quanti giorni vuoi della tua vacanza, ogni giorno un mare diverso, scelto insieme a te", "più giorni", "[prezzo]")],
         prices="Prezzi per la barca intera, IVA inclusa, in bassa stagione: aprile, maggio, ottobre e novembre. Skipper a bordo, fino a 10 ospiti. Lo sbarco si può sempre chiedere: il costo del porto è a parte.",
         pair_k="Con le giornate intere", pair_h="Il pranzo, <i>scegli tu</i>",
@@ -376,7 +385,7 @@ C = {
         desc="All the private boat days from Marina di Forio, with times, routes and low-season prices.",
         k="Days at sea", h1="The sea <i>menu</i>",
         intro="The days we love most, on our Fratelli Aprea, just for you and your guests, up to ten. Think of them as a starting point: each one adapts to you, your timing, your tastes, the people with you.",
-        jump=[("#full", "Full days"), ("#half", "Half days and evenings"), ("#multi", "Several days"), ("#pair", "Lunch"), ("#extra", "Transfers and off the menu"), ("#richiesta", "Request")],
+        jump=[("#full", "Full days"), ("#half", "Half days and evenings"), ("#multi", "Several days"), ("#special", "Special outing"), ("#pair", "Lunch"), ("#extra", "Transfers and off the menu"), ("#richiesta", "Request")],
         full="Full days", half="Half days <i>and evenings</i>",
         rows_full=[("Ischia, round the island", "Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese", "out around 09:30 · about 7 hours", "from € 1,500"),
                    ("Ischia and Procida", "the coast of Ischia, then Procida and its little harbours seen from the water", "out around 09:30 · about 7 hours", "from € 1,700"),
@@ -389,6 +398,7 @@ C = {
                    ("The sunset", "a cove to ourselves while the sun goes down behind Punta Imperatore", "18:00–21:30", "from € 400"),
                    ("Dinner in Procida", "into the Corricella at dusk; we wait offshore while you dine", "from 18:30", "from € 500")],
         multi="Several days",
+        special="Special outing", rows_special=[("America’s Cup, Naples 2027", "the Cup in the Gulf of Naples: the races from the water with us, or from land with a transfer", "May–July 2027", "[rate]")],
         rows_multi=[("Your stay at sea", "as many days of your holiday as you like, a different sea each day, chosen with you", "several days", "[price]")],
         prices="Prices are for the whole boat, VAT included, in low season: April, May, October and November. Skipper on board, up to 10 guests. You can always ask to go ashore: the harbour fee is extra.",
         pair_k="With a full day", pair_h="Lunch, <i>your way</i>",
@@ -490,6 +500,10 @@ def carta(t, c):
 <header class="sh"><p class="num">03</p><h2>{c['multi']}</h2></header>
 <ol class="cr">{rows(c['rows_multi'], ["your-stay-at-sea"], 11)}</ol>
 </section>
+<section class="carta wrap" id="special">
+<header class="sh"><p class="num">04</p><h2>{c['special']}</h2></header>
+<ol class="cr">{rows(c['rows_special'], ["americas-cup"], 12)}</ol>
+</section>
 <section class="extra" id="extra">
 <div class="wrap extra-in">
 <div><p class="k">{c['tr_h']}</p><h2>{c['tr_route']}</h2><p>{c['tr_p']}</p><a class="lnk" href="{L(c['tr_href'])}">{c['tr_link']}</a></div>
@@ -557,10 +571,10 @@ def uscita(t, c, slug, nxt):
         route = '<div class="us-route"><p class="k">%s</p><ol>%s</ol></div>' % (
             x["route_k"], "".join("<li><span>%s</span></li>" % r for r in x["route"]))
     facts = ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["time"], x["time"]) +
-             ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["board"], lb["boardV"]) if d["kind"] not in ("own", "multi") else "") +
+             ("<div><dt>%s</dt><dd>%s</dd></div>" % (lb["board"], lb["boardV"]) if d["kind"] not in ("own", "multi", "special") else "") +
              "<div><dt>%s</dt><dd>%s</dd></div>" % (lb["guests"], lb["guestsV"]) +
              '<div class="us-price"><dt>%s</dt><dd>%s%s</dd></div>' % (
-                 lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer", "multi") else ""))
+                 lb["price"], x["price"], ('<small>%s</small>' % lb["priceN"]) if d["kind"] not in ("own", "transfer", "multi", "special") else ""))
     lg = 1 if t["lang"] == "it" else 2
     def fig(mid, w, h, cls, sizes):
         e = US.PH[mid]
@@ -574,7 +588,7 @@ def uscita(t, c, slug, nxt):
             fig(b, min(US.NATIVE[b], 1000), round(min(US.NATIVE[b], 1000) * 5 / 4), "m2", "(max-width:760px) 100vw, 35vw"))
     # 18/12/2026: pagina corta, come la scheda di una camera d'albergo: tutto il resto in tre colonne
     cols = []
-    if d["kind"] not in ("own", "transfer", "multi"):
+    if d["kind"] not in ("own", "transfer", "multi", "special"):
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
         cols.append('<div class="card card-a" data-rv><h2>%s</h2><ul class="us-l">%s</ul><p class="us-no"><strong>%s:</strong> %s.</p><p class="us-ask">%s</p></div>'
                     % (lb["incl_h"], "".join("<li>%s</li>" % a_ for a_ in al), lb["no"], x["no"], lb["ask"]))
@@ -583,7 +597,7 @@ def uscita(t, c, slug, nxt):
         cols.append('<div class="card card-b" data-rv><h2>%s</h2>%s</div>' % (lb["lunch_h"], "".join(
             '<div class="us-o"><h3>%s</h3><p>%s</p><p class="cr-p">%s</p></div>' % o for o in ln)))
     know = list(x["know"]) + ([lb["land"]] if d["kind"] not in ("own", "transfer") else [])
-    if d["kind"] == "multi":
+    if d["kind"] in ("multi", "special"):
         know.append(lb["ask"])
     if know:
         cols.append('<div class="card card-c" data-rv><h2>%s</h2><ul class="us-l">%s</ul></div>' % (lb["know_k"], "".join("<li>%s</li>" % k for k in know)))
@@ -893,7 +907,7 @@ def main():
 
 # Le stesse pagine con i colori delle direzioni scartate, su fondo bianco, da confrontare
 # (Michela, 19/12/2026: «mettile online come anteprime separate»). Cambia solo il foglio dei colori.
-VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8"}
+VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8", "rosso": "Orizzonte con bottoni rossi"}
 
 
 def varianti():

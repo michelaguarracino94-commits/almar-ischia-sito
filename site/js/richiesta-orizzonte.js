@@ -23,6 +23,7 @@ const OUTINGS = [
   ["sant-angelo-and-ischia-ponte", "Sant’Angelo e Ischia Ponte", "Sant’Angelo and Ischia Ponte"],
   ["the-sunset", "Il tramonto", "The sunset"],
   ["dinner-in-procida", "Cena a Procida", "Dinner in Procida"],
+  ["americas-cup", "America’s Cup, Napoli 2027", "America’s Cup, Naples 2027"],
   ["your-stay-at-sea", "Il tuo soggiorno in mare", "Your stay at sea"],
   ["richiesta-libera", "Richiesta libera", "Something else"],
   ["transfer", "Transfer", "Transfer"]
@@ -221,7 +222,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     }
     if (!lunchSet.hidden && v.pranzo) submissions.pranzo = v.pranzo;
     const extra = [boardLine(v)].concat(v.flessibili ? [L.msgFlex] : []);
-    if (v.esperienza === "your-stay-at-sea") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
+    if (v.esperienza === "your-stay-at-sea" || v.esperienza === "americas-cup") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
     submissions.messaggio = extra.join("\n") + (v.messaggio && v.messaggio.trim() ? "\n\n" + v.messaggio.trim() : "");
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = L.sending;

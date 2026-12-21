@@ -5,7 +5,7 @@
 # I dati che mancano restano tra parentesi quadre.
 
 ORDER = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "sorrento", "ventotene",
-         "ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida", "your-stay-at-sea", "your-own-day", "transfer"]
+         "ischia-half-day", "sant-angelo-and-ischia-ponte", "the-sunset", "dinner-in-procida", "americas-cup", "your-stay-at-sea", "your-own-day", "transfer"]
 
 FULL = ORDER[:6]
 
@@ -180,6 +180,36 @@ U = {
                 body=["The waiting time in Procida is part of the rate. Back when dinner is over, by 23:00; extra hours on request."],
                 route_k="", route=[], know=[], no="dinner, mooring fees in Procida",
                 extra=["Waiting time in Procida", "Blankets for the return"])),
+    "americas-cup": dict(
+        kind="special", num=None, img=("b05e219db1ea45c98ace220301675535", "jpeg"),
+        it=dict(name="America’s Cup, Napoli 2027", tag="uscita speciale · maggio–luglio 2027", time="i giorni di regata, da maggio a luglio 2027", price="[tariffa]",
+                btn="Richiedi una giornata di regata",
+                lede="Per la prima volta l’America’s Cup si corre in Italia: la 38ª edizione, nel Golfo di Napoli, da maggio a luglio 2027. Da Forio, il campo di regata è dall’altra parte del Golfo.",
+                body=["Le barche sono AC75: monoscafi che volano sull’acqua sui foil. Prima gli sfidanti si affrontano nella Louis Vuitton Cup; chi vince sfida il detentore, Emirates Team New Zealand, nel Match. Si regata davanti al lungomare di Napoli, sotto il Vesuvio.",
+                      "<strong>Dal mare:</strong> una giornata di regata a bordo, da Marina di Forio o dal pontile del tuo hotel fino all’area spettatori, e ritorno. <strong>Da terra:</strong> un transfer privato per Napoli e ritorno, per seguire le regate dal lungomare e dal Race Village. Su richiesta organizziamo anche l’hotel a Ischia, così l’isola diventa la tua base per la Coppa.",
+                      "Dicci che giorno vorresti e quanti siete: il resto lo organizziamo intorno al programma delle regate."],
+                route_k="Le date",
+                route=["22–23 maggio · Louis Vuitton Cup, regate di flotta d’apertura", "26 maggio – 11 giugno · Louis Vuitton Cup, tre round robin tra gli sfidanti",
+                       "16–20 giugno · Louis Vuitton Cup, semifinali", "Dal 26 giugno · Louis Vuitton Cup, finale: vince chi arriva a sette",
+                       "Dal 10 luglio · America’s Cup Match: Emirates Team New Zealand contro lo sfidante vincitore, vince chi arriva a sette"],
+                no="",
+                know=["Gli ultimi giorni di regata dipendono dai risultati e dal meteo. Calendario ufficiale su americascup.com.",
+                      "Alle regate preliminari di settembre 2026 a Napoli, le barche che seguivano dal mare dovevano registrarsi prima con il sistema Watch on Water degli organizzatori e restare nelle zone riservate agli spettatori. [Regole 2027, da confermare]",
+                      "[Tariffa e tempi di traversata, da confermare]"]),
+        en=dict(name="America’s Cup, Naples 2027", tag="special outing · May–July 2027", time="race days, May to July 2027", price="[rate]",
+                btn="Request a race day",
+                lede="For the first time the America’s Cup is sailed in Italy: the 38th edition, in the Gulf of Naples, from May to July 2027. From Forio, the race course is just across the Gulf.",
+                body=["The boats are AC75s: foiling monohulls that lift out of the water. The challengers first race each other in the Louis Vuitton Cup; the winner then meets the holder, Emirates Team New Zealand, in the Match. The races are sailed off the Naples waterfront, below Vesuvius.",
+                      "<strong>From the water:</strong> a race day on board, from Marina di Forio or your hotel’s jetty to the spectator area and back. <strong>From land:</strong> a private transfer to Naples and back, to follow the races from the waterfront and the Race Village. On request we also arrange your hotel on Ischia, so the island is your base for the Cup.",
+                      "Tell us which day you’d like and how many of you there are: we plan the rest around the race programme."],
+                route_k="The dates",
+                route=["22–23 May · Louis Vuitton Cup, opening fleet races", "26 May – 11 June · Louis Vuitton Cup, three round robins between the challengers",
+                       "16–20 June · Louis Vuitton Cup, semifinals", "From 26 June · Louis Vuitton Cup, final: first to seven wins",
+                       "From 10 July · America’s Cup Match: Emirates Team New Zealand against the winning challenger, first to seven"],
+                no="",
+                know=["The last race days depend on results and weather. Official calendar on americascup.com.",
+                      "At the September 2026 preliminary regattas in Naples, boats watching from the water had to register in advance with the organisers’ Watch on Water system and keep to the spectator zones. [2027 rules, to confirm]",
+                      "[Day rate and crossing times, to confirm]"])),
     "your-stay-at-sea": dict(
         kind="multi", num=None, img=("e1247ae16a384710943d9860cce85467", "jpg"),
         it=dict(name="Il tuo soggiorno in mare", tag="più giorni · su misura", time="giorno per giorno, su misura", price="[prezzo]",
@@ -226,7 +256,7 @@ U = {
 
 # Etichette comuni
 LB = {
-    "it": dict(full="Giornata intera", half="Mezza giornata", evening="Sera", multi="Più giorni", own="Su misura", transfer="Transfer",
+    "it": dict(full="Giornata intera", half="Mezza giornata", evening="Sera", multi="Più giorni", special="Uscita speciale", own="Su misura", transfer="Transfer",
                back="La carta", next="La prossima", time="Orari", board="Imbarco", boardV="Marina di Forio o il pontile del tuo hotel",
                guests="A bordo", guestsV="Fino a 10 ospiti", price="Prezzo",
                priceN="la barca intera, IVA inclusa, in bassa stagione (aprile, maggio, ottobre, novembre)",
@@ -234,7 +264,7 @@ LB = {
                know_k="Da sapere", land="Lo sbarco si può sempre chiedere: il costo del porto è a parte.",
                rq_k="La richiesta", rq_h="Richiedi <i>questa giornata</i>", tr_h="Chiedi <i>il preventivo</i>",
                own_h="Raccontaci <i>la tua giornata</i>", crumb="Le giornate"),
-    "en": dict(full="Full day", half="Half day", evening="Evening", multi="Several days", own="Made to measure", transfer="Transfers",
+    "en": dict(full="Full day", half="Half day", evening="Evening", multi="Several days", special="Special outing", own="Made to measure", transfer="Transfers",
                back="The menu", next="Next", time="Hours", board="Boarding", boardV="Marina di Forio or your hotel’s jetty",
                guests="On board", guestsV="Up to 10 guests", price="Price",
                priceN="the whole boat, VAT included, in low season (April, May, October, November)",
@@ -361,6 +391,7 @@ _new = {
     "your-own-day": ["far_tram", "forio"],
     "transfer": ["miseno", "corricella"],
     "your-stay-at-sea": ["far_mare", "corricella", "forio"],
+    "americas-cup": ["miseno", "boa", "forio_porto"],
 }
 for _s, _l in _new.items():
     GAL[_s] = [G[k] for k in _l] + [m for m in GAL.get(_s, []) if m not in [G[k] for k in _l]]
