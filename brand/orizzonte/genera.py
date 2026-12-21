@@ -109,7 +109,7 @@ EXTRA = {"it": [("Il pranzo a bordo", "con il pescato fresco del giorno, o un me
                 ("Il transfer", "da e per il tuo hotel, giorno e notte", "su WhatsApp")],
          "en": [("Lunch on board", "with the fresh catch of the day, or a different menu if you prefer", "fixed price [€]"),
                 ("Your favourite wine", "tell us which one: we’ll find it", "[supplement]"),
-                ("A cake, a toast", "for a birthday or a surprise", "[€]"),
+                ("A cake, a glass to celebrate", "for a birthday or a surprise", "[€]"),
                 ("A table ashore", "we suggest the restaurant and book it", "—"),
                 ("Going ashore", "whenever you want to step into a harbour", "harbour fee extra"),
                 ("Transfers", "to and from your hotel, day and night", "on WhatsApp")]}
