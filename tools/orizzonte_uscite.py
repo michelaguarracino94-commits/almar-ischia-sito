@@ -46,7 +46,7 @@ def lunch(slug, lang):
 U = {
     "ischia-round-the-island": dict(
         kind="full", num=1, img=("8f142d1dfbd04bbc803ab701802b10ee", "jpg"),
-        it=dict(name="Ischia, il giro dell’isola", tag="il giro completo", time="partenza verso le 09:30 · circa 7 ore", price="da € 1.500",
+        it=dict(name="Ischia, il giro dell’isola", tag="il giro completo", time="partenza circa alle 09:30 · circa 7 ore", price="da € 1.500",
                 lede="Tutta l’isola in una giornata, in senso antiorario, con le soste lunghe dal lato dove il mare è più calmo. Le soste per il bagno, il pranzo e il rientro prima che cali la luce.",
                 body=[], route_k="La giornata, tappa per tappa",
                 route=["Forio e la chiesa del Soccorso, poi Punta Imperatore con il faro", "Punta dello Schiavo, primo bagno",
@@ -72,7 +72,7 @@ U = {
                 no="landing taxes and entrance fees")),
     "ischia-and-procida": dict(
         kind="full", num=2, img=("773b9d27570d455d9427e138182e0282", "jpg"),
-        it=dict(name="Ischia e Procida", tag="due isole", time="partenza verso le 09:30 · circa 7 ore", price="da € 1.700",
+        it=dict(name="Ischia e Procida", tag="due isole", time="partenza circa alle 09:30 · circa 7 ore", price="da € 1.700",
                 lede="Due isole in una giornata: il giro completo di Ischia, poi la breve traversata fino a Procida, il giro dell’isola dal mare e un bagno davanti alla Corricella, con le case colorate a pochi metri.",
                 body=[], route_k="La giornata, tappa per tappa",
                 route=["Ischia, come nel giro dell’isola, con meno soste", "La traversata verso Procida", "Il giro di Procida dal mare",
@@ -86,7 +86,7 @@ U = {
                 know=[], no="landing taxes, mooring fees in Procida, entrance fees")),
     "capri": dict(
         kind="full", num=3, img=("ab686b83b7f5433f8c888082783a00ed", "jpeg"),
-        it=dict(name="Capri", tag="il tempo a terra", time="partenza verso le 09:30 · circa 7 ore", price="da € 1.950",
+        it=dict(name="Capri", tag="il tempo a terra", time="partenza circa alle 09:30 · circa 7 ore", price="da € 1.950",
                 lede="Mare aperto all’andata e al ritorno, i Faraglioni visti dal basso e il tempo sull’isola mentre ti aspettiamo alla boa.",
                 body=[], route_k="La giornata, tappa per tappa",
                 route=["La traversata da Ischia", "I Faraglioni; si passa sotto l’arco del Faraglione di Mezzo",
@@ -104,7 +104,7 @@ U = {
                 no="Capri landing tax and mooring fees ashore, the funicular, entrance fees")),
     "amalfi-and-positano": dict(
         kind="full", num=4, img=("850812dd077e42309af45a6321c138a7", "jpg"),
-        it=dict(name="Amalfi e Positano", tag="la Costiera Amalfitana", time="partenza verso le 09:30 · circa 7 ore", price="da € 2.300",
+        it=dict(name="Amalfi e Positano", tag="la Costiera Amalfitana", time="partenza circa alle 09:30 · circa 7 ore", price="da € 2.300",
                 lede="La più lunga: il Golfo alle prime luci, poi la Costiera vista come va vista, dal mare. I bagni lungo la costa e al largo di Amalfi e Positano, il fiordo di Furore al ritorno.",
                 body=["Se vuoi del tempo libero ad Amalfi o a Positano, lo sbarco si fa su richiesta: il costo del porto è a parte."],
                 route_k="La giornata, tappa per tappa",
@@ -120,7 +120,7 @@ U = {
                 know=[], no="landing and mooring fees ashore, the Grotta dello Smeraldo entrance")),
     "sorrento": dict(
         kind="full", num=5, img=("ab9970f22e1c45d785bcc3bda08a5b4a", "jpg"),
-        it=dict(name="Sorrento", tag="la penisola sorrentina", time="partenza verso le 09:30 · circa 7 ore", price="[prezzo]",
+        it=dict(name="Sorrento", tag="la penisola sorrentina", time="partenza circa alle 09:30 · circa 7 ore", price="[prezzo]",
                 lede="Attraverso il Golfo fino alla penisola sorrentina: il paese sulle falesie visto dal mare, i bagni nelle calette lungo la costa, poi il tempo a terra a Sorrento.",
                 body=["[Percorso, orari e soste bagno — da confermare]"], route_k="", route=[], know=[],
                 no="sbarco e ormeggio a Sorrento, biglietti d’ingresso"),
@@ -130,7 +130,7 @@ U = {
                 no="landing and mooring fees in Sorrento, entrance fees")),
     "ventotene": dict(
         kind="full", num=6, img=("d641550de0364b57ac289f0ba57c8fee", "jpg"),
-        it=dict(name="Ventotene", tag="le isole Pontine", time="partenza verso le 09:30 · circa 7 ore", price="da € 2.300",
+        it=dict(name="Ventotene", tag="le isole Pontine", time="partenza circa alle 09:30 · circa 7 ore", price="da € 2.300",
                 lede="In mare aperto fino a Ventotene, nelle isole Pontine: un’isola piccola, il porto romano scavato nella roccia e, di fronte, Santo Stefano. Bagno nelle calette della costa. Una lunga navigata all’andata e al ritorno.",
                 body=["[Orari e tempo a terra — da confermare]"], route_k="", route=[], know=[],
                 no="sbarco e ormeggio a Ventotene, biglietti d’ingresso"),
