@@ -400,3 +400,13 @@ for _s, _l in _new.items():
 for _s, _k in (("ischia-half-day", "boa"), ("sant-angelo-and-ischia-ponte", "sa_porto"), ("dinner-in-procida", "reti")):
     U[_s]["img"] = (G[_k], "jpg")
     GAL[_s] = [m for m in GAL[_s] if m != G[_k]]
+
+# 21/12/2026: foto dell'America's Cup mandate da Michela (caricate in Wix Media)
+AC_NAPOLI, AC_VESUVIO = "b3876f4660524dd28eee52c7b59ee862", "94a238d7cc864f4eb71e19a458d96981"
+PH.update({
+    AC_NAPOLI: ("jpg", "Un AC75 davanti al lungomare di Napoli", "An AC75 off the Naples waterfront"),
+    AC_VESUVIO: ("jpg", "Le regate nel Golfo, sotto il Vesuvio", "Racing in the Gulf, below Vesuvius"),
+})
+NATIVE.update({AC_NAPOLI: 1280, AC_VESUVIO: 1280})
+U["americas-cup"]["img"] = (AC_VESUVIO, "jpg")
+GAL["americas-cup"] = [AC_NAPOLI, G["miseno"], G["boa"]]

@@ -907,7 +907,7 @@ def main():
 
 # Le stesse pagine con i colori delle direzioni scartate, su fondo bianco, da confrontare
 # (Michela, 19/12/2026: «mettile online come anteprime separate»). Cambia solo il foglio dei colori.
-VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8", "rosso": "Orizzonte con bottoni rossi"}
+VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8", "rosso": "Orizzonte con bottone rosso"}
 
 
 def varianti():

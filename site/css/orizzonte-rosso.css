@@ -1,6 +1,5 @@
-/* Almar · Orizzonte con i bottoni di richiesta in rosso scuro (proposta del 21/12/2026, dal confronto delle palette).
-   Tutto resta Orizzonte (blu notte, ottone per i dettagli, fondo bianco); cambia solo il colore di ciò che si clicca per chiedere.
+/* Almar · Orizzonte con il bottone tondo «Richiedi una giornata» in rosso scuro (21/12/2026; Michela: «solo il bottone»).
+   Tutto il resto resta Orizzonte: blu notte, ottone per i dettagli, fondo bianco, gli altri bottoni blu notte.
    Da caricare DOPO orizzonte.css. Non è una scelta: serve per il confronto. */
-:root{ --action:#A31621; --action-deep:#7E1018; }
-.rq-c{background:var(--action)}
-.top-req{border-color:var(--action)}
+.rq-c{background:#A31621}
+.top-req{border-color:#A31621}
