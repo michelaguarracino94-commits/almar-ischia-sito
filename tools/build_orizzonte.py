@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "21"
+CSS_V = "22"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -233,7 +233,7 @@ def page(t):
         w, h = ((1400, 1050) if i == 0 else (900, 900))
         boat += '<figure class="b%d" data-rv>%s</figure>' % (i + 1, img(mid, w, h, ext=ext, alt=t["boat_alt"][i],
                                                                      sizes="(max-width:700px) 92vw, %s" % ("60vw" if i == 0 else "28vw")))
-    lbl = "".join('<img src="%s" alt="" loading="lazy" decoding="async">' % ((MEDIA % (m, "jpg")) + "/v1/fill/w_360,h_450,q_70/p.webp") for m in LBL * 2)
+    lbl = "".join('<img src="%s" alt="" width="360" height="450" loading="lazy" decoding="async">' % ((MEDIA % (m, "jpg")) + "/v1/fill/w_360,h_450,q_70/p.webp") for m in LBL * 2)
     faq = "".join('<details><summary>%s</summary><p>%s</p></details>' % q for q in t["faq"])
     hl = "".join('<li><a href="%s">%s<span>%s</span></a></li>' % (L(f), SOLE if n in ("Tramonto", "Sunset") else '<b>%s</b>' % n[0], n) for n, f in t["hl"])
     ig = "".join('<a href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener" aria-label="%s"><img src="%s" alt="" loading="lazy" decoding="async"></a>'
