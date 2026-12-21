@@ -5,8 +5,7 @@ FAQ = {
     "it": dict(file="domande.html", other="faq.html", title="Domande · Almar Ischia",
                desc="Durata, pranzo, imbarco in hotel, meteo e pagamento: le domande prima di uscire in mare con Almar.",
                k="Domande", h1="Prima di <i>chiedere</i>", intro="Qui trovi le risposte alle domande più frequenti. Per tutto il resto scrivici: ti risponde direttamente lo skipper.",
-               q=[("Quanto dura?", "Dipende dall’uscita: 3 ore il tramonto, 3 ore e mezza la mezza giornata, 7 ore la giornata intera intorno a Ischia, 9 ore Capri e la Costiera (Amalfi e Positano). [Ischia e Procida, Sorrento: da confermare] Tutti gli orari sono nella carta del mare."),
-                  ("Quante soste bagno si fanno?", "Quattro nella giornata intera, due nella mezza giornata. [Altre uscite: da confermare]"),
+               q=[("Quanto dura?", "Le giornate intere partono verso le 09:30 e durano circa 7 ore. La mezza giornata va dalle 09:30 alle 13:00 oppure dalle 13:30 alle 17:00; il tramonto, il giro serale dell’isola, dalle 18:00 alle 21:30. Tutti gli orari sono nella carta del mare."),
                   ("Cibo e bevande sono compresi?", "Acqua, bibite e ghiaccio ci sono sempre a bordo, con Prosecco, vini e stuzzichini del territorio. In ogni giornata intera scegli tu come pranzare: a bordo, a prezzo fisso, oppure in un ristorante lungo il percorso, con il conto a carico degli ospiti. Il pranzo a bordo è con il pescato fresco del giorno, o con un menù diverso se preferisci; a bordo c’è anche una cantinetta per le richieste degli ospiti."),
                   ("Potete venirci a prendere in hotel?", "Sì. Ogni uscita e ogni transfer parte da Marina di Forio o dal molo del tuo hotel, e ti riporta nello stesso punto: a Ischia e in tutto il Golfo, da Procida a Capri, Sorrento, Positano e Amalfi. [Tempi e condizioni per gli hotel fuori Ischia, da confermare]"),
                   ("Cosa succede se il tempo è brutto?", "Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."),
@@ -19,8 +18,7 @@ FAQ = {
     "en": dict(file="faq.html", other="domande.html", title="Questions · Almar Ischia",
                desc="Duration, lunch, hotel pick-up, weather and payment: questions before a day at sea with Almar.",
                k="Questions", h1="Before <i>you ask</i>", intro="Here are the answers to the questions we hear most. For anything else, write to us: the skipper replies personally.",
-               q=[("How long does it last?", "It depends on the trip: 3 hours for the sunset, 3½ for the half day, 7 for the full day around Ischia, 9 for Capri and for the Amalfi Coast. [Ischia and Procida, Sorrento: to confirm] All the times are on the sea menu."),
-                  ("How many swim stops?", "Four on the full day, two on the half day. [Other trips: to confirm]"),
+               q=[("How long does it last?", "Full days leave around 09:30 and last about 7 hours. The half day runs from 09:30 to 13:00 or from 13:30 to 17:00; the sunset, the evening round of the island, from 18:00 to 21:30. All the times are on the sea menu."),
                   ("Are food and drinks included?", "Water, soft drinks and ice are always on board, with Prosecco, local wines and nibbles. On every full day you choose how to have lunch: on board, at a fixed price, or at a restaurant on the route, where the bill is paid by guests. Lunch on board is the fresh catch of the day, or a different menu if you prefer; there is also a small wine cellar on board for whatever guests ask for."),
                   ("Can you pick us up at our hotel?", "Yes. Every trip and every transfer starts from Marina di Forio or from your hotel’s jetty, and brings you back to the same place: on Ischia and across the Gulf, from Procida to Capri, Sorrento, Positano and Amalfi. [Times and terms for hotels outside Ischia, to confirm]"),
                   ("What happens if the weather is bad?", "If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you."),
@@ -44,7 +42,7 @@ ABOUT = {
                facts=[("Licenze e assicurazioni", "[Autorizzazioni per noleggio e trasporto passeggeri, coperture assicurative, da confermare]"),
                       ("Dove trovarci", "Marina di Forio, Ischia · [pontile o posto barca, da confermare]")],
                alt="Il porto di Forio", alt2="Forio, la cupola sul porto", alt_top="Forio vista dal porto",
-               nums=[("Forio", "Marina di Forio, il nostro porto"), ("36", "piedi, un Fratelli Aprea di Sorrento"), ("10", "ospiti al massimo, un gruppo alla volta"), ("IT · EN", "le lingue a bordo")]),
+               nums=[("Forio", "Marina di Forio, il nostro porto"), ("36", "piedi, un Fratelli Aprea di Sorrento"), ("10", "ospiti al massimo"), ("IT · EN", "le lingue a bordo")]),
     "en": dict(file="about.html", other="chi-siamo.html", title="About · Almar Ischia",
                desc="Almar, boats from Marina di Forio, on the west side of Ischia.",
                k="About", h1="Local, <i>by local</i>", intro="Almar was born in Marina di Forio, on the west side of Ischia. We take our guests to sea the way we would take our friends: to the places we have always known, never in a hurry.",
@@ -56,7 +54,7 @@ ABOUT = {
                facts=[("Licences and insurance", "[Authorisations for hire and passenger transport, insurance cover, to confirm]"),
                       ("Where to find us", "Marina di Forio, Ischia · [pier or berth, to confirm]")],
                alt="The harbour at Forio", alt2="Forio, the dome above the harbour", alt_top="Forio from the harbour",
-               nums=[("Forio", "Marina di Forio, our harbour"), ("36", "feet, a Fratelli Aprea from Sorrento"), ("10", "guests at most, one party at a time"), ("IT · EN", "spoken on board")]),
+               nums=[("Forio", "Marina di Forio, our harbour"), ("36", "feet, a Fratelli Aprea from Sorrento"), ("10", "guests at most"), ("IT · EN", "spoken on board")]),
 }
 
 PARTNER = {
