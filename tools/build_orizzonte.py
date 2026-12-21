@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "20"
+CSS_V = "21"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -660,8 +660,7 @@ BT_DECK = [("1e09839c21c24aacb6ff6c811724af08", "Il prendisole a prua", "The sun
            ("b324076439ad4fae8d165e98ed737d18", "Fratelli Aprea, Sorrento 1890", "Fratelli Aprea, Sorrento 1890")]
 BT_BELOW = [("d74167b9fb5d45aba20c1ef1f7c267fa", "La dinette", "The dinette"),
             ("a8422742df1a48198ce628a31addf2bf", "La cabina", "The cabin"),
-            ("354e2e4be90b4382ada67c4aab894a26", "La cucina", "The galley"),
-            ("18de9cce040d455cb776c57b50831c76", "Il tavolo e la cucina", "Table and galley")]
+            ("354e2e4be90b4382ada67c4aab894a26", "La cucina", "The galley")]
 BT_HERO = "6db904686708493aa0e72bbd1637dd97"  # 21/12: la barca in navigazione, dall'alto (prima: il primo piano della scritta)
 BT = {
     "it": dict(file="flotta.html", other="fleet.html", title="La barca · Almar Ischia",
@@ -709,6 +708,24 @@ def gallery(items, lang, dark=False, title="", k="", rev=False):
 </div></section>"""
 
 
+def boat_gallery(lang, b):
+    """Barca (21/12/2026, Michela): una sola foto grande; col mouse sulle miniature cambiano le foto, fuori e dentro la barca."""
+    lg = 1 if lang == "it" else 2
+    items = BT_DECK + BT_BELOW
+    ext = lambda x: x[3] if len(x) > 3 else "jpg"
+    main = "".join(img(x[0], 1400, 1050, ext=ext(x), alt=x[lg], cls="on" if i == 0 else "", sizes="(max-width:900px) 92vw, 62vw")
+                   for i, x in enumerate(items))
+    def thumbs(group, start):
+        return "".join('<li><button type="button" class="%s" data-c="%s" aria-label="%s" aria-pressed="%s">%s</button></li>'
+                       % ("on" if start + i == 0 else "", x[lg], x[lg], "true" if start + i == 0 else "false",
+                          img(x[0], 400, 300, ext=ext(x), alt="", sizes="120px")) for i, x in enumerate(group))
+    return f"""<section class="gal gal-one"><div class="gal-in wrap">
+<div class="gal-txt"><h3 class="gal-g">{b['deck']}</h3><ul class="gal-t">{thumbs(BT_DECK, 0)}</ul>
+<h3 class="gal-g">{b['below']}</h3><ul class="gal-t">{thumbs(BT_BELOW, len(BT_DECK))}</ul></div>
+<figure class="gal-main" data-rv><div class="gal-f">{main}</div><figcaption class="gal-cap">{items[0][lg]}</figcaption></figure>
+</div></section>"""
+
+
 def facts_line(items):
     """Una sola riga di dati (19/12: i quattro riquadri con i numeri sapevano di modello già pronto)."""
     return '<p class="facts-line wrap">%s</p>' % "<span>·</span>".join(items)
@@ -752,8 +769,7 @@ def barca(t, c):
 <div><p class="ph-intro">{b['intro']}</p><p class="lead-s">{b['lede']}</p></div>
 <div class="card card-b" data-rv><dl class="spec">{spec}</dl><a class="btn btn-dark" href="#richiesta">{t['req']}</a></div>
 </section>
-{gallery(BT_DECK, t['lang'], title=b['deck'])}
-{gallery(BT_BELOW, t['lang'], rev=True, title=b['below'])}
+{boat_gallery(t['lang'], b)}
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-dlg-h">
 <div class="rq-dlg-top"><div><p class="k">{c['rq_k']}</p><h2 id="rq-dlg-h">{c['rq_h']}</h2></div><button type="button" class="rq-x" aria-label="{lb['close']}">×</button></div>
 <div class="req-form" data-richiesta></div>
