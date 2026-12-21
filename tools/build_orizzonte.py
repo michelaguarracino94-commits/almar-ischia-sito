@@ -661,13 +661,13 @@ BT_DECK = [("1e09839c21c24aacb6ff6c811724af08", "Il prendisole a prua", "The sun
 BT_BELOW = [("d74167b9fb5d45aba20c1ef1f7c267fa", "La dinette", "The dinette"),
             ("a8422742df1a48198ce628a31addf2bf", "La cabina", "The cabin"),
             ("354e2e4be90b4382ada67c4aab894a26", "La cucina", "The galley")]
-BT_HERO = "6db904686708493aa0e72bbd1637dd97"  # 21/12: la barca in navigazione, dall'alto (prima: il primo piano della scritta)
+BT_HERO = "b05e219db1ea45c98ace220301675535"  # 21/12: foto ufficiale dello shooting (AMG04474), su richiesta di Michela
 BT = {
     "it": dict(file="flotta.html", other="fleet.html", title="La barca · Almar Ischia",
                desc="Fratelli Aprea, Sorrento 36: la barca di Almar, fino a dieci ospiti, con lo skipper a bordo.",
                k="La barca", h1="Fratelli Aprea, <i>Sorrento 36</i>",
                intro="Un Fratelli Aprea costruito a Sorrento, tenuto con cura e sempre con il nostro skipper a bordo. Per un giorno è la tua barca: un solo gruppo, fino a dieci ospiti.",
-               hero_alt="Il Fratelli Aprea Sorrento 36 in navigazione, visto dall’alto",
+               hero_alt="La prua del Fratelli Aprea Sorrento 36, con il Golfo davanti",
                lede="Un gozzo sorrentino fatto per stare in mare tutto il giorno: l’ombra del tendalino sul pozzetto, il prendisole a prua e la plancetta per scendere in acqua direttamente da poppa.",
                spec=[("Modello", "Fratelli Aprea Sorrento 36"), ("Lunghezza", "10,9 m (36 piedi)"), ("Ospiti", "Fino a 10, un solo gruppo"),
                      ("Equipaggio", "Sempre in mare con il nostro skipper a bordo"), ("A bordo si parla", "Italiano e inglese"),
@@ -681,7 +681,7 @@ BT = {
                desc="Fratelli Aprea, Sorrento 36: Almar’s boat, up to ten guests, with the skipper on board.",
                k="The boat", h1="Fratelli Aprea, <i>Sorrento 36</i>",
                intro="A Fratelli Aprea built in Sorrento, kept with care and always with our skipper on board. For a day it is your boat: one party, up to ten guests.",
-               hero_alt="The Fratelli Aprea Sorrento 36 under way, seen from above",
+               hero_alt="The bow of the Fratelli Aprea Sorrento 36, with the Gulf ahead",
                lede="A Sorrento gozzo built for whole days at sea: shade under the canopy in the cockpit, the sun pad at the bow, and the bathing platform to slip into the water straight from the stern.",
                spec=[("Model", "Fratelli Aprea Sorrento 36"), ("Length", "10.9 m (36 ft)"), ("Guests", "Up to 10, one party at a time"),
                      ("Crew", "Always out with our skipper on board"), ("Spoken on board", "Italian and English"),
@@ -761,7 +761,7 @@ def barca(t, c):
 {top_bar(t, b['file'], b['other'])}
 <main id="main">
 <section class="cover">
-<div class="cover-ph">{img(BT_HERO, 2000, 1125, alt=b['hero_alt'], lazy=False, sizes="100vw")}</div>
+<div class="cover-ph">{img(BT_HERO, 2000, 1125, ext='jpeg', alt=b['hero_alt'], lazy=False, sizes="100vw")}</div>
 <div class="cover-t wrap"><h1>{b['h1']}</h1></div>
 </section>
 {facts_line(b['line'])}
