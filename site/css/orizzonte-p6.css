@@ -9,3 +9,6 @@
   --dark:var(--ink); --action:#A31621; --action-deep:#7E1018;
   --on-dark:#FFFFFF; --on-dark-rgb:255,255,255;
 }
+/* 21/12: il bottone tondo «Richiedi una giornata» è rosso come gli altri bottoni (l'azzurro sulla fascia bianca si vedeva poco) */
+.rq-c{background:var(--action)}
+.top-req{border-color:var(--action)}
