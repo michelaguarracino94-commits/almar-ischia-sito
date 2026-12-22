@@ -117,8 +117,8 @@
   .cr a:hover .cr-go{transform:translateX(8px) rotate(-45deg)}
 }
 
-/* M14 · «Local, by local»: il titolo scivola di lato (le foto scorrono alla velocità di sempre: Michela, 22/12) */
-.lbl-t{transform:translate3d(var(--lx,0px),0,0);will-change:transform}
+/* M14 · «Local, by local» fermo: né le foto né il titolo si muovono (Michela, 22/12: «local by local non deve muoversi») */
+.lbl-row{animation:none}
 
 /* M15 · I numeri delle sezioni contano fino al loro valore */
 .num{font-variant-numeric:tabular-nums}

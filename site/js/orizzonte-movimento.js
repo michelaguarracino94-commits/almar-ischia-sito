@@ -119,7 +119,7 @@
     el.classList.add("mv-t");
     watch(el);
   };
-  $$("main h1, main h2, .lbl-t, .foot-sea, .occ h2").filter((h) => !h.closest(".hero") && !h.closest(".rq-dlg")).forEach(split);
+  $$("main h1, main h2, .foot-sea, .occ h2").filter((h) => !h.closest(".hero") && !h.closest(".rq-dlg")).forEach(split);
 
   // M6 · Linee che si disegnano
   $$(".sh").forEach((s) => { s.classList.add("mv-line"); watch(s); });
@@ -193,8 +193,6 @@
     requestAnimationFrame(loop);
   }
 
-  // M14 · «Local, by local»
-  const lbl = $(".lbl"), lblT = $(".lbl-t");
 
   // M15 · Numeri che contano
   $$(".num").forEach((n) => {
@@ -230,7 +228,7 @@
     car.addEventListener("dragstart", (e) => e.preventDefault());
   }
 
-  // Un solo ciclo per tutto ciò che dipende dallo scorrimento (M4, M7, M11, M12, M14)
+  // Un solo ciclo per tutto ciò che dipende dallo scorrimento (M4, M7, M11, M12)
   const suns = $$(".top .logo svg, .top .logo .sole");
   let lastY = scrollY, vel = 0;
   const frame = () => {
@@ -247,10 +245,6 @@
       const r = f.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) continue;
       f.style.setProperty("--py", (((r.top + r.height / 2) - vh / 2) * -0.08).toFixed(1) + "px");
-    }
-    if (lbl && lblT) {
-      const r = lbl.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) lblT.style.setProperty("--lx", ((r.top + r.height / 2 - vh / 2) * 0.25).toFixed(1) + "px");
     }
     if (++tick % 12 === 0) catchUp();
     requestAnimationFrame(frame);
