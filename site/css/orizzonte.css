@@ -35,7 +35,7 @@
   --pad:clamp(20px,5vw,80px);
   --max:1360px;
   /* ── MOVIMENTO ── */
-  --ease:var(--ease);
+  --ease:cubic-bezier(.2,.7,.2,1);   /* la morbidezza di tutti i movimenti */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}

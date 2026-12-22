@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "23"
+CSS_V = "24"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -450,9 +450,11 @@ def carta(t, c):
     def rows(items, slugs, start):
         out = ""
         for i, ((name, line, meta, price), slug) in enumerate(zip(items, slugs), start):
-            out += ('<li><a href="%s"><span class="cr-n">%02d</span><span class="cr-main"><span class="cr-h">%s</span><span class="cr-l">%s</span></span>'
+            _m, _e = US.U[slug]["img"]
+            _u = (MEDIA % (_m, _e)) + "/v1/fill/w_520,h_650,q_80/p.webp"
+            out += ('<li><a href="%s" data-img="%s"><span class="cr-n">%02d</span><span class="cr-main"><span class="cr-h">%s</span><span class="cr-l">%s</span></span>'
                     '<span class="cr-m">%s</span><span class="cr-p">%s</span><span class="cr-go" aria-hidden="true">→</span></a></li>'
-                    % (L(c["pre"] + slug + ".html"), i, name, line, meta, price))
+                    % (L(c["pre"] + slug + ".html"), _u, i, name, line, meta, price))
         return out
     lang = 1 if t["lang"] == "it" else 2
     strip = "".join('<figure data-rv>%s</figure>' % img(x[0], 600, 900, alt=x[lang], mode="fill",
@@ -907,7 +909,8 @@ def main():
 
 # Le stesse pagine con i colori delle direzioni scartate, su fondo bianco, da confrontare
 # (Michela, 19/12/2026: «mettile online come anteprime separate»). Cambia solo il foglio dei colori.
-VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8", "rosso": "Orizzonte con bottone rosso"}
+VARIANTI = {"terracotta": "Terracotta", "pompei": "Pompei", "p1": "Palette 1", "p2": "Palette 2", "p3": "Palette 3", "p4": "Palette 4", "p5": "Palette 5", "p6": "Palette 6", "p7": "Palette 7", "p8": "Palette 8", "rosso": "Orizzonte con bottone rosso", "movimento": "Movimento"}
+VARIANTI_JS = {"movimento"}  # 22/12: Michela, «metti le movimentazioni, strafare, poi riduciamo»
 
 
 def varianti():
@@ -916,6 +919,7 @@ def varianti():
         out = OUT + "-" + k
         os.makedirs(out, exist_ok=True)
         extra = link + '\n<link rel="stylesheet" href="/css/orizzonte-%s.css?v=%s">' % (k, CSS_V)
+        js = '<script src="/js/orizzonte-%s.js?v=%s" defer></script>\n</body>' % (k, CSS_V) if k in VARIANTI_JS else None
         for f in sorted(os.listdir(OUT)):
             if not f.endswith(".html"):
                 continue
@@ -923,6 +927,8 @@ def varianti():
             assert link in h, f
             h = h.replace(link, extra, 1)
             h = h.replace("<title>", "<title>[%s] " % nome, 1)
+            if js:
+                h = h.replace("</body>", js, 1)
             open(os.path.join(out, f), "w").write(h)
         print(out, "ok")
 
