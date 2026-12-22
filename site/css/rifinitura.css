@@ -1,0 +1,193 @@
+/* Rifinitura delle anteprime acqua e navy (revisione del 12 dicembre 2026).
+   Caricato solo da anteprima/acqua e anteprima/navy, dopo venezia.css: le altre anteprime restano com'erano. */
+
+/* testi piccoli: pulsanti e piè di pagina più leggibili */
+.btn,.split-txt .link,.fav .link,.boat-head .link{font-size:13px;padding:14px 24px}
+.foot a,.foot p:not(.foot-word){font-size:13px}
+
+/* ingresso delle sezioni: più breve e più corto, così il testo non resta sbiadito mentre scorri */
+.split-txt,.fav li,.fav h2,.close>*{transition-duration:.6s}
+.split-img img,.boat img,.xa-foto img{transition-duration:.9s,.6s}
+.split.wait .split-txt{transform:translateX(-24px)}
+.split.rev.wait .split-txt{transform:translateX(24px)}
+.split.wait .split-img img{transform:scale(1.05)}
+.fav.wait h2,.fav.wait li{transform:translateY(16px)}
+.fav li:nth-child(2){transition-delay:.05s}.fav li:nth-child(3){transition-delay:.1s}.fav li:nth-child(4){transition-delay:.15s}
+.boat.wait img,.xa-foto.wait img{transform:translateY(18px)}
+.boat img:nth-of-type(2),.xa-foto img:nth-child(2){transition-delay:.06s}.boat img:nth-of-type(3),.xa-foto img:nth-child(3){transition-delay:.12s}
+.close.wait>*{transform:translateY(12px)}
+
+/* schermi grandi: capitoli più larghi e meno vuoto sopra e sotto */
+@media(min-width:1400px){
+  .split,.split.rev{max-width:1480px;padding-top:clamp(70px,5.5vw,100px);padding-bottom:clamp(70px,5.5vw,100px)}
+  .split .split-img{height:clamp(540px,68vh,700px)}
+}
+
+/* home sul telefono: la spirale sta nell'angolo del riquadro, non sopra la foto */
+@media(max-width:899px){
+  .split-txt>.card-s{top:18px;right:18px;--s:58px}
+  .split-txt h2{padding-right:64px}
+}
+
+/* pagina uscita: la spirale accanto al titolo, mai sopra */
+@media(max-width:800px){
+  .xa-head{padding-top:28px}
+  .xa-big{--s:64px;top:16px;bottom:auto;right:14px}
+  .xa-head .crumb{padding-right:72px;text-align:left}
+}
+
+/* pagina uscita sul telefono: una fila di foto da scorrere, poi subito durata, prezzo e calendario */
+@media(max-width:700px){
+  .xa-foto{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-top:24px;scrollbar-width:none}
+  .xa-foto::-webkit-scrollbar{display:none}
+  .xa-foto img{flex:0 0 auto!important;width:auto!important;height:62vw!important;max-height:360px;scroll-snap-align:start}
+  #xp{display:flex!important;flex-direction:column}
+  #xp .xp-text{display:contents}
+  #xp .facts{order:1;margin-bottom:8px}
+  #xp .book{order:2}
+  #xp .xp-text>div:not(.desc){order:3}
+  #xp .desc{order:4}
+  #xp>*:not(.xp-text):not(.book){order:5}
+}
+
+/* niente fascia bianca tra «Local, by local» e il piè di pagina */
+.foot{border-top:0}
+
+/* disegni nuovi, tutti dal foglio di Almar */
+.segno.salvagente{--m:url(/img/segni/salvagente.svg)}.segno.ostrica{--m:url(/img/segni/ostrica.svg)}
+.segno.anemone{--m:url(/img/segni/anemone.svg)}.segno.conchiglietta{--m:url(/img/segni/conchiglietta.svg)}
+
+/* briciole di pane sopra le foto: bianche, leggibili */
+.phero .crumb,.phero .crumb a{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* gallerie: foto intere, stessa altezza per riga, nessun buco */
+.wall{display:flex!important;flex-wrap:wrap;gap:clamp(10px,1.2vw,18px);align-items:flex-start}
+.wall::after{display:none}.wall-br{flex-basis:100%;height:0}
+.wall>.wp{flex:1 1 260px;min-width:0;margin:0;transform:none!important}
+.wall .wp img{width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain}
+
+/* «In carta» e «Ischia in barca»: disegno sopra il nome, tutto centrato come nella carta del mare */
+.minicard li a{justify-items:center;text-align:center}
+.minicard li a .segno{--s:40px;margin:0 auto 6px;color:var(--earth)}
+.minicard .dn{font:400 clamp(19px,1.6vw,22px)/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em}
+
+/* carta del mare: più leggibile sugli schermi grandi */
+.cm-l{font-size:18px}.cm-t{font-size:15px}
+@media(min-width:1400px){.cm-cols{max-width:1200px}}
+
+/* meno spazio bianco tra le sezioni (12 dicembre: «troppo spazio bianco») */
+main .sec{padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
+.phead{padding-top:clamp(44px,5vw,72px)}
+.plede{padding-top:clamp(40px,4.5vw,64px)}
+.phead+.plede{padding-top:20px}
+.fav{padding-top:clamp(44px,4.5vw,64px);padding-bottom:clamp(44px,4.5vw,64px)}
+@media(min-width:900px){.split,.split.rev{padding-top:clamp(48px,4.5vw,72px)!important;padding-bottom:clamp(48px,4.5vw,72px)!important}}
+.close{padding-top:clamp(44px,4.5vw,68px);padding-bottom:clamp(44px,4.5vw,68px)}
+.cm{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(64px,7vw,100px)}
+.cm-head{padding-top:clamp(48px,5.5vw,80px)}
+.cm-col-b{padding-top:clamp(48px,6vw,110px)}
+.xa-head{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(56px,6vw,84px)}
+.xpage{padding-bottom:clamp(56px,6vw,90px)}
+.boat{padding-bottom:clamp(40px,4vw,60px)}
+
+/* La barca: «A bordo» su una sola colonna centrata, scheda su due colonne (niente vuoto a sinistra) */
+@media(min-width:900px){
+  .spec .two-col{grid-template-columns:1fr;max-width:1180px}
+  .spec .lh{text-align:center;max-width:44em;margin:0 auto}
+  .spec .ledger{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,64px);border-top:0}
+  .spec .ledger>div{border-top:1px solid var(--line);border-bottom:0}
+}
+/* gallerie: righe più basse, centrate */
+.wall{justify-content:center}
+
+/* audit: comandi comodi da toccare e testi minimi leggibili */
+a[hreflang]{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px}
+.foot nav a{padding-top:5px;padding-bottom:5px}
+.xa-head .label,.book .label,#xp .label{font-size:13px}
+#xp .link,.book .link{font-size:13px}
+.book small,#xp small{font-size:13px}
+
+/* testi 12 dicembre: «Can't wait to sea you» nel piè di pagina; Chi siamo senza il riquadro «For dreamers» */
+.foot-sea{font:italic 400 clamp(20px,2vw,28px)/1.25 var(--serif);margin:-6px 0 26px;text-transform:none;letter-spacing:0}
+.facts3:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot p.foot-sea{font-size:clamp(20px,2vw,28px)}
+/* 12 dicembre: modulo di richiesta, percorso, Instagram, titolo che ruota */
+.rq form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.rq .rq-wide,.rq .rq-err,.rq button,.rq .rq-note{grid-column:1/-1}
+.rq-f{display:flex;flex-direction:column;gap:6px;min-width:0;border:0;margin:0;padding:0}
+.rq label,.rq legend{font-size:13px;letter-spacing:.04em}
+.rq input:not([type=radio]),.rq select,.rq textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--paper,#fff);color:inherit}
+.rq textarea{min-height:92px;resize:vertical}
+.rq input:focus-visible,.rq select:focus-visible,.rq textarea:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.rq [aria-invalid=true],.rq .rq-miss{border-color:#a3402c}
+.rq-r{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px!important;letter-spacing:0!important}
+.rq-r input{width:18px;height:18px;accent-color:currentColor}
+.rq-lunch[hidden]{display:none}
+.rq-e,.rq-err{color:#a3402c;font-size:13px;margin:0}
+.rq-h,.rq-note{font-size:13px;opacity:.75;margin:0}
+.rq button{margin-top:4px}
+.rq-done h3{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);margin:0 0 8px}
+.rq-done:focus{outline:none}
+@media (max-width:520px){.rq form{grid-template-columns:1fr}}
+.cm-req{max-width:760px;margin:clamp(40px,6vw,72px) auto 0;padding:0 20px}
+.cm-req h2{text-align:center}
+.cm-req-p{text-align:center;max-width:560px;margin:8px auto 24px}
+.route{margin-top:28px}
+.route ol{margin:10px 0 0;padding-left:1.4em;columns:2;column-gap:28px}
+.route li{break-inside:avoid;padding:3px 0}
+@media (max-width:700px){.route ol{columns:1}}
+.facts-l{margin-bottom:8px}
+.foot-ig{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-14px 0 18px;color:inherit;opacity:.85}
+.foot-ig:hover{opacity:1}
+.rot{display:inline-grid;vertical-align:bottom;justify-items:center}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(.25em);transition:opacity .7s ease,transform .7s ease;white-space:nowrap}
+.rot>span.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rot>span{transition:none}}
+.multi .lead{margin-top:0}
+.rq .rq-or,.rq .rq-wa{grid-column:1/-1}
+.rq-or{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;opacity:.7}
+.rq-or::before,.rq-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rq-wa{text-align:center;justify-content:center}
+/* incluso a bordo */
+.incl{margin:22px 0 6px;padding:22px 24px;background:var(--sand);color:var(--ink)}
+.incl ul,.incl-band{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 22px}
+.incl li,.incl-band li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35}
+.incl .segno,.incl-band .segno{--s:34px;flex:none;color:var(--earth);margin:0}
+.incl-no{margin:16px 0 0;font-size:13px;opacity:.8}
+#xp .incl{order:1}
+.cm-always{max-width:900px;margin:clamp(40px,6vw,72px) auto 0;padding:0 20px;text-align:center}
+.cm-always .incl-band{text-align:left;margin:24px auto 0;max-width:760px}
+.cm-always-n{max-width:620px;margin:22px auto 0;font-size:14px;opacity:.85}
+/* anteprima Instagram */
+.igp{padding:clamp(48px,7vw,88px) 20px}
+.igp-in{max-width:940px;margin:0 auto;text-align:center}
+.igp-h{margin:6px 0 28px}
+.igp-card{text-align:left;background:var(--paper,#fff);border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.igp-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.igp-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--earth)}
+.igp-av .segno{--s:54px;margin:0}
+.igp-handle{font-weight:600;margin:0}
+.igp-name{margin:2px 0 0;font-size:14px}
+.igp-bio{margin:6px 0 0;font-size:14px;opacity:.8}
+.igp-follow{width:auto!important;margin:0!important}
+.igp-hl{list-style:none;display:flex;gap:18px;overflow-x:auto;margin:26px 0 22px;padding:0 0 6px;scrollbar-width:none}
+.igp-hl::-webkit-scrollbar{display:none}
+.igp-hl a{display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;text-decoration:none;min-width:72px}
+.igp-ring{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--paper,#fff);background:var(--sand);color:var(--earth);transition:transform .2s}
+.igp-hl a:hover .igp-ring{transform:scale(1.05)}
+.igp-ring .segno{--s:38px;margin:0}
+.igp-hl-t{font-size:13px;white-space:nowrap}
+.igp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.igp-post{display:block;aspect-ratio:1;overflow:hidden}
+.igp-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.igp-post:hover img{transform:scale(1.04)}
+@media (max-width:600px){.igp-head{grid-template-columns:auto 1fr}.igp-follow{grid-column:1/-1}.igp-av{width:72px;height:72px}.igp-av .segno{--s:40px}}
+/* piè di pagina: Instagram e dati legali */
+.foot-ig{width:auto;gap:10px;text-decoration:none;font-size:14px;letter-spacing:.02em}
+.foot-legal{margin-top:6px}
+.foot .foot-legal p{font-size:13px;line-height:1.6;margin:4px 0;opacity:.85;text-transform:none;letter-spacing:.01em}
+.foot .foot-legal a{display:inline;padding:0;font-size:13px;text-transform:none;letter-spacing:.01em;color:inherit}
+
+/* 16/12/2026, after the review of the opening: nothing slides in, the title cuts with the video (the round side button stays, as Michela asked) */
+html body .hero-logo,html body .hero h1,html body .hero .where{animation:none}
+html body .rot>span{transition:none;transform:none}

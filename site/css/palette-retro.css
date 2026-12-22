@@ -1,0 +1,4 @@
+/* Retro costiero: Navy #314059, Shell #FCFAF7, Sand #ECE7DB, Aqua #92B8B3, Marine #5A8282, Golden #B48749 */
+:root{--sand:#FCFAF7;--sand2:#ECE7DB;--sky:#92B8B3;--earth:#5A8282;--earth2:#314059;--ink:#314059;--muted:#4E5A6B;--line:#E2DDD0;--deep:#314059;--paper:#FCFAF7;--btn:#B48749;--btn2:#C49A60;--btn-ink:#314059}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

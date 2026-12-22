@@ -1,0 +1,4 @@
+/* Avorio: Ocean Deep Blue #5D768B, Warm Sandy Beige #C8B39B, Ivory Breeze #F8EFE5 */
+:root{--sand:#F8EFE5;--sand2:#C8B39B;--sky:#C8B39B;--earth:#5D768B;--earth2:#4A5F71;--ink:#2E3A45;--muted:#5C6670;--line:#E6DCCF;--deep:#5D768B;--paper:#F8EFE5;--btn:#5D768B;--btn2:#4A5F71;--btn-ink:#F8EFE5}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

@@ -1,0 +1,15 @@
+/* Almar · direzione «Pompei» (tavola di stile del 17/12/2026), da caricare DOPO orizzonte.css.
+   Cambia solo i colori: fondo bianco, caratteri, impaginazione, testi e foto restano quelli di Orizzonte.
+   Non è la scelta di Michela (che ha scelto Orizzonte): serve solo per il confronto finale. */
+:root{
+  --ink:#221E1B; --ink-rgb:34,30,27; --ink-deep:#120F0D;   /* nero caldo */
+  --bg:#F6F6F4; --bg-rgb:246,246,244;                       /* fondo bianco come Orizzonte (Michela, 19/12: «lo sfondo mi piace sempre bianco») */
+  --paper:#FFFFFF;
+  --stone:#DADAD5; --stone-light:#E7E6E1;                  /* pietra neutra come Orizzonte */
+  --acc:#8B2E24; --acc-t:#8B2E24;                           /* rosso Pompei: logo e bottoni */
+  --on-dark:#F2ECE3; --on-dark-rgb:242,236,227;
+  --dark:#4A5340;                                           /* oliva: fondi scuri e footer */
+  --action:var(--acc); --action-deep:#6E241C;
+}
+/* sui fondi oliva il rosso non si legge: lì i dettagli sono in ocra, come nella tavola */
+.req-card .num,.card-c .num,.gal-dark .num,.foot .sole,.cs-crew .crew-s{color:#C59A5B;border-color:#C59A5B}

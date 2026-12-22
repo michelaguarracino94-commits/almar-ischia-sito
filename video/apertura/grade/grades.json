@@ -1,0 +1,8 @@
+[
+ {"label":"A leggero","grading":{"adjust":{"blacks":0.1,"whites":-0.08,"saturation":-0.08,"temperature":0.06},
+   "secondaries":[{"key":{"hue":{"center":225,"range":30,"softness":20},"saturation":{"min":0.15,"max":1,"softness":0.1},"luma":{"min":0,"max":1,"softness":0}},"correction":{"hueShift":-10,"saturation":0,"luma":0.03}}]}},
+ {"label":"B medio","grading":{"adjust":{"blacks":0.16,"whites":-0.12,"contrast":-0.05,"saturation":-0.12,"temperature":0.1},
+   "secondaries":[{"key":{"hue":{"center":225,"range":30,"softness":20},"saturation":{"min":0.15,"max":1,"softness":0.1},"luma":{"min":0,"max":1,"softness":0}},"correction":{"hueShift":-18,"saturation":-0.05,"luma":0.06}}]}},
+ {"label":"C turchese","grading":{"adjust":{"blacks":0.18,"whites":-0.12,"contrast":-0.05,"saturation":-0.1,"temperature":0.1},
+   "secondaries":[{"key":{"hue":{"center":225,"range":30,"softness":20},"saturation":{"min":0.15,"max":1,"softness":0.1},"luma":{"min":0,"max":1,"softness":0}},"correction":{"hueShift":-26,"saturation":0,"luma":0.1}}]}}
+]

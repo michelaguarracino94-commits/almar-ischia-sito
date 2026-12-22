@@ -1,0 +1,4 @@
+/* Scoglio: #456155, #80AAA0, #B2B9B8, #B5C7D1, #E2E5E0 */
+:root{--sand:#E2E5E0;--sand2:#B2B9B8;--sky:#B5C7D1;--earth:#456155;--earth2:#36503F;--ink:#2A3A33;--muted:#4D5A54;--line:#CFD4CF;--deep:#456155;--paper:#E2E5E0;--btn:#80AAA0;--btn2:#93B8AF;--btn-ink:#1F2D27}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

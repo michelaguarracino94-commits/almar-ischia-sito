@@ -1,0 +1,4 @@
+/* Oceano: #001D39, #0A4174, #49769F, #4E8EA2, #6EA2B3, #7BBDE8, #BDD8E9 (fondo bianco aggiunto) */
+:root{--sand:#FFFFFF;--sand2:#BDD8E9;--sky:#7BBDE8;--earth:#0A4174;--earth2:#001D39;--ink:#001D39;--muted:#49769F;--line:#BDD8E9;--deep:#0A4174;--paper:#FFFFFF;--btn:#49769F;--btn2:#0A4174;--btn-ink:#FFFFFF}
+.foot{background:var(--deep)}
+.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)!important}.btn:hover{background:var(--btn2)}

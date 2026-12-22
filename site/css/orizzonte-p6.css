@@ -1,0 +1,14 @@
+/* Almar · palette proposta da Michela il 21/12/2026 (seconda serie, immagine 2), da caricare DOPO orizzonte.css.
+   Cambia solo i colori: fondo bianco, caratteri, impaginazione, testi e foto restano quelli di Orizzonte.
+   Non è una scelta: serve per il confronto. */
+:root{
+  --ink:#053C5E; --ink-rgb:5,60,94; --ink-deep:#032A43;
+  --bg:#F7F8F9; --bg-rgb:247,248,249; --paper:#FFFFFF;
+  --stone:#BFDBF7; --stone-light:#BFDBF7;
+  --acc:#BFDBF7; --acc-t:#1F7A8C; --error:#DB222A;
+  --dark:var(--ink); --action:#A31621; --action-deep:#7E1018;
+  --on-dark:#FFFFFF; --on-dark-rgb:255,255,255;
+}
+/* 21/12: il bottone tondo «Richiedi una giornata» è rosso come gli altri bottoni (l'azzurro sulla fascia bianca si vedeva poco) */
+.rq-c{background:var(--action)}
+.top-req{border-color:var(--action)}

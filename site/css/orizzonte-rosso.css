@@ -1,0 +1,5 @@
+/* Almar · Orizzonte con il bottone tondo «Richiedi una giornata» in rosso scuro (21/12/2026; Michela: «solo il bottone»).
+   Tutto il resto resta Orizzonte: blu notte, ottone per i dettagli, fondo bianco, gli altri bottoni blu notte.
+   Da caricare DOPO orizzonte.css. Non è una scelta: serve per il confronto. */
+.rq-c{background:#A31621}
+.top-req{border-color:#A31621}

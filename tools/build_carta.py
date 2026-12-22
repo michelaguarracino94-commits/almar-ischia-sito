@@ -1,0 +1,75 @@
+M="https://static.wixstatic.com/media/600071_"
+from build_pages_photos import P  # one list of photos for every builder
+# slug, photo, (name, line, time, price) per lang
+I=[("full",[
+("ischia-round-the-island","sa",("Ischia, round the island","Punta Imperatore · Sorgeto · Sant’Angelo · the Maronti · the Castello Aragonese","09:00–16:00 · four swims","1.500"),
+ ("Ischia, il giro dell’isola","Punta Imperatore · Sorgeto · Sant’Angelo · i Maronti · il Castello Aragonese","09:00–16:00 · quattro bagni","1.500")),
+("ischia-and-procida","pr",("Ischia and Procida","the coast of Ischia, then Procida and its little harbours seen from the water","two islands","1.700"),
+ ("Ischia e Procida","la costa di Ischia, poi Procida e i suoi porticcioli visti dal mare","due isole","1.700")),
+("capri","ca",("Capri","open sea both ways, the Faraglioni from below, three hours on the island while we wait offshore","08:30–17:30","1.950"),
+ ("Capri","mare aperto all’andata e al ritorno, i Faraglioni dal basso, tre ore sull’isola mentre ti aspettiamo alla boa","08:30–17:30","1.950")),
+("amalfi-and-positano","po",("Amalfi and Positano","the Gulf at first light, moored off Positano, Amalfi ashore, the fjord of Furore","08:30–17:30","2.300"),
+ ("Amalfi e Positano","il Golfo alle prime luci, Positano alla boa, Amalfi a terra, il fiordo di Furore","08:30–17:30","2.300")),
+("sorrento",None,("Sorrento","across the Gulf, the town on its cliffs seen from the sea, then time ashore","[hours]","[price]"),
+ ("Sorrento","attraverso il Golfo, il paese sulle falesie visto dal mare, poi il tempo a terra","[orari]","[prezzo]")),
+("ventotene","vt",("Ventotene","open sea to the Pontine islands, and a Roman harbour cut into the rock","[hours]","2.300"),
+ ("Ventotene","in mare aperto fino alle isole Pontine, e un porto romano scavato nella roccia","[orari]","2.300"))]),
+("half",[
+("ischia-half-day","pl",("Ischia, half a day","the west side of the island, two swims","14:00–17:30 or 09:30–13:00","[price]"),
+ ("Ischia, mezza giornata","il lato ovest dell’isola, due bagni","14:00–17:30 o 09:30–13:00","[prezzo]")),
+("sant-angelo-and-ischia-ponte","ip",("Sant’Angelo and Ischia Ponte","the quiet months: round the island, an hour ashore at each","April, May, October, November","[price]"),
+ ("Sant’Angelo e Ischia Ponte","i mesi tranquilli: il giro dell’isola, un’ora a terra in ciascuno","aprile, maggio, ottobre, novembre","[prezzo]")),
+("the-sunset","su",("The sunset","a cove to ourselves while the sun goes down behind Punta Imperatore","about 18:00–21:00","400"),
+ ("Il tramonto","una caletta tutta per noi mentre il sole scende dietro Punta Imperatore","circa 18:00–21:00","400")),
+("dinner-in-procida","pc",("Dinner in Procida","into the Corricella at dusk; we wait offshore while you dine","from 18:30","500"),
+ ("Cena a Procida","alla Corricella all’imbrunire; restiamo alla boa mentre ceni","dalle 18:30","500"))])]
+L={"en":dict(file="experiences.html",other="esperienze.html",title="Almar Ischia · The sea menu",kicker="Marina di Forio · Ischia",h="The sea menu",
+ intro="Private days on our Fratelli Aprea, one party on board at a time, up to ten guests.",
+ full="Full days",half="Half days and evenings",from_="from",cur="€",
+ pair="With a full day",pairs=[("Lunch on board, at anchor","200 per boat"),("Lunch ashore: you choose the table, or we suggest one","the bill is yours")],
+ tr="Transfers",trl="Naples · Procida · Capri · Sorrento · Positano · Amalfi",trn="private, both ways, luggage on board · day and night · quoted on request",
+ off="Off the menu",offn="Your own day",offl="a different route, a longer day, something to celebrate",offp="on request",
+ fine=["Prices per boat, VAT included, skipper on board. Prices shown are for April, May, October and November; June and September, July and August cost more.",
+       "A 30% deposit confirms the day, the balance is due 24 hours before. If the sea says no, we tell you at least 24 hours ahead: we pick another date or refund you."],
+ book="Plan your own day",wa="Write to us",bookh="experience.html?slug=your-own-day"),
+ "it":dict(file="esperienze.html",other="experiences.html",title="Almar Ischia · La carta del mare",kicker="Marina di Forio · Ischia",h="La carta del mare",
+ intro="Giornate private sul nostro Fratelli Aprea, un solo gruppo a bordo, fino a dieci ospiti.",
+ full="Giornate intere",half="Mezze giornate e sera",from_="da",cur="€",
+ pair="Con le giornate intere",pairs=[("Pranzo a bordo, alla boa","200 a barca"),("Pranzo a terra: il tavolo lo scegli tu, o te lo suggeriamo noi","il conto è vostro")],
+ tr="Transfer",trl="Napoli · Procida · Capri · Sorrento · Positano · Amalfi",trn="privati, nei due sensi, bagagli a bordo · giorno e notte · preventivo su richiesta",
+ off="Fuori carta",offn="La tua giornata",offl="un percorso diverso, una giornata più lunga, qualcosa da festeggiare",offp="su richiesta",
+ fine=["Prezzi a barca, IVA inclusa, skipper a bordo. I prezzi indicati valgono ad aprile, maggio, ottobre e novembre; giugno e settembre, luglio e agosto costano di più.",
+       "Un acconto del 30% conferma la giornata, il saldo è 24 ore prima. Se il mare non lo permette te lo diciamo almeno 24 ore prima: scegliamo un’altra data o ti rimborsiamo."],
+ book="Organizza la tua giornata",wa="Scrivici",bookh="esperienza.html?slug=your-own-day")}
+def price(v,l,i):
+    if v.startswith("["): return f'<span class="pr ph">{v}</span>'
+    return f'<span class="pr"><small>{l["from_"]}</small> {l["cur"]}{"" if i else ""} {v.replace(".",",") if i==0 else v}</span>'
+def menu_body(i):
+    lang=("en","it")[i]; l=L[lang]
+    exp="experience.html" if lang=="en" else "esperienza.html"
+    cols={"full":"","half":"","pair":""}
+    for key,items in I:
+        rows=""
+        for slug,ph,en,it in items:
+            n,line,time,pv=(en,it)[i]
+            img=f' data-img="{M}{P[ph]}" data-alt="{n}"' if ph else ""
+            rows+=f'<li><a class="plate" href="{exp}?slug={slug}"{img}><span class="dn">{n}</span><span class="dl">{line}</span><span class="dt">{time}{" · " if time else ""}{price(pv,l,i)}</span></a></li>'
+        cols[key]=f'<section class="course"><h2 class="ct"><span>{l[key]}</span></h2><ul>{rows}</ul></section>'
+        if key=="full":
+            cols["pair"]=f'<section class="course pair"><h2 class="ct"><span>{l["pair"]}</span></h2><ul>'+"".join(f'<li><span class="dn sm">{a}</span><span class="dt">{b}</span></li>' for a,b in l["pairs"])+'</ul></section>'
+    tr=f'<section class="course"><h2 class="ct"><span>{l["tr"]}</span></h2><ul><li><a class="plate" href="{exp}?slug=transfer-naples" data-img="{M}{P["he"]}" data-alt="{l["tr"]}"><span class="dn tr">{l["trl"]}</span><span class="dl">{l["trn"]}</span></a></li></ul></section>'
+    off=f'<section class="course"><h2 class="ct"><span>{l["off"]}</span></h2><ul><li><a class="plate" href="{exp}?slug=your-own-day" data-img="{M}{P["pl"]}" data-alt="{l["offn"]}"><span class="dn">{l["offn"]}</span><span class="dl">{l["offl"]}</span><span class="dt">{l["offp"]}</span></a></li></ul></section>'
+    pc=f'<figure class="menu-pc" id="menu-pc"><img src="{M}{P["sa"]}" alt="" width="400" height="300"><figcaption>{"Sant’Angelo"}</figcaption></figure>'
+    secs=f'<div class="menu-cols"><div class="col">{cols["full"]}</div><div class="col">{cols["half"]}{cols["pair"]}</div><div class="col">{pc}{tr}{off}</div></div>'
+    fine="".join(f"<p>{x}</p>" for x in l["fine"])
+    return f'''<div class="table"><article class="menu">
+<header class="menu-head">
+<h1>{l["h"]}</h1>
+<p class="menu-intro">{l["intro"]}</p>
+</header>
+{secs}
+<footer class="menu-foot">
+<div class="fine"><p class="sign">Almar · Marina di Forio, Ischia</p>{fine}</div>
+<div class="acts"><a class="btn" href="{l["bookh"]}">{l["book"]}</a><span class="wa">WhatsApp {("[number]","[numero]")[i]}</span></div>
+</footer>
+</article></div>'''
