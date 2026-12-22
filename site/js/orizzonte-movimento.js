@@ -194,8 +194,7 @@
   }
 
   // M14 · «Local, by local»
-  const lbl = $(".lbl"), lblT = $(".lbl-t"), lblRow = $(".lbl-row");
-  const lblAnims = lblRow && lblRow.getAnimations ? lblRow.getAnimations() : [];
+  const lbl = $(".lbl"), lblT = $(".lbl-t");
 
   // M15 · Numeri che contano
   $$(".num").forEach((n) => {
@@ -252,7 +251,6 @@
     if (lbl && lblT) {
       const r = lbl.getBoundingClientRect();
       if (r.bottom > 0 && r.top < vh) lblT.style.setProperty("--lx", ((r.top + r.height / 2 - vh / 2) * 0.25).toFixed(1) + "px");
-      for (const a of lblAnims) a.playbackRate = 1 + Math.min(10, Math.abs(vel) * 0.6);
     }
     if (++tick % 12 === 0) catchUp();
     requestAnimationFrame(frame);

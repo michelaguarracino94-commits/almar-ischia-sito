@@ -84,8 +84,8 @@
 /* M10 · Il bottone tondo respira: un'onda parte ogni pochi secondi */
 @media (min-width:1101px){
   .rq-c{position:relative}
-  .rq-c::after,.rq-c::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--acc);animation:mvRipple 3.2s var(--mv-ease) infinite}
-  .rq-c::before{animation-delay:1.6s}
+  .rq-c::after,.rq-c::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--acc);animation:mvRipple 7s var(--mv-ease) infinite}
+  .rq-c::before{animation-delay:3.5s}  /* 22/12, Michela: respira più lentamente */
 }
 @keyframes mvRipple{from{transform:scale(1);opacity:.8}to{transform:scale(2.1);opacity:0}}
 
@@ -117,20 +117,16 @@
   .cr a:hover .cr-go{transform:translateX(8px) rotate(-45deg)}
 }
 
-/* M14 · «Local, by local»: le foto corrono più veloci quando scorri, il titolo scivola di lato */
+/* M14 · «Local, by local»: il titolo scivola di lato (le foto scorrono alla velocità di sempre: Michela, 22/12) */
 .lbl-t{transform:translate3d(var(--lx,0px),0,0);will-change:transform}
 
 /* M15 · I numeri delle sezioni contano fino al loro valore */
 .num{font-variant-numeric:tabular-nums}
 
-/* M16 · Il footer: ALMAR si apre lettera per lettera, sotto «sea» corre un'onda */
+/* M16 · Il footer: ALMAR si apre lettera per lettera, «sea» è inclinata */
 .foot .logo-w{transition:letter-spacing 2s var(--mv-ease);letter-spacing:-.1em}
 .foot.in .logo-w{letter-spacing:.32em}
-.foot-sea i{position:relative;display:inline-block}
-.foot-sea i::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-10px;height:8px;opacity:.9;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23A8834B' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0/24px 8px;
-  animation:mvWave 1.6s linear infinite}
-@keyframes mvWave{to{background-position:24px 0}}
+.foot-sea i{display:inline-block;transform:skewX(-14deg);transform-origin:bottom;margin:0 .12em 0 .04em}  /* 22/12, Michela: niente onda, solo «sea» inclinata */
 
 /* M17 · Le foto della galleria della barca respirano (zoom lento continuo) */
 .gal-main img.on{animation:kb 9s ease-out both}
