@@ -56,10 +56,11 @@
 
 /* M7 · Le foto si scoprono con un sipario e si assestano; le grandi scorrono più lente della pagina */
 .mv-img{overflow:hidden}
-.mv-img img{clip-path:inset(0 0 100% 0);transform:translate3d(0,var(--py,0px),0) scale(1.25);
+.mv-img img{clip-path:inset(0 0 100% 0);transform:scale(1.25);translate:0 var(--py,0px);backface-visibility:hidden;
   transition:clip-path 1.4s var(--mv-ease),transform 1.8s var(--mv-ease)}
-.mv-img.in img{clip-path:inset(0);transform:translate3d(0,var(--py,0px),0) scale(var(--sc,1))}
-.mv-par.in img{--sc:1.14;transition:clip-path 1.4s var(--mv-ease),transform .2s linear}
+.mv-img.in img{clip-path:inset(0);transform:scale(var(--sc,1))}
+/* la parallasse usa «translate», separato dallo zoom e senza transizione: segue lo scorrimento nello stesso istante (22/12: tremava) */
+.mv-par.in img{--sc:1.14}
 
 /* M8 · Le schede si inclinano verso il mouse, con un riflesso di luce */
 @media (pointer:fine){
@@ -90,11 +91,11 @@
 @keyframes mvRipple{from{transform:scale(1);opacity:.8}to{transform:scale(2.1);opacity:0}}
 
 /* M11 · Il sole del logo gira mentre scorri */
-.top .logo svg,.top .logo .sole{transition:transform .2s linear;transform:rotate(var(--sun,0deg))}
+.top .logo svg,.top .logo .sole{will-change:transform}  /* la rotazione la scrive lo script, senza transizione (tremava) */
 
 /* M12 · Apertura: il video si avvicina piano e scorre più lento del testo, che sale e svanisce */
-.hero-media{transform:translate3d(0,var(--hy,0px),0) scale(calc(1.06 + var(--hs,0)));will-change:transform}
-.hero-txt{transform:translate3d(0,var(--ty,0px),0);opacity:var(--to,1);will-change:transform,opacity}
+@media (pointer:fine){.hero-media{transform:translate3d(0,var(--hy,0px),0) scale(calc(1.06 + var(--hs,0)));will-change:transform}}
+@media (pointer:fine){.hero-txt{transform:translate3d(0,var(--ty,0px),0);opacity:var(--to,1);will-change:transform,opacity}}
 .hero-txt>*{animation:mvUp 1.4s var(--mv-ease) both}
 .hero-txt>*:nth-child(2){animation-delay:.12s}.hero-txt>*:nth-child(3){animation-delay:.24s}.hero-txt>*:nth-child(4){animation-delay:.36s}
 .hero .hero-mark{animation:mvUp 1.6s var(--mv-ease) .2s both}
@@ -105,9 +106,9 @@
 
 /* M13 · La carta: passando su una giornata, la sua foto segue il mouse; la riga si apre */
 .mv-peek{position:fixed;left:0;top:0;z-index:30;width:260px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;
-  opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg)) scale(.7);transition:opacity .35s,transform .1s linear;
+  opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg));transition:opacity .35s;will-change:transform;
   box-shadow:0 30px 60px -20px rgba(var(--ink-rgb),.45)}
-.mv-peek.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg)) scale(1)}
+.mv-peek.on{opacity:1}
 .mv-peek img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1s var(--mv-ease)}
 .mv-peek.on img{transform:none}
 @media (pointer:fine){
@@ -142,7 +143,9 @@
 .days-car{cursor:grab}
 .days-car.drag{cursor:grabbing}
 .days-car li{transition:transform .6s var(--mv-ease)}
+.days-car.drag{scroll-snap-type:none;scroll-behavior:auto}  /* l'aggancio delle schede combatteva il trascinamento */
 .days-car.drag li{transform:skewX(var(--sk,0deg)) scale(.97)}
+.days-car.drag .mv-tilt{transform:none!important}
 
 @media (prefers-reduced-motion:reduce){
   .mv-intro,.mv-wipe,.mv-cur,.mv-ring,.mv-peek,.mv-prog,.mv-scroll{display:none!important}

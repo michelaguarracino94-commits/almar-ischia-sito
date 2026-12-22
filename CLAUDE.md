@@ -45,8 +45,9 @@ Sito di Almar Ischia (charter, tour e transfer da Marina di Forio). Leggi `docs/
 - Caratteri scelti da Michela: Bebas Neue per i titoli, Gambetta per i corsivi, Figtree per i testi.
 - Stili delle anteprime: `site/css/palette-acqua.css` e `palette-navy.css` (colori), più `venezia.css`, `caratteri.css` e `rifinitura.css`, comuni a tutte e due. `site/css/almar.css` (Cormorant Garamond + Jost) vale per il sito online.
 - Un disegno di Almar per ogni sezione (i segni vettoriali tratti dai suoi fogli di disegni).
-- Animazioni solo dove Michela le ha chieste: video della barca in apertura (quattro clip in sequenza al centro, una a sinistra e una a destra, tutte dalla cartella Drive e caricate in Wix Media; sui telefoni i video laterali non si caricano), disegni che oscillano, schede e foto che reagiscono al passaggio del mouse, il blocco «Local, by local» con le foto che scorrono, il titolo della home che cambia destinazione. Niente altro.
+- Animazioni solo dove Michela le ha chieste: video della barca in apertura (quattro clip in sequenza al centro, una a sinistra e una a destra, tutte dalla cartella Drive e caricate in Wix Media; sui telefoni i video laterali non si caricano), disegni che oscillano, schede e foto che reagiscono al passaggio del mouse, il blocco «Local, by local» (foto ferme dal 22/12: Michela, «non deve muoversi»), il titolo della home che cambia destinazione. Niente altro.
 - Riferimenti e divieti di stile: in `PRODUCT.md`.
+- **Movimento (22/12/2026):** anteprima `site/anteprima/orizzonte-movimento/` con effetti «esagerati» da ridurre insieme a Michela; tutti in `site/css/orizzonte-movimento.css` e `site/js/orizzonte-movimento.js`, numerati M1…M19. Già tolti: l'accelerazione e lo scorrimento di «Local, by local», l'onda sotto «sea» (ora solo inclinata). Il bottone tondo respira lentamente.
 - Video: si lavora sempre con la skill HyperFrames (progetto in `video/apertura/`). Per le revisioni si usano i suoi comandi di controllo: `check`, `snapshot --review`, `measure`, e il risultato va in `video/apertura/REVIEW.md`.
 
 ## Wix

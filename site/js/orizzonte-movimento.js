@@ -131,31 +131,41 @@
   const par = $$(".feat-img, .boat-g .b1, .us-mood figure").filter((f) => f.querySelector("img"));
   par.forEach((f) => { f.classList.add("mv-par", "mv-img"); watch(f); });
 
-  // M8 · Schede che si inclinano
+  // M8 · Schede che si inclinano.
+  // 22/12, contro i tremolii: il mouse si misura sul contenitore che resta fermo (la scheda inclinata cambierebbe forma
+  // sotto il mouse e farebbe entrare e uscire di continuo), e ogni scrittura aspetta il fotogramma successivo.
   if (fine) {
-    $$(".days-l a, .card, .igp-card, .us-cards .card").forEach((c) => {
+    $$(".days-l a, .card, .igp-card").forEach((c) => {
       c.classList.add("mv-tilt");
-      c.addEventListener("mousemove", (e) => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.classList.add("hov");
-        c.style.setProperty("--rx", ((0.5 - y) * 7).toFixed(2) + "deg");
-        c.style.setProperty("--ry", ((x - 0.5) * 9).toFixed(2) + "deg");
+      const host = c.matches(".days-l a") ? c.parentElement : c;
+      let raf = 0, ev = null;
+      const paint = () => {
+        raf = 0;
+        const r = host.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+        c.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
         c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
         c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-      });
-      c.addEventListener("mouseleave", () => { c.classList.remove("hov"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+      };
+      host.addEventListener("mouseenter", () => c.classList.add("hov"));
+      host.addEventListener("mousemove", (e) => { ev = e; if (!raf) raf = requestAnimationFrame(paint); });
+      host.addEventListener("mouseleave", () => { if (raf) cancelAnimationFrame(raf); raf = 0; c.classList.remove("hov"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
     });
 
-    // M9 · Bottoni magnetici
+    // M9 · Bottoni magnetici.
+    // 22/12, contro i tremolii: il centro si misura una volta sola, quando il mouse entra e il bottone è ancora fermo
+    // (prima si rimisurava il bottone già spostato, il centro cambiava e il bottone lo inseguiva: oscillava).
     $$(".btn, .car-b, .rq-c, .igp-hl a").forEach((b) => {
       b.classList.add("mv-mag");
       const host = b.classList.contains("rq-c") ? b.closest(".top-req") : b;
-      host.addEventListener("mousemove", (e) => {
-        const r = b.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.transform = `translate(${dx * 0.25}px,${dy * 0.35}px)`;
-      });
-      host.addEventListener("mouseleave", () => { b.style.transform = ""; });
+      let cx = 0, cy = 0, raf = 0, ev = null;
+      const paint = () => {
+        raf = 0;
+        b.style.transform = `translate(${Math.round((ev.clientX - cx) * 0.25)}px,${Math.round((ev.clientY - cy) * 0.35)}px)`;
+      };
+      host.addEventListener("mouseenter", () => { const r = b.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; });
+      host.addEventListener("mousemove", (e) => { ev = e; if (!raf) raf = requestAnimationFrame(paint); });
+      host.addEventListener("mouseleave", () => { if (raf) cancelAnimationFrame(raf); raf = 0; b.style.transform = ""; });
     });
   }
 
@@ -177,7 +187,7 @@
     document.body.appendChild(peek);
     const img = peek.querySelector("img");
     rows.forEach((a) => {
-      a.addEventListener("mouseenter", () => { if (img.getAttribute("src") !== a.dataset.img) img.src = a.dataset.img; peekOn = true; peek.classList.add("on"); });
+      a.addEventListener("mouseenter", () => { if (img.getAttribute("src") !== a.dataset.img) img.src = a.dataset.img; if (!peekOn) { px = mx + 40; py = my - 160; } peekOn = true; peek.classList.add("on"); });
       a.addEventListener("mouseleave", () => { peekOn = false; peek.classList.remove("on"); });
     });
     px = mx; py = my;
@@ -228,27 +238,34 @@
     car.addEventListener("dragstart", (e) => e.preventDefault());
   }
 
-  // Un solo ciclo per tutto ciò che dipende dallo scorrimento (M4, M7, M11, M12)
-  const suns = $$(".top .logo svg, .top .logo .sole");
-  let lastY = scrollY, vel = 0;
+  // Un solo ciclo per tutto ciò che dipende dallo scorrimento (M4, M7, M11, M12).
+  // 22/12, contro i tremolii: lavora solo quando la pagina si è mossa; prima legge tutte le misure, poi scrive;
+  // sui telefoni niente parallasse (lo scorrimento del dito e i calcoli non vanno a tempo e l'immagine trema).
+  const suns = fine ? $$(".top .logo svg, .top .logo .sole") : [];
+  const parOn = fine ? par : [];
+  const heroOn = fine && heroMedia;
+  let lastY = -1, lastH = -1, tick = 0;
   const frame = () => {
-    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    vel = vel * 0.9 + (y - lastY) * 0.1; lastY = y;
-    prog.style.transform = `scaleY(${max > 0 ? Math.min(1, y / max) : 0})`;
-    suns.forEach((s) => s.style.setProperty("--sun", (y * 0.12).toFixed(1) + "deg"));
-    if (heroMedia && y < vh * 1.2) {
-      heroMedia.style.setProperty("--hy", (y * 0.35).toFixed(1) + "px");
-      heroMedia.style.setProperty("--hs", (y / vh * 0.12).toFixed(3));
-      if (heroTxt) { heroTxt.style.setProperty("--ty", (-y * 0.25).toFixed(1) + "px"); heroTxt.style.setProperty("--to", Math.max(0, 1 - y / (vh * 0.6)).toFixed(3)); }
-    }
-    for (const f of par) {
-      const r = f.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      f.style.setProperty("--py", (((r.top + r.height / 2) - vh / 2) * -0.08).toFixed(1) + "px");
+    const y = scrollY, vh = innerHeight;
+    if (y !== lastY || vh !== lastH) {
+      lastY = y; lastH = vh;
+      const max = document.documentElement.scrollHeight - vh;
+      const pos = [];
+      for (const f of parOn) {
+        const r = f.getBoundingClientRect();
+        pos.push(r.bottom < 0 || r.top > vh ? null : Math.round(((r.top + r.height / 2) - vh / 2) * -0.08));
+      }
+      prog.style.transform = `scaleY(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`;
+      for (const s of suns) s.style.transform = `rotate(${Math.round(y * 0.12)}deg)`;
+      if (heroOn && y < vh * 1.2) {
+        heroMedia.style.setProperty("--hy", Math.round(y * 0.35) + "px");
+        heroMedia.style.setProperty("--hs", (y / vh * 0.12).toFixed(3));
+        if (heroTxt) { heroTxt.style.setProperty("--ty", Math.round(-y * 0.25) + "px"); heroTxt.style.setProperty("--to", Math.max(0, 1 - y / (vh * 0.6)).toFixed(3)); }
+      }
+      parOn.forEach((f, k) => { if (pos[k] !== null) f.style.setProperty("--py", pos[k] + "px"); });
     }
     if (++tick % 12 === 0) catchUp();
     requestAnimationFrame(frame);
   };
-  let tick = 0;
   requestAnimationFrame(frame);
 })();
