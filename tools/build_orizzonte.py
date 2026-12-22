@@ -17,7 +17,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site", "anteprima", "orizzonte")
-CSS_V = "25"
+CSS_V = "26"
 
 SOLE = open(os.path.join(ROOT, "site", "img", "segni", "sole.svg")).read().strip()
 SOLE = SOLE.replace("<svg ", '<svg class="sole" aria-hidden="true" focusable="false" ', 1)
@@ -300,12 +300,8 @@ def page(t):
 <div class="occ-p">{"".join('<p>%s</p>' % p for p in t['occ_p'])}<a class="btn btn-dark" href="{L(t['occ_href'])}">{t['occ_btn']}</a></div>
 </section>
 <section class="igp wrap" aria-label="Instagram">
-<header class="sh"><p class="num">05</p><h2>{t['ig_h']}</h2></header>
-<div class="igp-card">
-<div class="igp-head"><span class="igp-av">{SOLE}</span><div><p class="igp-handle">almar.ischia</p><p class="igp-bio">{t['ig_bio']}</p></div><a class="btn btn-dark" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">{t['ig_follow']}</a></div>
-<ul class="igp-hl">{hl}</ul>
-<div class="igp-grid">{ig}</div>
-</div>
+<header class="sh igp-sh"><p class="num">05</p><h2>{t['ig_h']}</h2><a class="igp-at" href="https://www.instagram.com/almar.ischia/" target="_blank" rel="noopener">@almar.ischia</a></header>
+<div class="igp-row">{ig}</div>
 </section>
 <footer class="foot">
 {logo(tag="div", cls="logo logo-big")}

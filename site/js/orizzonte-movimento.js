@@ -80,7 +80,7 @@
     requestAnimationFrame(loop);
     document.addEventListener("mouseover", (e) => {
       const t = e.target;
-      const look = t.closest("a figure, a img, .gal-main, .igp-grid a");
+      const look = t.closest("a figure, a img, .gal-main, .igp-row a");
       const link = t.closest("a, button, summary, label, select, input, textarea");
       ring.classList.toggle("look", !!look);
       ring.classList.toggle("link", !look && !!link);

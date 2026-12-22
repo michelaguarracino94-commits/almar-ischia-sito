@@ -134,9 +134,9 @@
 
 /* M18 · La griglia di Instagram: le foto si girano come cartoline al passaggio */
 @media (pointer:fine){
-  .igp-grid a{display:block;overflow:hidden;perspective:800px}
-  .igp-grid img{transition:transform .9s var(--mv-ease),filter .6s}
-  .igp-grid a:hover img{transform:scale(1.08) rotate(-1.5deg);filter:saturate(1.15)}
+  .igp-row a{display:block;overflow:hidden;perspective:800px}
+  .igp-row img{transition:transform .9s var(--mv-ease),filter .6s}
+  .igp-row a:hover img{transform:scale(1.08) rotate(-1.5deg);filter:saturate(1.15)}
 }
 
 /* M19 · Il carosello delle giornate si piega leggermente mentre lo trascini */
