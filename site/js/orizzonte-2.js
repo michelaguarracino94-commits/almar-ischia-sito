@@ -29,14 +29,37 @@ $(".rq-x").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => body.classList.remove("dlg-on"));
 
-// Le giornate in home: la foto accanto segue la riga su cui passi
-const ph = $$(".dy-p");
-$$(".dy-t [data-i]").forEach((a) => ["pointerenter", "focus"].forEach((ev) => a.addEventListener(ev, () => ph.forEach((p, i) => p.classList.toggle("on", i === +a.dataset.i)))));
+// Le giornate in home: la foto accanto segue la riga su cui passi.
+// Su computer, quando la sezione compare, le foto scorrono da sole una volta; si fermano appena tocchi l'elenco.
+const ph = $$(".dy-p"), rows = $$(".dy-t [data-i]");
+const day = (n) => { ph.forEach((p, i) => p.classList.toggle("on", i === n)); rows.forEach((a, i) => a.classList.toggle("cur", i === n)); };
+let tour = 0;
+rows.forEach((a) => ["pointerenter", "focus"].forEach((ev) => a.addEventListener(ev, () => { clearInterval(tour); tour = -1; day(+a.dataset.i); })));
+if (rows.length && !still && matchMedia("(min-width:901px)").matches) {
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect(); if (tour) return;
+    let n = 0; day(0);
+    tour = setInterval(() => { n += 1; day(n % rows.length); if (n === rows.length) clearInterval(tour); }, 2600);
+  }, { threshold: .5 });
+  io.observe($(".dy"));
+}
 
-// Le foto grandi si scoprono una volta sola
+// Movimento: ogni elemento compare una volta sola, quando ci arrivi. Chi è già sullo schermo resta fermo.
 if (!still) {
-  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }, { threshold: .12 });
-  $$("[data-rv]").forEach((f) => { if (f.getBoundingClientRect().top > innerHeight) { f.classList.add("rv"); io.observe(f); } });
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("seen"); io.unobserve(e.target); }
+  }, { threshold: .1, rootMargin: "0px 0px -5% 0px" });
+  const show = (sel, cls) => {
+    const g = new Map();
+    $$(sel).filter((x) => !x.closest(".in2, dialog") && x.getBoundingClientRect().top > innerHeight * .95).forEach((x) => {
+      const k = x.parentElement, n = g.get(k) || 0; g.set(k, n + 1);
+      x.style.setProperty("--n", Math.min(n, 6)); x.classList.add(cls); io.observe(x);
+    });
+  };
+  show("[data-rv], .dy-s, .rt-p figure, .st figure, .ig-r a", "rv");
+  show("main h2, .ld p, .dy-t li, .rt-t li, .inc li, .nf li, .hw li, .fq details, .tl li, .tre li, .ln2 p, .ln2 dl, .ln2-d>div, .sp-t p, .sp-t dl, .cw li, .cw dl, .two p, .ft-sea", "up");
+  show(".sg, .ln2>img", "dr");
 }
 
 // Il titolo cambia con l'inquadratura del video (stessi tempi di Orizzonte)
