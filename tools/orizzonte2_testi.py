@@ -32,6 +32,34 @@ LAND = {
 }
 NO = {"it": "ormeggio, tassa di sbarco, altri vini e bottiglie dalla cantinetta di bordo", "en": "mooring, landing tax, other wines and bottles from the cellar on board"}
 
+# Michela, 29/12: nelle altre uscite solo le mete principali, senza sequenza di tappe; le soste dipendono dal mare e dal meteo
+SEE = {
+    "capri": {
+        "it": ["I Faraglioni si vedono dal basso e, se il mare lo permette, si passa sotto l’arco del Faraglione di Mezzo. Poi le grotte lungo la costa.",
+               "Dove fermarci per il bagno e per il pranzo lo decidiamo quel giorno: le soste dipendono dal mare e dal meteo."],
+        "en": ["You see the Faraglioni from below and, if the sea allows, we go through the arch of the middle stack. Then the sea caves along the coast.",
+               "We decide on the day where to stop for a swim and for lunch: the stops depend on the sea and the weather."]},
+    "amalfi-and-positano": {
+        "it": ["Positano, con le case una sopra l’altra fino alla montagna. Amalfi, con il campanile del Duomo visto dall’acqua. E il fiordo di Furore.",
+               "Dove fermarci per il bagno e per il pranzo lo decidiamo quel giorno: le soste dipendono dal mare e dal meteo."],
+        "en": ["Positano, its houses stacked up to the mountain. Amalfi, the cathedral bell tower seen from the water. And the Furore fjord.",
+               "We decide on the day where to stop for a swim and for lunch: the stops depend on the sea and the weather."]},
+    "ischia-and-procida": {
+        "it": ["Ischia è come nel giro dell’isola, con meno soste. Procida si gira tutta dal mare, e davanti alla Corricella ci si ferma per un bagno.",
+               "Le altre soste le decidiamo quel giorno: dipendono dal mare e dal meteo."],
+        "en": ["Ischia is as on the round-the-island day, with fewer stops. We go all the way round Procida by sea, and stop for a swim off the Corricella.",
+               "The other stops we decide on the day: they depend on the sea and the weather."]},
+    # la mezza giornata è il giro dell'isola: come lì, nessun posto con il nome
+    "ischia-half-day": {
+        "it": ["Ci fermiamo per il bagno, e l’aperitivo è a bordo. A disposizione hai teli e attrezzatura da snorkeling.",
+               "Dove fermarci lo decidiamo quel giorno: le soste dipendono dal mare e dal meteo. Se c’è un posto che vuoi vedere, diccelo."],
+        "en": ["We stop to swim, and the aperitivo is on board. Towels and snorkelling gear are there for you.",
+               "We decide on the day where to stop: it depends on the sea and the weather. If there’s a place you’d like to see, tell us."]},
+}
+SEE_H = {"it": "Cosa vedi", "en": "What you’ll see"}
+SEA = {"it": "Le soste dipendono dal mare e dal meteo: le decidiamo quel giorno.", "en": "The stops depend on the sea and the weather: we decide on the day."}
+SEA_IN = ("ventotene", "sorrento", "the-sunset", "sant-angelo-and-ischia-ponte")
+
 LINE = {
     "it": {"ischia-round-the-island": "Tutta l’isola dal mare, con le soste scelte in base al vento e al mare di quel giorno",
            "capri": "Mare aperto all’andata e al ritorno, i Faraglioni dal basso, le grotte lungo la costa",
@@ -60,18 +88,17 @@ X = {
                    stops=["We stop several times to swim, in no hurry. Towels and snorkelling gear are on board.",
                           "Lunch comes halfway through the day, moored offshore. The aperitivo is whenever you feel like it, before a swim or on the way home.",
                           "We decide where to stop that morning, going by the weather and the state of the sea. If there’s a place you’d like to see, tell us: if the sea allows, we’ll go."])},
-    "ischia-and-procida": {"it": dict(route={4: None}), "en": dict(route={4: None})},
     "capri": {
         "it": dict(lede="Mare aperto all’andata e al ritorno, i Faraglioni visti dal basso, le grotte lungo la costa e il tempo per un bagno davanti all’isola.",
-                   route={3: "Il pranzo: a bordo, alla boa davanti a Capri oppure, su richiesta, a terra"}, no=", biglietti d’ingresso"),
+                   no=", biglietti d’ingresso"),
         "en": dict(lede="Open water each way, the Faraglioni seen from below, the sea caves along the coast and time for a swim off the island.",
-                   route={3: "Lunch: on board, moored off Capri or, on request, ashore"}, no=", entrance fees")},
+                   no=", entrance fees")},
     "amalfi-and-positano": {
         "it": dict(lede="La traversata del Golfo, poi la Costiera vista come va vista, dal mare. I bagni lungo la costa e al largo di Amalfi e Positano, il fiordo di Furore al ritorno.", body=[], no=", ingresso alla Grotta dello Smeraldo"),
         "en": dict(lede="Across the Gulf, then the coast seen the way it was meant to be seen. Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.", body=[], no=", the Grotta dello Smeraldo entrance")},
     "sorrento": {
-        "it": dict(lede="Attraverso il Golfo fino alla penisola sorrentina: il paese sulle falesie visto dal mare e i bagni nelle calette lungo la costa.", body=["[Percorso e soste bagno, da confermare]"]),
-        "en": dict(lede="Across the Gulf to the Sorrento peninsula: the town on its cliffs seen from the water, and swims in the coves along the coast.", body=["[Route and swim stops, to confirm]"])},
+        "it": dict(lede="Attraverso il Golfo fino alla penisola sorrentina: il paese sulle falesie visto dal mare e i bagni nelle calette lungo la costa.", body=[]),
+        "en": dict(lede="Across the Gulf to the Sorrento peninsula: the town on its cliffs seen from the water, and swims in the coves along the coast.", body=[])},
     "ventotene": {"it": dict(body=[]), "en": dict(body=[])},
     "ischia-half-day": {
         "it": dict(lede="Il giro completo dell’isola, come nella giornata intera, con meno soste. Abbastanza breve da lasciarti libera l’altra metà della giornata."),
@@ -164,6 +191,11 @@ def apply():
             for k in ("route", "body", "know"):
                 if k in e:
                     x[k] = _patch(x[k], e[k])
+            if s in SEE:
+                x["route"], x["stops"] = [], SEE[s][lg]
+                x["stops_h"] = ({"it": "Le soste", "en": "The stops"} if s == "ischia-half-day" else SEE_H)[lg]
+            if s in SEA_IN:
+                x["know"] = [SEA[lg]] + list(x["know"])
             if s != "transfer":
                 x["know"] = list(x["know"]) + [FLEX[lg]]
         US.LB[lg]["priceN"] = "per la barca intera, IVA inclusa" if lg == "it" else "for the whole boat, VAT included"
