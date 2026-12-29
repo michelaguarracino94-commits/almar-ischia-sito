@@ -1,0 +1,11 @@
+/* PROVA, non pubblicata: palette estesa (29/12). Si aggiunge dopo orizzonte-2.css. */
+:root{--golfo:#3D5A80;--foschia:#A9BDC6;--acqua:#D4E1E2;--nocciola:#C4B193;--sabbia:#F0E6DA;--muted:rgba(var(--ink-rgb),.78)}
+.dy,.rt-t{background:var(--acqua)}
+.ln2{background:var(--sabbia)}
+.fc,.two .b-ink{background:var(--golfo)}
+.fc dt,.fc small{color:rgba(250,250,248,.88)}
+.sg-onda{background:var(--foschia)}
+.dy-t ul,.dy-t li,.rt-t li,.rt-t li:last-child{border-color:rgba(61,90,128,.35)}
+.ln2 dl div{border-color:var(--nocciola)}
+.ph{background:var(--sabbia)}
+#half+.ln2,#full+.ln2{margin-top:var(--s)}
