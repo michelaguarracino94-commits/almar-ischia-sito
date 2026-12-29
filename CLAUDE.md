@@ -50,6 +50,9 @@ Sito di Almar Ischia (charter, tour e transfer da Marina di Forio). Leggi `docs/
 - **Movimento (22/12/2026):** anteprima `site/anteprima/orizzonte-movimento/` con effetti «esagerati» da ridurre insieme a Michela; tutti in `site/css/orizzonte-movimento.css` e `site/js/orizzonte-movimento.js`, numerati M1…M19. Già tolti: l'accelerazione e lo scorrimento di «Local, by local», l'onda sotto «sea» (ora solo inclinata). Il bottone tondo respira lentamente.
 - Video: si lavora sempre con la skill HyperFrames (progetto in `video/apertura/`). Per le revisioni si usano i suoi comandi di controllo: `check`, `snapshot --review`, `measure`, e il risultato va in `video/apertura/REVIEW.md`.
 
+- **Orizzonte 2 (29/12/2026), la versione su cui si lavora:** anteprima `site/anteprima/orizzonte-2/`, generata da `tools/build_orizzonte_2.py`, stili in `site/css/orizzonte-2.css`; riferimento di Michela: hotelcasapavesi.it. Dove differisce dalle voci qui sopra vale questa. Menu in alto, niente fasce laterali né bottone tondo; logo completo con il sole sopra e ISCHIA; home breve (circa 4 schermate e mezza) e misure contenute; i disegni di Almar al posto delle foto piccole (abbinamenti in `SEGNI`), foto vere in apertura, nelle giornate e per la barca; il pranzo è una sezione essenziale su bianco con il disegno di Michela.
+- **Palette (29/12/2026; Michela ha lasciato a noi la scelta finale):** bianco #F6F6F4, blu notte #13233A, teak #7A5236 (un blocco per pagina), pietra chiara #E7E6E1; toni di mare: blu Golfo #3D5A80, foschia #A9BDC6, acqua chiara #D4E1E2; ottone #A8834B solo nei dettagli minimi. Niente sabbia né nocciola: tirano al giallo. Tavola in `brand/palette/`.
+
 ## Wix
 
 - siteId / metaSiteId: `3e8729b0-09b4-42e0-8d78-1d45df25eecc`

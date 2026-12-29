@@ -1,14 +1,15 @@
 /* Almar · «Orizzonte 2» (29/12/2026). Base: Orizzonte; riferimento chiesto da Michela: hotelcasapavesi.it.
-   Fondo bianco, Marcellus e Figtree come in Orizzonte. Due fondi pieni: blu notte e teak della coperta.
+   Fondo bianco, Marcellus e Figtree come in Orizzonte. Palette del 29/12: base più tre toni di mare.
    Colori solo qui in :root. */
 :root{
   --ink:#13233A; --ink-rgb:19,35,58; --ink-deep:#0B1626;
   --bg:#F6F6F4; --bg-rgb:246,246,244; --paper:#FFFFFF;
   --stone:#DADAD5; --stone-light:#E7E6E1;
   --teak:#7A5236;
+  --golfo:#3D5A80; --foschia:#A9BDC6; --acqua:#D4E1E2;
   --acc:#A8834B; --acc-t:#83632F; --error:#8A2C22;
   --on-dark:#FAFAF8; --on-dark-rgb:250,250,248;
-  --muted:rgba(var(--ink-rgb),.72); --line:rgba(var(--ink-rgb),.18);
+  --muted:rgba(var(--ink-rgb),.78); --line:rgba(var(--ink-rgb),.18);
   --action:var(--ink); --action-deep:var(--ink-deep);
   --f-title:"Marcellus","Times New Roman",serif; --f-text:Figtree,system-ui,sans-serif;
   --g:clamp(20px,2.1vw,30px);      /* margine dal bordo */
@@ -85,7 +86,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 /* home: chi siamo in due righe, l'elenco delle giornate con la foto che cambia, tre voci senza foto */
 .in2{display:grid;grid-template-columns:3fr 2fr;gap:clamp(32px,6vw,90px);align-items:end;padding-top:var(--s);padding-bottom:var(--s)}
 .in2 .lnk{margin-top:18px}
-.dy{display:grid;grid-template-columns:1fr 1fr;background:var(--stone-light)}
+.dy{display:grid;grid-template-columns:1fr 1fr;background:var(--acqua)}
 .dy-t{padding:clamp(32px,3.6vw,56px) clamp(28px,4.6vw,72px) clamp(32px,3.6vw,56px) var(--m)}
 .dy-t ul{margin:22px 0 28px;border-bottom:1px solid var(--line)}
 .dy-t li{border-top:1px solid var(--line)}
@@ -142,7 +143,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 
 /* i disegni di Almar, nel blu del sito */
 .sg{display:block;width:130px;height:92px;margin-bottom:10px;background:var(--ink);-webkit-mask:var(--d) left bottom/contain no-repeat;mask:var(--d) left bottom/contain no-repeat}
-.sg-onda{width:min(260px,56vw);height:70px;margin:0 auto var(--s);-webkit-mask-position:center;mask-position:center}
+.sg-onda{background:var(--foschia);width:min(260px,56vw);height:70px;margin:0 auto var(--s);-webkit-mask-position:center;mask-position:center}
 
 /* schede delle giornate */
 .gr{padding-top:var(--s)}
@@ -192,14 +193,14 @@ main>.gr:last-child{padding-bottom:var(--s)}
 .ig-r a:hover img{opacity:.82}
 
 /* pagina di una giornata */
-.fc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--ink);color:var(--on-dark)}
+.fc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--golfo);color:var(--on-dark)}
 .fc div{padding:20px var(--g) 22px;border-left:1px solid rgba(var(--on-dark-rgb),.2)}
 .fc div:first-child{border:0}
-.fc dt{color:rgba(var(--on-dark-rgb),.75);font-size:16px;margin-bottom:6px}
+.fc dt{color:rgba(var(--on-dark-rgb),.88);font-size:16px;margin-bottom:6px}
 .fc dd{font:400 clamp(18px,1.35vw,20px)/1.3 var(--f-title)}
-.fc small{display:block;font:400 14px/1.45 var(--f-text);color:rgba(var(--on-dark-rgb),.75);margin-top:6px}
+.fc small{display:block;font:400 14px/1.45 var(--f-text);color:rgba(var(--on-dark-rgb),.88);margin-top:6px}
 .rt{display:grid;grid-template-columns:1fr 1fr;gap:var(--hair)}
-.rt-t{background:var(--stone-light);padding:clamp(36px,4.4vw,68px) clamp(28px,5vw,80px) clamp(36px,4.4vw,68px) var(--m)}
+.rt-t{background:var(--acqua);padding:clamp(36px,4.4vw,68px) clamp(28px,5vw,80px) clamp(36px,4.4vw,68px) var(--m)}
 .rt-t h2{margin-bottom:22px}
 .rt-t li{padding:13px 0;border-top:1px solid var(--line);font:400 clamp(18px,1.35vw,20px)/1.4 var(--f-title)}
 .rt-t li:last-child{border-bottom:1px solid var(--line)}
@@ -208,6 +209,7 @@ main>.gr:last-child{padding-bottom:var(--s)}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--hair);margin-top:var(--s)}
 .two>div{padding:clamp(28px,3.6vw,56px) clamp(28px,4vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.two .b-ink{background:var(--golfo)}
 .two-l{font:400 clamp(18px,1.4vw,21px)/1.4 var(--f-title)}
 .two .lnk{margin-top:auto;padding-top:24px}
 .bt{padding-top:var(--s);padding-bottom:var(--s)}
