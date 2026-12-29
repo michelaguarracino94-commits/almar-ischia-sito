@@ -22,26 +22,77 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "8"
+V = "9"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
+# Foto scelte il 29/12/2026 (Michela: «in alcune parti sono tagliate, altre sono foto brutte»).
+# Fuori: foto sfocate e foto della barca con i palazzi della costa dietro. Sei scatti nuovi dello shooting
+# (originali in brand/foto-barca/); le altre erano già nella libreria di Wix.
+DIVANO, PASSA, PASSA_V, PLANCETTA, SCIA, POZZETTO = (
+    "437b213bf91b4249afd5152bf9b556cd", "48ea22d3f0184035bc1b24d2227b83b2", "95592df59d154dd59d7ed4aedc51dadb",
+    "1f18be92343c4604a705923c3a73cde0", "a65e1b71835245bca173de6efd366712", "94abbcbb3331424da3b4582b26cda2b8")
+US.PH.update({
+    DIVANO: ("jpg", "Il divano di poppa e la scia", "The stern sofa and the wake"),
+    PASSA: ("jpg", "Il passavanti, sul mare", "The side deck, over the sea"),
+    PASSA_V: ("jpg", "Il passavanti e i riflessi del mare", "The side deck and the light on the sea"),
+    PLANCETTA: ("jpg", "La plancetta bagno", "The bathing platform"),
+    SCIA: ("jpg", "La plancetta e la scia", "The bathing platform and the wake"),
+    POZZETTO: ("jpg", "Il pozzetto visto dall’alto", "The cockpit from above"),
+    "f681c624f8304818afc80af6a4d31949": ("jpg", "La Corricella, Procida", "The Corricella, Procida"),
+    "89fafc634b644b12ba4040448b3982d4": ("jpg", "La Costiera Amalfitana", "The Amalfi Coast"),
+    "f22de2d0cb474ab98858fb522bc41a7f": ("jpg", "Sorrento, i pontili sotto le falesie", "Sorrento, the jetties below the cliffs"),
+    "3f367857deeb44d0b8e48eee66c1b3ef": ("jpg", "Le falesie di Sorrento al tramonto", "The cliffs of Sorrento at sunset"),
+    "41cbd116c99b4f1fb9c333bfbad25830": ("jpg", "Sorrento, un pontile sul mare", "Sorrento, a jetty on the sea"),
+    "769577dc331c401d8c1e7efdeaa25f11": ("jpg", "Sorrento, il porticciolo", "Sorrento, the little harbour"),
+    "ef4527307caa4e85b1d502f9da5361e7": ("jpg", "Il faro di Ventotene", "The Ventotene lighthouse"),
+    "b4e845fea035488caaa0653fd82da248": ("jpg", "Capri, i Faraglioni dall’alto", "Capri, the Faraglioni from above"),
+    "daddb528b5a94c509d0503526f1b348d": ("jpg", "La Corricella al tramonto", "The Corricella at sunset"),
+    "537e4c340eca4825b9718d64f55ac874": ("jpg", "Positano dal mare", "Positano from the sea"),
+    "ce60472679c248b2889079168bb81eec": ("jpg", "Sant’Angelo", "Sant’Angelo"),
+    "557582cecb4a44388309e799884bf1c7": ("jpg", "La chiesa del Soccorso, Forio", "The Soccorso church, Forio"),
+})
+# Punto da tenere nell'inquadratura quando la foto viene tagliata (x, y da 0 a 1; se manca, il centro)
+FOCUS = {
+    "8f142d1dfbd04bbc803ab701802b10ee": (.5, .2), "f681c624f8304818afc80af6a4d31949": (.5, .6),
+    "773b9d27570d455d9427e138182e0282": (.5, .75), "850812dd077e42309af45a6321c138a7": (.5, .8),
+    "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.5, .9), US.G["far_mare"]: (.5, .75),
+    "9973be9d5ede41e38066efc19fb54cb0": (.5, .4), US.G["castello"]: (.5, .25), US.G["sa_porto"]: (.5, .6),
+}
 # Foto larghe in apertura delle giornate (serve una foto orizzontale e grande)
 HERO = {
-    "ischia-round-the-island": "8f142d1dfbd04bbc803ab701802b10ee", "ischia-and-procida": "773b9d27570d455d9427e138182e0282",
+    "ischia-round-the-island": "8f142d1dfbd04bbc803ab701802b10ee", "ischia-and-procida": "f681c624f8304818afc80af6a4d31949",
     "capri": US.G["far_alto"], "amalfi-and-positano": "850812dd077e42309af45a6321c138a7",
     "sorrento": "ab9970f22e1c45d785bcc3bda08a5b4a", "ventotene": "d641550de0364b57ac289f0ba57c8fee",
-    "ischia-half-day": "dcb00431503c4634ae7dbf2881be57d1", "sant-angelo-and-ischia-ponte": US.G["sa_porto"],
-    "the-sunset": US.G["forio"], "dinner-in-procida": "47d3ce4971174ca1ad6ca4d3fed6c3af",
-    "americas-cup": US.AC_VESUVIO, "your-stay-at-sea": "1e09839c21c24aacb6ff6c811724af08",
-    "your-own-day": "9531115dd5a74031b5275ef8986d158f", "transfer": "d24e450af0504fc099bf12cf93681d4f",
+    "ischia-half-day": "dcb00431503c4634ae7dbf2881be57d1", "sant-angelo-and-ischia-ponte": "ce60472679c248b2889079168bb81eec",
+    "the-sunset": "1051e4bfbfbf4c54b9a1319e8c9cdd49", "dinner-in-procida": "773b9d27570d455d9427e138182e0282",
+    "americas-cup": US.AC_VESUVIO, "your-stay-at-sea": PASSA, "your-own-day": DIVANO, "transfer": SCIA,
 }
 # Foto verticali: la colonna che resta ferma mentre scorrono i testi
 TALL = {
     "ischia-round-the-island": US.G["sa_mare"], "ischia-and-procida": US.G["corricella"], "capri": US.G["far_mare"],
     "amalfi-and-positano": "9973be9d5ede41e38066efc19fb54cb0", "the-sunset": US.GOLD, "dinner-in-procida": US.G["reti"],
+    "sorrento": "3f367857deeb44d0b8e48eee66c1b3ef", "ventotene": "ef4527307caa4e85b1d502f9da5361e7",
+    "ischia-half-day": US.G["castello"], "sant-angelo-and-ischia-ponte": US.G["castello"], "transfer": US.G["miseno"],
 }
-HOME_DAYS = list(TALL)
+# La fila di quattro foto verticali
+STRIP = {
+    "ischia-round-the-island": [US.G["castello"], US.G["boa"], US.BLUE, US.G["ponte"]],
+    "ischia-and-procida": ["47d3ce4971174ca1ad6ca4d3fed6c3af", US.SNACK, US.G["reti"], US.G["boa"]],
+    "capri": [US.G["far_blu"], US.APE, "d63acceb66444a50bfe1fffad806ca21", "b4e845fea035488caaa0653fd82da248"],
+    "amalfi-and-positano": ["89fafc634b644b12ba4040448b3982d4", US.G["costiera"], US.SNACK, "636aa4dc6f274e4581b12911e3dd338f"],
+    "sorrento": ["f22de2d0cb474ab98858fb522bc41a7f", "41cbd116c99b4f1fb9c333bfbad25830", "5c93f7542c5c4aa78c8d85bb2f39f8ba", "769577dc331c401d8c1e7efdeaa25f11"],
+    "ventotene": [PASSA_V, US.APE, "5c93f7542c5c4aa78c8d85bb2f39f8ba", US.SNACK],
+    "ischia-half-day": [US.G["sa_mare"], US.SNACK, US.G["boa"], "f19874adaf8d41bbb50abd360c13e9f4"],
+    "sant-angelo-and-ischia-ponte": [US.G["sa_mare"], "b413a6ac5b774fa6804cabf94e669b6d", US.G["ponte"], "f19874adaf8d41bbb50abd360c13e9f4"],
+    "the-sunset": ["e8e0658eea3441dbb8245157f6858364", US.G["forio_porto"], US.APE, "557582cecb4a44388309e799884bf1c7"],
+    "dinner-in-procida": ["daddb528b5a94c509d0503526f1b348d", US.G["corricella"], US.GOLD, "9a7e1ef578df4eadb418b7c269853fca"],
+    "your-own-day": [US.BLUE, PASSA_V, US.PASTA, US.G["boa"]],
+    "your-stay-at-sea": [US.G["far_mare"], US.G["corricella"], US.SNACK, US.G["castello"]],
+    "transfer": [US.G["corricella"], PASSA_V, "d63acceb66444a50bfe1fffad806ca21", "537e4c340eca4825b9718d64f55ac874"],
+}
+IG_PH = [PLANCETTA, "b168e3354b034906acdd7d9b87656453", "557582cecb4a44388309e799884bf1c7", PASSA_V, US.PASTA, "47d3ce4971174ca1ad6ca4d3fed6c3af"]
+HOME_DAYS = ["ischia-round-the-island", "ischia-and-procida", "capri", "amalfi-and-positano", "the-sunset", "dinner-in-procida"]
 # I disegni di Almar abbinati alle uscite (abbinamenti approvati da Michela, 29/12)
 SEGNI = {
     "ischia-round-the-island": "conchiglia", "ischia-and-procida": "stella2", "capri": "limoni", "amalfi-and-positano": "uva",
@@ -96,7 +147,11 @@ def pic(mid, ratio, alt="", sizes="100vw", lazy=True, cls="", top=2400):
     """ratio = larghezza/altezza. La foto non viene mai chiesta più grande dell'originale."""
     W, H, ext = SIZE[mid]
     w = min(W, round(H * ratio), top)
-    return B.img(mid, w, round(w / ratio), ext=ext, alt=alt, sizes=sizes, lazy=lazy, cls=cls)
+    out = B.img(mid, w, round(w / ratio), ext=ext, alt=alt, sizes=sizes, lazy=lazy, cls=cls)
+    if mid in FOCUS:
+        x, y = FOCUS[mid]
+        out = out.replace(",q_80/", ",fp_%.2f_%.2f,q_80/" % (x, y)).replace("<img ", '<img style="object-position:%d%% %d%%" ' % (x * 100, y * 100), 1)
+    return out
 
 
 def cap(mid, lang):
@@ -251,7 +306,7 @@ def home(t):
         rows += '<li><a href="%s%s.html" data-i="%d"><h3>%s</h3><p>%s</p></a></li>' % (p, s, i, US.U[s][lg]["name"], n["fullday"] if US.U[s]["kind"] == "full" else short_time(t, s))
         side += '<div class="dy-p%s">%s</div>' % (" on" if i == 0 else "", pic(HERO[s], 1.25, sizes="(max-width:900px) %s, 50vw" % ("100vw" if i == 0 else "1px"), top=1400))
     ln = US.lunch("ischia-round-the-island", lg)
-    ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 32vw, 15vw", top=600)) for m in B.IG)
+    ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 32vw, 15vw", top=600)) for m in IG_PH)
     three = "".join('<li>%s<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a></li>' % x for x in (
         (segno("fiore"), n["occ_h"], t["occ_p"][0], t["occ_href"], t["occ_btn"]),
         (segno("telo"), n["c1"][0], n["c1"][1], n["c1"][2], n["see"]),
@@ -307,12 +362,8 @@ def uscita(t, slug):
     if x["route"]:
         out += (f'<section class="rt"><div class="rt-t"><h2>{x["route_k"]}</h2><ol>{"".join("<li>%s</li>" % r for r in x["route"])}</ol></div>'
                 f'<div class="rt-p"><figure>{pic(tall, .8, alt=cap(tall, lg), sizes="(max-width:900px) 100vw, 50vw")}</figure></div></section>\n')
-    rest = [m for m in gal if m != tall][:3]
-    mood = US.TOP_MOOD.get(slug)
-    if mood and mood != tall:
-        rest.insert(1, mood)
-    if len(rest) > 2:
-        out += strip(rest, lg, x["name"], "st-day", .8)
+    if slug in STRIP:
+        out += strip(STRIP[slug], lg, x["name"], "st-day", .8)
     ln = US.lunch(slug, lg)
     if ln:
         out += lunch("<h2>%s</h2><div class='ln2-d'>%s</div>" % (n["lunch_h"], "".join("<div><h3>%s</h3><p>%s</p><p class='sm'>%s</p></div>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)))
@@ -336,8 +387,9 @@ def barca(t):
     spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % s for s in b["spec"])
     def fig(m, r, s):
         return '<figure data-rv>%s<figcaption>%s</figcaption></figure>' % (pic(m[0], r, alt=m[li], sizes="(max-width:900px) 100vw, %s" % s), m[li])
-    D, W = B.BT_DECK, B.BT_BELOW
-    return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(B.BT_HERO, plain(b["h1"]), b["hero_alt"]) + \
+    D, W = list(B.BT_DECK), B.BT_BELOW
+    D[4] = (PLANCETTA,) + D[4][1:]
+    return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(POZZETTO, plain(b["h1"]), cap(POZZETTO, lg)) + \
         lead(b["intro"], b["lede"], rq("", t["req_day"], "btn"), tag="p") + \
         split("dcc8c13757f0451181bdab0a6b66ce40", t["boat_alt"][3], '<h2>%s</h2><dl>%s</dl>' % (n["numbers"], spec), "teak", ratio=1) + \
         f"""<section class="bt wr"><h2>{n['on_deck']}</h2><div class="bt-a">{fig(D[0], 1.5, "62vw")}{fig(D[4], .98, "36vw")}</div><div class="bt-b">{fig(D[1], 1.35, "32vw")}{fig(D[2], 1.35, "32vw")}{fig(D[3], 1.35, "32vw")}</div></section>
@@ -357,7 +409,7 @@ def chi_siamo(t):
     facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["facts"])
     return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(US.G["forio"], plain(b["h1"]), b["alt_top"]) + \
         lead(b["intro"], b["story"], tag="p") + \
-        split(US.G["forio_cupola"], b["alt2"], "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink", ratio=1) + \
+        split("e8e0658eea3441dbb8245157f6858364", cap("e8e0658eea3441dbb8245157f6858364", t["lang"]), "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink sp-tall", ratio=1) + \
         f"""<section class="cw wr"><h2>{plain(b['crew_h'])}</h2><ul>{crew}</ul><dl>{facts}</dl></section>
 {segno("onda", " sg-onda")}
 """ + foot(t)

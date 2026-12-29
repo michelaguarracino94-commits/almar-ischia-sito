@@ -79,7 +79,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 .rot{display:grid}
 .rot>span{grid-area:1/1;opacity:0;transition:opacity .5s;justify-self:start;white-space:nowrap}
 .rot>.on{opacity:1}
-.cv{position:relative;height:min(60svh,620px);min-height:360px;background:var(--ink);color:var(--on-dark);overflow:hidden}
+.cv{position:relative;height:min(72svh,44vw,760px);min-height:360px;background:var(--ink);color:var(--on-dark);overflow:hidden}
 .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(var(--ink-rgb),0) 45%,rgba(var(--ink-rgb),.62))}
 .cv-t{position:absolute;z-index:1;inset:auto var(--m) clamp(26px,3vw,44px)}
 
@@ -114,6 +114,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 .sp{display:grid;grid-template-columns:3fr 2fr;margin-top:var(--hair)}
 .sp figure{min-height:min(54vh,540px);overflow:hidden;position:relative}
 .sp figure img{position:absolute;inset:0}
+.sp-tall{grid-template-columns:5fr 7fr}.sp-tall figure{aspect-ratio:1}
 .sp-t{color:var(--on-dark);padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px}
 .sp-t>*{max-width:33em}
 .sp-t h2{margin-bottom:6px}
@@ -139,7 +140,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 .st{display:flex;gap:var(--hair);margin-top:var(--hair);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .st::-webkit-scrollbar{display:none}
 .st figure{flex:0 0 30vw;scroll-snap-align:start;aspect-ratio:1.25}
-.st-day figure{flex:1 0 22vw;aspect-ratio:1.15}
+.st-day figure{flex:1 0 22vw;aspect-ratio:.8}
 
 /* i disegni di Almar, nel blu del sito */
 .sg{display:block;width:130px;height:92px;margin-bottom:10px;background:var(--ink);-webkit-mask:var(--d) left bottom/contain no-repeat;mask:var(--d) left bottom/contain no-repeat}
