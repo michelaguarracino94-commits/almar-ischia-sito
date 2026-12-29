@@ -151,7 +151,7 @@ LUNCH_P = {"it": "A bordo, alla boa, con il pescato del giorno, o con un menù d
 ASHORE_L = {"it": {"ischia-and-procida": "Un tavolo a Ischia o a Procida.", "capri": "Un tavolo a Capri."}, "en": {"ischia-and-procida": "A table on Ischia or Procida.", "capri": "A table on Capri."}}
 
 
-# La storia di Almar: fatti e chiusura di Michela (29/12), forma nostra. Solo il nome Valerio, senza cognome né ruolo; non aggiungere anni o dettagli.
+# La storia di Almar: fatti e chiusura di Michela (29/12), forma nostra. Solo il nome Valerio, senza cognome; non aggiungere anni o dettagli.
 ABOUT = {
     "it": dict(desc="La storia di Almar: Valerio, nato e cresciuto a Forio, gli anni sugli yacht privati nel Mediterraneo e il ritorno a casa, per far conoscere il suo Golfo.",
                intro="Almar è il sogno di Valerio, nato e cresciuto a Forio: far conoscere il suo Golfo a chi arriva da fuori.",
@@ -218,6 +218,8 @@ def apply():
         B.T[lg]["s3lead"] = LUNCH_P[lg]
         PG.FAQ[lg]["q"] = [(q, FAQ[lg].get(i, a)) for i, (q, a) in enumerate(PG.FAQ[lg]["q"])]
         PG.ABOUT[lg].update(ABOUT[lg])
+        skipper = PG.ABOUT[lg]["crew"][0]  # Valerio è lo skipper (Michela, 29/12); manca il ritratto
+        PG.ABOUT[lg]["crew"][0] = (skipper[0], "Valerio", skipper[2])
         PG.PARTNER[lg]["desk"][0] = (("La carta da stampare", "Tutte le uscite con orari e cosa è incluso, su un solo foglio per il banco del concierge. [PDF, EN · IT, da preparare]") if lg == "it" else
                                      ("The menu, to print", "Every trip with times and what’s included, on one sheet for the concierge desk. [PDF, EN · IT, to be prepared]"))
 
