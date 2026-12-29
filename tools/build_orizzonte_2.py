@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Anteprima «Orizzonte 2» (29/12/2026, Michela: «elevare» Orizzonte sul modello di hotelcasapavesi.it).
+
+Genera site/anteprima/orizzonte-2/, in italiano e in inglese. Orizzonte resta com'è.
+Testi, prezzi e foto arrivano dagli stessi file di Orizzonte (build_orizzonte.py, orizzonte_uscite.py,
+orizzonte_pagine.py): una correzione fatta lì vale anche qui, basta rilanciare questo script.
+Qui ci sono solo l'impaginazione e le poche frasi nuove (N). Stili in site/css/orizzonte-2.css,
+movimento in site/js/orizzonte-2.js.
+"""
+import html
+import json
+import os
+import re
+
+import build_orizzonte as B
+import orizzonte_pagine as PG
+import orizzonte_uscite as US
+
+OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
+V = "1"
+SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
+IG = "https://www.instagram.com/almar.ischia/"
+
+# Foto larghe in apertura delle giornate (serve una foto orizzontale e grande)
+HERO = {
+    "ischia-round-the-island": "8f142d1dfbd04bbc803ab701802b10ee", "ischia-and-procida": "773b9d27570d455d9427e138182e0282",
+    "capri": US.G["far_alto"], "amalfi-and-positano": "850812dd077e42309af45a6321c138a7",
+    "sorrento": "ab9970f22e1c45d785bcc3bda08a5b4a", "ventotene": "d641550de0364b57ac289f0ba57c8fee",
+    "ischia-half-day": "dcb00431503c4634ae7dbf2881be57d1", "sant-angelo-and-ischia-ponte": US.G["sa_porto"],
+    "the-sunset": US.G["forio"], "dinner-in-procida": "47d3ce4971174ca1ad6ca4d3fed6c3af",
+    "americas-cup": US.AC_VESUVIO, "your-stay-at-sea": "1e09839c21c24aacb6ff6c811724af08",
+    "your-own-day": "9531115dd5a74031b5275ef8986d158f", "transfer": "d24e450af0504fc099bf12cf93681d4f",
+}
+# Foto verticali: la colonna che resta ferma mentre scorrono i testi
+TALL = {
+    "ischia-round-the-island": US.G["sa_mare"], "ischia-and-procida": US.G["corricella"], "capri": US.G["far_mare"],
+    "amalfi-and-positano": "9973be9d5ede41e38066efc19fb54cb0", "the-sunset": US.GOLD, "dinner-in-procida": US.G["reti"],
+}
+HOME_DAYS = list(TALL)
+HOME_MORE = ["sorrento", "ventotene", "ischia-half-day", "sant-angelo-and-ischia-ponte", "your-own-day", "americas-cup"]
+
+N = {
+    "it": dict(
+        lang_name="English", close="Chiudi", nav=[("Le giornate", "esperienze.html"), ("La barca", "flotta.html"), ("Chi siamo", "chi-siamo.html"), ("Domande", "domande.html")],
+        partner=("Concierge e partner", "partner.html"),
+        intro_h="Local, by local.<br>Portiamo in mare i nostri ospiti come porteremmo gli amici.",
+        intro_p=["Almar nasce a Marina di Forio, sul lato ovest di Ischia. Andiamo nei posti che conosciamo da sempre, senza fretta.",
+                 "A bordo trovi lo skipper e l’equipaggio, tutti di Ischia. Si parla italiano e inglese."],
+        isl_h="Partiamo da Forio, sull’isola: la prima ora è già nei posti per cui sei venuto",
+        isl_link="Il giro dell’isola",
+        boat_h="Fratelli Aprea, Sorrento 36",
+        boat_strip="La barca, foto",
+        days_h="Un’isola, un golfo, una giornata alla volta",
+        days_p="Scegli una giornata della carta e la data. Ci sono anche le mezze giornate, le uscite di sera e i transfer. Se hai in mente un percorso tuo, lo costruiamo insieme.",
+        days_all="Tutte le giornate e i prezzi", see="Vedi la giornata", req_this="Richiedi",
+        more_h="E poi, seguendo la stagione e il vento",
+        lunch_h="A pranzo, scegli tu",
+        occ_h="Un compleanno, una proposta, una sorpresa",
+        inc_h="Compreso in ogni uscita", inc_p="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo.",
+        faq_h="Prima di chiedere", faq_all="Tutte le domande",
+        c1=("Il tuo soggiorno in mare", "Resti qualche giorno? Ogni mattina la stessa barca e le stesse persone, ogni giorno un mare diverso.", "esperienza-your-stay-at-sea.html"),
+        c2=("Transfer", "Tra Forio, o il pontile del tuo hotel, e i porti del Golfo. Nei due sensi, giorno e notte, con i bagagli a bordo.", "esperienza-transfer.html"),
+        carta_h="La carta del mare", from_="Dal mare", route="Il percorso", hours="Orari",
+        choose="Il pranzo", know="Da sapere", incl="Compreso nel prezzo", others="Le altre giornate",
+        howto="Come funziona la richiesta", on_deck="In coperta", below="Sottocoperta", numbers="La scheda",
+        faq_ids=[0, 1, 3, 5, 8]),
+    "en": dict(
+        lang_name="Italiano", close="Close", nav=[("Days at sea", "experiences.html"), ("The boat", "fleet.html"), ("About", "about.html"), ("Questions", "faq.html")],
+        partner=("Concierge & partners", "partners.html"),
+        intro_h="Local, by local.<br>We take our guests to sea the way we would take our friends.",
+        intro_p=["Almar was born in Marina di Forio, on the west side of Ischia. We go to the places we have always known, never in a hurry.",
+                 "On board you’ll find our skipper and crew, all from Ischia. We speak Italian and English."],
+        isl_h="We leave from Forio, on the island itself: the first hour is already spent at the places you came for",
+        isl_link="Round the island",
+        boat_h="Fratelli Aprea, Sorrento 36",
+        boat_strip="The boat, photos",
+        days_h="One island, one gulf, one day at a time",
+        days_p="Choose a day from the menu and a date. There are half days, evenings out and transfers too. If you have a route of your own in mind, we’ll put it together with you.",
+        days_all="All the days and prices", see="See the day", req_this="Request",
+        more_h="And then, with the season and the wind",
+        lunch_h="Lunch, your way",
+        occ_h="A birthday, a proposal, a surprise",
+        inc_h="Included on every outing", inc_p="Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf.",
+        faq_h="Before you ask", faq_all="All questions",
+        c1=("Your stay at sea", "Staying a few days? The same boat and the same people every morning, a different sea every day.", "experience-your-stay-at-sea.html"),
+        c2=("Transfers", "Between Forio, or your hotel’s jetty, and the harbours of the Gulf. Both ways, day and night, with your luggage on board.", "experience-transfer.html"),
+        carta_h="The sea menu", from_="From the sea", route="The route", hours="Hours",
+        choose="Lunch", know="Good to know", incl="Included in the price", others="More days at sea",
+        howto="How your request works", on_deck="On deck", below="Below deck", numbers="The details",
+        faq_ids=[0, 1, 3, 5, 8]),
+}
+
+
+def plain(s):
+    return re.sub(r"</?i>", "", s)
+
+
+def pic(mid, ratio, alt="", sizes="100vw", lazy=True, cls="", top=2400):
+    """ratio = larghezza/altezza. La foto non viene mai chiesta più grande dell'originale."""
+    W, H, ext = SIZE[mid]
+    w = min(W, round(H * ratio), top)
+    return B.img(mid, w, round(w / ratio), ext=ext, alt=alt, sizes=sizes, lazy=lazy, cls=cls)
+
+
+def cap(mid, lang):
+    return US.PH[mid][1 if lang == "it" else 2] if mid in US.PH else ""
+
+
+def pre(t):
+    return "esperienza-" if t["lang"] == "it" else "experience-"
+
+
+def rq(slug, label, cls="lnk"):
+    return '<button type="button" class="%s" data-rq="%s">%s</button>' % (cls, slug, label)
+
+
+def head(t, title, desc, other, cls, preload=""):
+    n = N[t["lang"]]
+    nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if cls.split()[0] == "p-" + f.split(".")[0] else "", x) for x, f in n["nav"])
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="alternate" hreflang="{t['other_lang']}" href="{other}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/orizzonte-2.css?v={V}">{preload}
+</head>
+<body class="{cls}" data-lang="{t['lang']}">
+<a class="skip" href="#main">{t['skip']}</a>
+<header class="hd">
+<a class="hd-logo" href="{t['file']}" aria-label="{t['home']}">{B.SOLE}<span>Almar</span></a>
+<nav class="hd-nav" id="nav" aria-label="Menu">{nav}<a class="only-m" href="{n['partner'][1]}">{n['partner'][0]}</a></nav>
+<a class="hd-lang" href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}" aria-label="{n['lang_name']}">{t['other_label']}</a>
+{rq("", t['req'], "hd-rq")}
+<button type="button" class="burger" aria-expanded="false" aria-controls="nav" aria-label="{t['menu']}"></button>
+</header>
+<main id="main">
+"""
+
+
+def foot(t, slug=""):
+    c, n = B.C[t["lang"]], N[t["lang"]]
+    return f"""</main>
+<footer class="ft">
+<div class="ft-top"><p class="ft-sea">Can’t wait to sea you</p>{rq(slug, t['req_day'], "btn btn-light")}</div>
+<div class="ft-mid">{B.logo(tag="div", cls="ft-logo")}</div>
+<div class="ft-low"><p>Marina di Forio, Ischia<br><a href="{IG}" target="_blank" rel="noopener">Instagram @almar.ischia</a><br><span class="wa" data-wa>{t['wa']}</span></p>
+<p class="ft-legal">{t['legal']}<br><a href="{n['partner'][1]}">{n['partner'][0]}</a> · Privacy policy · Cookie policy · © Almar Ischia</p></div>
+</footer>
+<dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-h">
+<div class="rq-dlg-top"><h2 id="rq-h">{plain(c['rq_h'])}</h2><button type="button" class="rq-x" aria-label="{n['close']}">×</button></div>
+<div class="req-form" id="rq" data-slug="{slug}"></div>
+</dialog>
+<script type="module" src="/js/orizzonte-2.js?v={V}"></script>
+<script type="module" src="/js/contatti.js?v=1"></script>
+</body>
+</html>
+"""
+
+
+def cover(mid, h1, alt, sub=""):
+    return f"""<section class="cv">
+{pic(mid, 16 / 9, alt=alt, lazy=False)}
+<div class="cv-t"><h1>{h1}</h1>{'<p>%s</p>' % sub if sub else ''}</div>
+</section>
+"""
+
+
+def lead(h, p, link="", tag="h2"):
+    ps = p if isinstance(p, list) else [p]
+    return f"""<section class="ld wr"><div><{tag}>{h}</{tag}>{"".join('<p>%s</p>' % x for x in ps)}</div>{link}</section>
+"""
+
+
+def split(mid, alt, body, col, flip=False, ratio=1.1):
+    return f"""<section class="sp sp-{col}{' sp-flip' if flip else ''}">
+<figure data-rv>{pic(mid, ratio, alt=alt, sizes="(max-width:900px) 100vw, 60vw")}</figure>
+<div class="sp-t">{body}</div>
+</section>
+"""
+
+
+def strip(items, lang, label, cls="", ratio=1.25):
+    return '<div class="st %s" tabindex="0" role="region" aria-label="%s">%s</div>\n' % (cls, label, "".join(
+        '<figure>%s</figure>' % pic(m, ratio, alt=cap(m, lang), sizes="(max-width:900px) 78vw, 40vw", top=1400) for m in items))
+
+
+def tile(t, slug, price=False, sizes="(max-width:700px) 82vw, (max-width:1100px) 44vw, 30vw"):
+    d, L = US.U[slug], US.LB[t["lang"]]
+    x = d[t["lang"]]
+    line = LINES[t["lang"]].get(slug, x["tag"])
+    return ('<li><a href="%s%s.html"><figure>%s</figure><h3>%s</h3><p>%s</p><p class="tl-m"><span>%s</span>%s</p></a></li>'
+            % (pre(t), slug, pic(HERO[slug], 4 / 3, alt="", sizes=sizes, top=1400), x["name"], line,
+               short_time(t, slug), "<span>%s</span>" % x["price"] if price else ""))
+
+
+def short_time(t, slug):
+    x = US.U[slug][t["lang"]]
+    if US.U[slug]["kind"] == "half":
+        return "09:30–13:00 o 13:30–17:00" if t["lang"] == "it" else "09:30–13:00 or 13:30–17:00"
+    if slug == "the-sunset":
+        return "18:00–21:30"
+    return x["time"][0].upper() + x["time"][1:]
+
+
+LINES = {}
+for _k, _c in B.C.items():
+    LINES[_k] = {}
+    for _rows, _sl in ((_c["rows_full"], B.SLUGS_FULL), (_c["rows_half"], B.SLUGS_HALF), (_c["rows_multi"], ["your-stay-at-sea"]), (_c["rows_special"], ["americas-cup"])):
+        for _r, _s in zip(_rows, _sl):
+            LINES[_k][_s] = _r[1][0].upper() + _r[1][1:]
+    LINES[_k]["your-own-day"] = _c["own_p"][0].upper() + _c["own_p"][1:]
+    LINES[_k]["transfer"] = _c["tr_p"][0].upper() + _c["tr_p"][1:]
+
+
+def tiles(t, slugs, price=False, cls=""):
+    return '<ul class="tl %s">%s</ul>\n' % (cls, "".join(tile(t, s, price) for s in slugs))
+
+
+def included(t):
+    c, n = B.C[t["lang"]], N[t["lang"]]
+    return '<section class="inc wr"><div><h2>%s</h2><p>%s</p></div><ul>%s</ul></section>\n' % (
+        n["inc_h"], n["inc_p"], "".join("<li>%s</li>" % x for x in c["al"]))
+
+
+def faqs(items):
+    return '<div class="fq">%s</div>' % "".join("<details><summary>%s</summary><p>%s</p></details>" % q for q in items)
+
+
+def home(t):
+    lg, n, p = t["lang"], N[t["lang"]], pre(t)
+    rot = "".join('<span%s>%s</span>' % (' class="on"' if i == 0 else "", w + " " + t["script"]) for i, w in enumerate(t["rot"]))
+    arts, side = "", ""
+    for i, s in enumerate(HOME_DAYS):
+        x = US.U[s][lg]
+        arts += (f'<article data-i="{i}"><h3><a href="{p}{s}.html">{x["name"]}</a></h3>'
+                 f'<figure>{pic(HERO[s], 16 / 9, alt="", sizes="(max-width:900px) 100vw, 36vw", top=1400)}</figure>'
+                 f'<p>{x["lede"]}</p><p class="rm-m">{short_time(t, s)}</p>'
+                 f'<p class="rm-l"><a class="lnk" href="{p}{s}.html" aria-label="{n["see"]}: {x["name"]}">{n["see"]}</a>{rq(s, n["req_this"], "lnk only-m-i")}</p></article>')
+        side += '<div class="rm-p%s">%s%s</div>' % (" on" if i == 0 else "", pic(TALL[s], .8, alt=cap(TALL[s], lg), sizes="(max-width:900px) 1px, 50vw"),
+                                                   rq(s, "%s · %s" % (n["req_this"], x["name"]), "lnk"))
+    ln = US.lunch("ischia-round-the-island", lg)
+    faq = PG.FAQ[lg]["q"]
+    ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 44vw, 17vw", top=600)) for m in B.IG)
+    cards = "".join('<a class="cd" href="%s"><h2>%s</h2><p>%s</p><figure>%s</figure></a>' % (f, h, d, pic(m, 16 / 9, sizes="(max-width:900px) 90vw, 40vw", top=1400))
+                    for (h, d, f), m in ((n["c1"], US.G["sa_porto"]), (n["c2"], "d24e450af0504fc099bf12cf93681d4f")))
+    pre_ = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % B.POSTER
+    return head(t, t["title"], t["desc"], t["other"], "p-home over", pre_) + f"""<section class="hero">
+<video class="hero-v" autoplay muted loop playsinline preload="auto" poster="{B.POSTER}" aria-label="{t['video_label']}"><source media="(max-width:899px) and (orientation:portrait)" src="{B.VIDEO_TEL}" type="video/mp4"><source src="{B.VIDEO_PC}" type="video/mp4"></video>
+<div class="hero-logo" aria-hidden="true">{B.SOLE}<span>Almar</span></div>
+<div class="hero-b"><h1 aria-label="{t['rot'][0]} {t['script']}"><span class="rot" aria-hidden="true">{rot}</span></h1>{rq("", t['req_day'], "lnk")}</div>
+</section>
+<section class="in wr"><figure>{pic(US.G['forio_porto'], .8, alt=cap(US.G['forio_porto'], lg), sizes="(max-width:900px) 100vw, 33vw")}</figure>
+<div class="in-t"><h2>{n['intro_h']}</h2><div>{"".join('<p>%s</p>' % x for x in n['intro_p'])}<a class="lnk" href="{n['nav'][2][1]}">{n['nav'][2][0]}</a></div></div></section>
+{lead(n['isl_h'], t['s2p'], '<a class="lnk" href="%s">%s</a>' % (t['s2_href'], n['isl_link']))}<figure class="wide" data-rv>{pic("dcb00431503c4634ae7dbf2881be57d1", 1.75, alt=cap("dcb00431503c4634ae7dbf2881be57d1", lg))}</figure>
+{split("829aeea2bcc84096a19769e3077a2976", t['boat_alt'][4], '<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a>' % (n['boat_h'], t['s4p'], n['nav'][1][1], t['s4link']), "teak")}{strip(["619adfc6cd55423baeca7241f4f59b0a", "dcc8c13757f0451181bdab0a6b66ce40", "1e09839c21c24aacb6ff6c811724af08", "0d5838a374234dc6a0ec09842c5f9e18"], lg, n['boat_strip'], "st-boat")}{lead(n['days_h'], n['days_p'], '<a class="lnk" href="%s">%s</a>' % (t['days_href'], n['days_all']))}<section class="rm"><div class="rm-t">{arts}</div><div class="rm-s"><div class="rm-st">{side}</div></div></section>
+<section class="mo"><h2 class="wr">{n['more_h']}</h2>{tiles(t, HOME_MORE, cls="tl-row")}</section>
+{split(US.PASTA, t['s3alt'], '<h2>%s</h2><p>%s</p><p>%s</p><dl>%s</dl>' % (n['lunch_h'], t['s3lead'], re.sub(r'<strong>.*?</strong> ', '', t['s3best']), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (o[0], o[2]) for o in ln)), "sea", ratio=.95)}{included(t)}<section class="ov"><figure data-rv>{pic(US.G['far_tram'], 1.6, alt=cap(US.G['far_tram'], lg))}</figure><div class="ov-t"><h2>{n['occ_h']}</h2>{"".join('<p>%s</p>' % x for x in t['occ_p'])}<a class="lnk" href="{t['occ_href']}">{t['occ_btn']}</a></div></section>
+<section class="qa wr"><div><h2>{n['faq_h']}</h2><a class="lnk" href="{t['faq_href']}">{n['faq_all']}</a></div>{faqs([faq[i] for i in n['faq_ids']])}</section>
+<section class="cds wr">{cards}</section>
+<section class="ig"><div class="wr"><h2>{plain(t['ig_h'])}</h2><a class="lnk" href="{IG}" target="_blank" rel="noopener">@almar.ischia</a></div><div class="ig-r">{ig}</div></section>
+""" + foot(t)
+
+
+def carta(t):
+    lg = t["lang"]
+    c, n = B.C[lg], N[lg]
+    def grp(i, h, slugs, note=""):
+        return '<section class="gr wr" id="%s"><h2>%s</h2>%s%s</section>\n' % (i, plain(h), tiles(t, slugs, True), note)
+    steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % s for s in c["rq_steps"])
+    pair = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (o[0], o[2]) for o in US.lunch("ischia-round-the-island", lg))
+    return head(t, c["title"], c["desc"], c["other"], "p-%s over" % c["file"].split(".")[0]) + cover("0d5838a374234dc6a0ec09842c5f9e18", n["carta_h"], cap("0d5838a374234dc6a0ec09842c5f9e18", lg)) + \
+        lead(plain(c["intro"]), c["prices"], tag="p") + grp("full", c["full"], B.SLUGS_FULL) + grp("half", c["half"], B.SLUGS_HALF) + \
+        split(US.PASTA, t["s3alt"], "<h2>%s</h2><p>%s</p><dl>%s</dl>" % (n["lunch_h"], t["s3lead"], pair), "sea", ratio=.95) + \
+        grp("multi", "%s, %s" % (c["multi"], c["special"][0].lower() + c["special"][1:]), ["your-stay-at-sea", "americas-cup"]).replace('class="tl "', 'class="tl tl-2"') + \
+        f"""<section class="two" id="extra"><div class="b-ink"><h2>{c['tr_h']}</h2><p class="two-l">{c['tr_route']}</p><p>{c['tr_p'][0].upper() + c['tr_p'][1:]}</p><a class="lnk" href="{c['tr_href']}">{c['tr_link']}</a></div>
+<div class="b-teak"><h2>{c['own_h']}</h2><p class="two-l">{c['own_route']}</p><p>{c['own_p'][0].upper() + c['own_p'][1:]}</p><a class="lnk" href="{c['own_href']}">{c['own_link']}</a></div></section>
+""" + included(t) + f"""<section class="hw wr" id="richiesta"><div><h2>{plain(c['rq_h'])}</h2><p>{c['rq_p']}</p>{rq("", t['req_day'], "btn")}</div><ol>{steps}</ol></section>
+""" + foot(t)
+
+
+def uscita(t, slug):
+    lg = t["lang"]
+    c, n, lb, d = B.C[lg], N[lg], US.LB[lg], US.U[slug]
+    x, kind = d[lg], d["kind"]
+    op = "experience-" if lg == "it" else "esperienza-"
+    facts = [(n["hours"], x["time"][0].upper() + x["time"][1:])]
+    if kind not in ("own", "multi", "special", "transfer"):
+        facts.append((lb["board"], lb["boardV"]))
+    facts += [(lb["guests"], lb["guestsV"])]
+    ordinary = kind in ("full", "half", "evening")
+    facts.append((lb["price"], x["price"] + ("<small>%s</small>" % lb["priceN"] if ordinary else "")))
+    out = head(t, "%s · Almar Ischia" % x["name"], html.escape(x["lede"], quote=True), op + slug + ".html", "p-%s over" % c["file"].split(".")[0])
+    out += cover(HERO[slug], x["name"], x["name"])
+    btn = x.get("btn", t["req_day"] if kind == "own" else plain(lb["tr_h"]) if kind == "transfer" else plain(lb["rq_h"]))
+    out += '<dl class="fc">%s</dl>\n' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in facts)
+    out += lead(x["lede"], x["body"], rq(slug, btn, "btn"), tag="p")
+    gal = [m for m in US.GAL.get(slug, []) if m != HERO[slug]]
+    tall = TALL.get(slug) or next((m for m in gal if SIZE[m][1] > SIZE[m][0]), US.SNACK)
+    if x["route"]:
+        out += (f'<section class="rt"><div class="rt-t"><h2>{x["route_k"]}</h2><ol>{"".join("<li>%s</li>" % r for r in x["route"])}</ol></div>'
+                f'<div class="rt-p"><figure>{pic(tall, .8, alt=cap(tall, lg), sizes="(max-width:900px) 100vw, 50vw")}</figure></div></section>\n')
+    rest = [m for m in gal if m != tall][:3]
+    mood = US.TOP_MOOD.get(slug)
+    if mood and mood != tall:
+        rest.insert(1, mood)
+    if len(rest) > 2:
+        out += strip(rest, lg, x["name"], "st-day", .8)
+    ln = US.lunch(slug, lg)
+    if ln:
+        out += split(US.PASTA, t["s3alt"], "<h2>%s</h2>%s" % (n["lunch_h"], "".join("<h3>%s</h3><p>%s</p><p class='sm'>%s</p>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)), "sea", ratio=.95)
+    know = list(x["know"]) + ([lb["land"]] if kind not in ("own", "transfer") else []) + [lb["ask"]]
+    if ordinary:
+        al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
+        out += ('<section class="nf wr"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul><h2>%s</h2><p>%s.</p></div></section>\n'
+                % (n["incl"], "".join("<li>%s</li>" % a for a in al), n["know"], "".join("<li>%s</li>" % k for k in know), lb["no"], x["no"][0].upper() + x["no"][1:]))
+    else:
+        out += '<section class="nf nf-1 wr"><div><h2>%s</h2><ul>%s</ul></div></section>\n' % (n["know"], "".join("<li>%s</li>" % k for k in know))
+    i = US.ORDER.index(slug)
+    oth = [US.ORDER[(i + k) % len(US.ORDER)] for k in (1, 2, 3)]
+    out += '<section class="gr wr"><h2>%s</h2>%s</section>\n' % (n["others"], tiles(t, oth))
+    return out + foot(t, slug)
+
+
+def barca(t):
+    lg = t["lang"]
+    b, n = B.BT[lg], N[lg]
+    li = 1 if lg == "it" else 2
+    spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % s for s in b["spec"])
+    def fig(m, r, s):
+        return '<figure data-rv>%s<figcaption>%s</figcaption></figure>' % (pic(m[0], r, alt=m[li], sizes="(max-width:900px) 100vw, %s" % s), m[li])
+    D, W = B.BT_DECK, B.BT_BELOW
+    return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(B.BT_HERO, plain(b["h1"]), b["hero_alt"]) + \
+        lead(b["intro"], b["lede"], rq("", t["req_day"], "btn"), tag="p") + \
+        split("dcc8c13757f0451181bdab0a6b66ce40", t["boat_alt"][3], '<h2>%s</h2><dl>%s</dl>' % (n["numbers"], spec), "teak", ratio=1) + \
+        f"""<section class="bt wr"><h2>{n['on_deck']}</h2><div class="bt-a">{fig(D[0], 1.5, "62vw")}{fig(D[4], .98, "36vw")}</div><div class="bt-b">{fig(D[1], 1.35, "32vw")}{fig(D[2], 1.35, "32vw")}{fig(D[3], 1.35, "32vw")}</div></section>
+<section class="bt b-ink"><div class="wr"><h2>{n['below']}</h2><div class="bt-b">{fig(W[0], 1.35, "32vw")}{fig(W[1], 1.35, "32vw")}{fig(W[2], 1.35, "32vw")}</div></div></section>
+""" + '<section class="gr wr"><h2>%s</h2>%s</section>\n' % (n["days_h"], tiles(t, ["ischia-round-the-island", "capri", "the-sunset"])) + foot(t)
+
+
+def domande(t):
+    b = PG.FAQ[t["lang"]]
+    return head(t, b["title"], b["desc"], b["other"], "p-%s flat" % b["file"].split(".")[0]) + f"""<section class="qa qa-p wr"><div><h1>{plain(b['h1'])}</h1><p>{b['intro']}</p><p>{b['end']}</p>{rq("", t['req_day'], "btn")}</div>{faqs(b['q'])}</section>
+""" + '<figure class="wide">%s</figure>\n' % pic("619adfc6cd55423baeca7241f4f59b0a", 1.75, alt=cap("619adfc6cd55423baeca7241f4f59b0a", t["lang"])) + foot(t)
+
+
+def chi_siamo(t):
+    b = PG.ABOUT[t["lang"]]
+    crew = "".join('<li><p class="ph">%s</p><h3>%s</h3><p>%s</p></li>' % x for x in b["crew"])
+    facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["facts"])
+    return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(US.G["forio"], plain(b["h1"]), b["alt_top"]) + \
+        lead(b["intro"], b["story"], tag="p") + \
+        split(US.G["forio_cupola"], b["alt2"], "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink", ratio=1) + \
+        f"""<section class="cw wr"><h2>{plain(b['crew_h'])}</h2><ul>{crew}</ul><dl>{facts}</dl></section>
+<figure class="wide" data-rv>{pic("d24e450af0504fc099bf12cf93681d4f", 1.8, alt=t['boat_alt'][1])}</figure>
+""" + foot(t)
+
+
+def partner(t):
+    b = PG.PARTNER[t["lang"]]
+    steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % s for s in b["steps"])
+    desk = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["desk"])
+    return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover("1e09839c21c24aacb6ff6c811724af08", plain(b["h1"]), t["boat_alt"][0]) + \
+        lead(b["intro"], [], tag="p") + \
+        f'<section class="hw hw-1 wr"><h2>{plain(b["steps_h"])}</h2><ol>{steps}</ol></section>\n' + \
+        split(US.G["sa_porto"], cap(US.G["sa_porto"], t["lang"]), '<h2>%s</h2><p>%s</p><p>%s</p><a class="lnk" href="%s">%s</a>' % (plain(b["multi_h"]), b["multi"], b["multi2"], b["multi_href"], b["multi_link"]), "ink", ratio=1.05) + \
+        f'<section class="cw wr"><h2>{plain(b["desk_h"])}</h2><dl>{desk}</dl></section>\n' + foot(t)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for lg, t in B.T.items():
+        pages = {t["file"]: home(t), B.C[lg]["file"]: carta(t), B.BT[lg]["file"]: barca(t), PG.FAQ[lg]["file"]: domande(t),
+                 PG.ABOUT[lg]["file"]: chi_siamo(t), PG.PARTNER[lg]["file"]: partner(t)}
+        pages.update({pre(t) + s + ".html": uscita(t, s) for s in US.ORDER})
+        for f, h in pages.items():
+            open(os.path.join(OUT, f), "w").write(h)
+        print(lg, len(pages))
+
+
+if __name__ == "__main__":
+    main()
