@@ -55,7 +55,7 @@ US.PH.update({
 # Punto da tenere nell'inquadratura quando la foto viene tagliata (x, y da 0 a 1; se manca, il centro)
 FOCUS = {
     "8f142d1dfbd04bbc803ab701802b10ee": (.5, .2), "f681c624f8304818afc80af6a4d31949": (.5, .6),
-    "773b9d27570d455d9427e138182e0282": (.5, .75), "850812dd077e42309af45a6321c138a7": (.5, .8),
+    US.G["corricella"]: (.5, .63), US.G["reti"]: (.5, .65), "850812dd077e42309af45a6321c138a7": (.5, .8),
     "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.1, .5), US.G["far_mare"]: (.5, .75),
     "9973be9d5ede41e38066efc19fb54cb0": (.5, .4), US.G["castello"]: (.5, .25), US.G["sa_porto"]: (.5, .6),
 }
@@ -65,12 +65,12 @@ HERO = {
     "capri": US.G["far_alto"], "amalfi-and-positano": "850812dd077e42309af45a6321c138a7",
     "sorrento": "ab9970f22e1c45d785bcc3bda08a5b4a", "ventotene": "d641550de0364b57ac289f0ba57c8fee",
     "ischia-half-day": "dcb00431503c4634ae7dbf2881be57d1", "sant-angelo-and-ischia-ponte": "ce60472679c248b2889079168bb81eec",
-    "the-sunset": "1051e4bfbfbf4c54b9a1319e8c9cdd49", "dinner-in-procida": "773b9d27570d455d9427e138182e0282",
+    "the-sunset": "1051e4bfbfbf4c54b9a1319e8c9cdd49", "dinner-in-procida": US.G["corricella"],  # scelta da Michela, 29/12
     "americas-cup": US.AC_VESUVIO, "your-stay-at-sea": PASSA, "your-own-day": DIVANO, "transfer": SCIA,
 }
 # Foto verticali: la colonna che resta ferma mentre scorrono i testi
 TALL = {
-    "ischia-round-the-island": US.G["sa_mare"], "ischia-and-procida": US.G["corricella"], "capri": US.G["far_mare"],
+    "ischia-round-the-island": US.G["sa_mare"], "ischia-and-procida": US.G["reti"], "capri": US.G["far_mare"],
     "amalfi-and-positano": "9973be9d5ede41e38066efc19fb54cb0", "the-sunset": US.GOLD, "dinner-in-procida": US.G["reti"],
     "sorrento": "3f367857deeb44d0b8e48eee66c1b3ef", "ventotene": "ef4527307caa4e85b1d502f9da5361e7",
     "ischia-half-day": US.G["castello"], "sant-angelo-and-ischia-ponte": US.G["castello"], "transfer": US.G["miseno"],
@@ -78,7 +78,7 @@ TALL = {
 # La fila di quattro foto verticali
 STRIP = {
     "ischia-round-the-island": [US.G["castello"], US.G["boa"], US.BLUE, US.G["ponte"]],
-    "ischia-and-procida": ["47d3ce4971174ca1ad6ca4d3fed6c3af", US.SNACK, US.G["reti"], US.G["boa"]],
+    "ischia-and-procida": ["47d3ce4971174ca1ad6ca4d3fed6c3af", US.SNACK, "9a7e1ef578df4eadb418b7c269853fca", US.G["boa"]],
     "capri": [US.G["far_blu"], US.APE, "d63acceb66444a50bfe1fffad806ca21", "b4e845fea035488caaa0653fd82da248"],
     "amalfi-and-positano": ["89fafc634b644b12ba4040448b3982d4", US.G["costiera"], US.SNACK, "636aa4dc6f274e4581b12911e3dd338f"],
     "sorrento": ["f22de2d0cb474ab98858fb522bc41a7f", "41cbd116c99b4f1fb9c333bfbad25830", "5c93f7542c5c4aa78c8d85bb2f39f8ba", "769577dc331c401d8c1e7efdeaa25f11"],
@@ -86,7 +86,7 @@ STRIP = {
     "ischia-half-day": [US.G["sa_mare"], US.SNACK, US.G["boa"], "f19874adaf8d41bbb50abd360c13e9f4"],
     "sant-angelo-and-ischia-ponte": [US.G["sa_mare"], "b413a6ac5b774fa6804cabf94e669b6d", US.G["ponte"], "f19874adaf8d41bbb50abd360c13e9f4"],
     "the-sunset": ["e8e0658eea3441dbb8245157f6858364", US.G["forio_porto"], US.APE, "557582cecb4a44388309e799884bf1c7"],
-    "dinner-in-procida": ["daddb528b5a94c509d0503526f1b348d", US.G["corricella"], US.GOLD, "9a7e1ef578df4eadb418b7c269853fca"],
+    "dinner-in-procida": ["daddb528b5a94c509d0503526f1b348d", US.G["reti"], US.GOLD, "9a7e1ef578df4eadb418b7c269853fca"],
     "your-own-day": [US.BLUE, PASSA_V, US.PASTA, US.G["boa"]],
     "your-stay-at-sea": [US.G["far_mare"], US.G["corricella"], US.SNACK, US.G["castello"]],
     "transfer": [US.G["corricella"], PASSA_V, "d63acceb66444a50bfe1fffad806ca21", "537e4c340eca4825b9718d64f55ac874"],
