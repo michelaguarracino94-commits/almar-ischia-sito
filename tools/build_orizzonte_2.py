@@ -22,7 +22,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "3"
+V = "4"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -42,6 +42,13 @@ TALL = {
     "amalfi-and-positano": "9973be9d5ede41e38066efc19fb54cb0", "the-sunset": US.GOLD, "dinner-in-procida": US.G["reti"],
 }
 HOME_DAYS = list(TALL)
+# I disegni di Almar abbinati alle uscite (abbinamenti approvati da Michela, 29/12)
+SEGNI = {
+    "ischia-round-the-island": "conchiglia", "ischia-and-procida": "stella2", "capri": "limoni", "amalfi-and-positano": "uva",
+    "sorrento": "limone", "ventotene": "cavalluccio", "ischia-half-day": "infradito", "sant-angelo-and-ischia-ponte": "granchio",
+    "the-sunset": "sole", "dinner-in-procida": "perla", "your-stay-at-sea": "telo", "americas-cup": "barca",
+    "your-own-day": "fiore", "transfer": "barca",
+}
 
 N = {
     "it": dict(
@@ -183,17 +190,21 @@ def lunch(body):
             '<div>%s</div></section>\n' % body)
 
 
+def segno(name, cls=""):
+    return '<i class="sg%s" style="--d:url(/img/segni/%s.svg)" aria-hidden="true"></i>' % (cls, name)
+
+
 def strip(items, lang, label, cls="", ratio=1.25):
     return '<div class="st %s" tabindex="0" role="region" aria-label="%s">%s</div>\n' % (cls, label, "".join(
         '<figure>%s</figure>' % pic(m, ratio, alt=cap(m, lang), sizes="(max-width:900px) 78vw, 40vw", top=1400) for m in items))
 
 
-def tile(t, slug, price=False, sizes="(max-width:700px) 82vw, (max-width:1100px) 44vw, 30vw"):
+def tile(t, slug, price=False):
     d, L = US.U[slug], US.LB[t["lang"]]
     x = d[t["lang"]]
     line = LINES[t["lang"]].get(slug, x["tag"])
-    return ('<li><a href="%s%s.html"><figure>%s</figure><h3>%s</h3><p>%s</p><p class="tl-m"><span>%s</span>%s</p></a></li>'
-            % (pre(t), slug, pic(HERO[slug], 4 / 3, alt="", sizes=sizes, top=1400), x["name"], line,
+    return ('<li><a href="%s%s.html">%s<h3>%s</h3><p>%s</p><p class="tl-m"><span>%s</span>%s</p></a></li>'
+            % (pre(t), slug, segno(SEGNI[slug]), x["name"], line,
                short_time(t, slug), "<span>%s</span>" % x["price"] if price else ""))
 
 
@@ -241,10 +252,10 @@ def home(t):
         side += '<div class="dy-p%s">%s</div>' % (" on" if i == 0 else "", pic(HERO[s], 1.25, sizes="(max-width:900px) %s, 50vw" % ("100vw" if i == 0 else "1px"), top=1400))
     ln = US.lunch("ischia-round-the-island", lg)
     ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 32vw, 15vw", top=600)) for m in B.IG)
-    three = "".join('<li><h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a></li>' % x for x in (
-        (n["occ_h"], t["occ_p"][0], t["occ_href"], t["occ_btn"]),
-        (n["c1"][0], n["c1"][1], n["c1"][2], n["see"]),
-        (n["c2"][0], n["c2"][1], n["c2"][2], n["see_tr"])))
+    three = "".join('<li>%s<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a></li>' % x for x in (
+        (segno("fiore"), n["occ_h"], t["occ_p"][0], t["occ_href"], t["occ_btn"]),
+        (segno("telo"), n["c1"][0], n["c1"][1], n["c1"][2], n["see"]),
+        (segno("barca"), n["c2"][0], n["c2"][1], n["c2"][2], n["see_tr"])))
     pre_ = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % B.POSTER
     return head(t, t["title"], t["desc"], t["other"], "p-home over", pre_) + f"""<section class="hero">
 <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="{B.POSTER}" aria-label="{t['video_label']}"><source media="(max-width:899px) and (orientation:portrait)" src="{B.VIDEO_TEL}" type="video/mp4"><source src="{B.VIDEO_PC}" type="video/mp4"></video>
@@ -337,7 +348,7 @@ def barca(t):
 def domande(t):
     b = PG.FAQ[t["lang"]]
     return head(t, b["title"], b["desc"], b["other"], "p-%s flat" % b["file"].split(".")[0]) + f"""<section class="qa qa-p wr"><div><h1>{plain(b['h1'])}</h1><p>{b['intro']}</p><p>{b['end']}</p>{rq("", t['req_day'], "btn")}</div>{faqs(b['q'])}</section>
-""" + '<figure class="wide">%s</figure>\n' % pic("619adfc6cd55423baeca7241f4f59b0a", 1.75, alt=cap("619adfc6cd55423baeca7241f4f59b0a", t["lang"])) + foot(t)
+""" + segno("onda", " sg-onda") + "\n" + foot(t)
 
 
 def chi_siamo(t):
@@ -348,7 +359,7 @@ def chi_siamo(t):
         lead(b["intro"], b["story"], tag="p") + \
         split(US.G["forio_cupola"], b["alt2"], "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink", ratio=1) + \
         f"""<section class="cw wr"><h2>{plain(b['crew_h'])}</h2><ul>{crew}</ul><dl>{facts}</dl></section>
-<figure class="wide" data-rv>{pic("d24e450af0504fc099bf12cf93681d4f", 1.8, alt=t['boat_alt'][1])}</figure>
+{segno("onda", " sg-onda")}
 """ + foot(t)
 
 
