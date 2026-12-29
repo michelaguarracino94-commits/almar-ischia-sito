@@ -52,14 +52,14 @@ if (!still) {
   }, { threshold: .1, rootMargin: "0px 0px -5% 0px" });
   const show = (sel, cls) => {
     const g = new Map();
-    $$(sel).filter((x) => !x.closest(".in2, dialog") && x.getBoundingClientRect().top > innerHeight * .95).forEach((x) => {
+    $$(sel).filter((x) => !x.closest(".in2, .ln2, dialog") && x.getBoundingClientRect().top > innerHeight * .95).forEach((x) => {
       const k = x.parentElement, n = g.get(k) || 0; g.set(k, n + 1);
       x.style.setProperty("--n", Math.min(n, 6)); x.classList.add(cls); io.observe(x);
     });
   };
   show("[data-rv], .dy-s, .rt-p figure, .st figure, .ig-r a", "rv");
-  show("main h2, .ld p, .dy-t li, .rt-t li, .inc li, .nf li, .hw li, .fq details, .tl li, .tre li, .ln2 p, .ln2 dl, .ln2-d>div, .sp-t p, .sp-t dl, .cw li, .cw dl, .two p, .ft-sea", "up");
-  show(".sg, .ln2>img", "dr");
+  show("main h2, .ld p, .dy-t li, .rt-t li, .inc li, .nf li, .hw li, .fq details, .tl li, .tre li, .sp-t p, .sp-t dl, .cw li, .cw dl, .two p, .ft-sea", "up");
+  show(".sg", "dr");
 }
 
 // Il titolo cambia con l'inquadratura del video (stessi tempi di Orizzonte)
