@@ -29,15 +29,9 @@ $(".rq-x").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => body.classList.remove("dlg-on"));
 
-// Le giornate: la foto grande segue il testo che stai leggendo
-const arts = $$(".rm article"), ph = $$(".rm-p");
-if (arts.length) {
-  const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) ph.forEach((p, i) => { const on = i === +e.target.dataset.i; p.classList.toggle("on", on); p.inert = !on; });
-  }, { rootMargin: "-50% 0px -50% 0px" });
-  arts.forEach((a) => io.observe(a));
-  ph.forEach((p, i) => { p.inert = i > 0; });
-}
+// Le giornate in home: la foto accanto segue la riga su cui passi
+const ph = $$(".dy-p");
+$$(".dy-t [data-i]").forEach((a) => ["pointerenter", "focus"].forEach((ev) => a.addEventListener(ev, () => ph.forEach((p, i) => p.classList.toggle("on", i === +a.dataset.i)))));
 
 // Le foto grandi si scoprono una volta sola
 if (!still) {

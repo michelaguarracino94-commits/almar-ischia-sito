@@ -22,7 +22,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "2"
+V = "3"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -42,57 +42,42 @@ TALL = {
     "amalfi-and-positano": "9973be9d5ede41e38066efc19fb54cb0", "the-sunset": US.GOLD, "dinner-in-procida": US.G["reti"],
 }
 HOME_DAYS = list(TALL)
-HOME_MORE = ["sorrento", "ventotene", "ischia-half-day", "sant-angelo-and-ischia-ponte", "your-own-day", "americas-cup"]
 
 N = {
     "it": dict(
         lang_name="English", close="Chiudi", nav=[("Le giornate", "esperienze.html"), ("La barca", "flotta.html"), ("Chi siamo", "chi-siamo.html"), ("Domande", "domande.html")],
         partner=("Concierge e partner", "partner.html"),
         intro_h="Local, by local.<br>Portiamo in mare i nostri ospiti come porteremmo gli amici.",
-        intro_p=["Almar nasce a Marina di Forio, sul lato ovest di Ischia. Andiamo nei posti che conosciamo da sempre, senza fretta.",
-                 "A bordo trovi lo skipper e l’equipaggio, tutti di Ischia. Si parla italiano e inglese."],
-        isl_h="Partiamo da Forio, sull’isola: la prima ora è già nei posti per cui sei venuto",
-        isl_link="Il giro dell’isola",
+        intro_p="Almar nasce a Marina di Forio, sul lato ovest di Ischia. Andiamo nei posti che conosciamo da sempre, senza fretta.",
         boat_h="Fratelli Aprea, Sorrento 36",
-        boat_strip="La barca, foto",
         days_h="Un’isola, un golfo, una giornata alla volta",
         days_p="Scegli una giornata della carta e la data. Ci sono anche le mezze giornate, le uscite di sera e i transfer. Se hai in mente un percorso tuo, lo costruiamo insieme.",
-        days_all="Tutte le giornate e i prezzi", see="Vedi la giornata", req_this="Richiedi",
-        more_h="E poi, seguendo la stagione e il vento",
+        days_all="Tutte le giornate e i prezzi", fullday="Giornata intera", see="Vedi come funziona", see_tr="Chiedi un transfer", req_this="Richiedi",
         lunch_h="A pranzo, scegli tu",
         occ_h="Un compleanno, una proposta, una sorpresa",
         inc_h="Compreso in ogni uscita", inc_p="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo.",
-        faq_h="Prima di chiedere", faq_all="Tutte le domande",
         c1=("Il tuo soggiorno in mare", "Resti qualche giorno? Ogni mattina la stessa barca e le stesse persone, ogni giorno un mare diverso.", "esperienza-your-stay-at-sea.html"),
         c2=("Transfer", "Tra Forio, o il pontile del tuo hotel, e i porti del Golfo. Nei due sensi, giorno e notte, con i bagagli a bordo.", "esperienza-transfer.html"),
         carta_h="La carta del mare", from_="Dal mare", route="Il percorso", hours="Orari",
         choose="Il pranzo", know="Da sapere", incl="Compreso nel prezzo", others="Le altre giornate",
-        howto="Come funziona la richiesta", on_deck="In coperta", below="Sottocoperta", numbers="La scheda",
-        faq_ids=[0, 1, 3, 5, 8]),
+        howto="Come funziona la richiesta", on_deck="In coperta", below="Sottocoperta", numbers="La scheda"),
     "en": dict(
         lang_name="Italiano", close="Close", nav=[("Days at sea", "experiences.html"), ("The boat", "fleet.html"), ("About", "about.html"), ("Questions", "faq.html")],
         partner=("Concierge & partners", "partners.html"),
         intro_h="Local, by local.<br>We take our guests to sea the way we would take our friends.",
-        intro_p=["Almar was born in Marina di Forio, on the west side of Ischia. We go to the places we have always known, never in a hurry.",
-                 "On board you’ll find our skipper and crew, all from Ischia. We speak Italian and English."],
-        isl_h="We leave from Forio, on the island itself: the first hour is already spent at the places you came for",
-        isl_link="Round the island",
+        intro_p="Almar was born in Marina di Forio, on the west side of Ischia. We go to the places we have always known, never in a hurry.",
         boat_h="Fratelli Aprea, Sorrento 36",
-        boat_strip="The boat, photos",
         days_h="One island, one gulf, one day at a time",
         days_p="Choose a day from the menu and a date. There are half days, evenings out and transfers too. If you have a route of your own in mind, we’ll put it together with you.",
-        days_all="All the days and prices", see="See the day", req_this="Request",
-        more_h="And then, with the season and the wind",
+        days_all="All the days and prices", fullday="Full day", see="How it works", see_tr="Ask for a transfer", req_this="Request",
         lunch_h="Lunch, your way",
         occ_h="A birthday, a proposal, a surprise",
         inc_h="Included on every outing", inc_p="Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf.",
-        faq_h="Before you ask", faq_all="All questions",
         c1=("Your stay at sea", "Staying a few days? The same boat and the same people every morning, a different sea every day.", "experience-your-stay-at-sea.html"),
         c2=("Transfers", "Between Forio, or your hotel’s jetty, and the harbours of the Gulf. Both ways, day and night, with your luggage on board.", "experience-transfer.html"),
         carta_h="The sea menu", from_="From the sea", route="The route", hours="Hours",
         choose="Lunch", know="Good to know", incl="Included in the price", others="More days at sea",
-        howto="How your request works", on_deck="On deck", below="Below deck", numbers="The details",
-        faq_ids=[0, 1, 3, 5, 8]),
+        howto="How your request works", on_deck="On deck", below="Below deck", numbers="The details"),
 }
 
 
@@ -246,36 +231,29 @@ def faqs(items):
 
 
 def home(t):
+    """Home breve (Michela, 29/12: «lo scorrimento della home è veramente troppo lungo, troppe informazioni»).
+    Cosa è compreso, domande, percorsi e orari stanno nelle pagine interne."""
     lg, n, p = t["lang"], N[t["lang"]], pre(t)
     rot = "".join('<span%s>%s</span>' % (' class="on"' if i == 0 else "", w + " " + t["script"]) for i, w in enumerate(t["rot"]))
-    arts, side = "", ""
+    rows, side = "", ""
     for i, s in enumerate(HOME_DAYS):
-        x = US.U[s][lg]
-        arts += (f'<article data-i="{i}"><h3><a href="{p}{s}.html">{x["name"]}</a></h3>'
-                 f'<figure>{pic(HERO[s], 16 / 9, alt="", sizes="(max-width:900px) 100vw, 36vw", top=1400)}</figure>'
-                 f'<p>{x["lede"]}</p><p class="rm-m">{short_time(t, s)}</p>'
-                 f'<p class="rm-l"><a class="lnk" href="{p}{s}.html" aria-label="{n["see"]}: {x["name"]}">{n["see"]}</a>{rq(s, n["req_this"], "lnk only-m-i")}</p></article>')
-        side += '<div class="rm-p%s">%s%s</div>' % (" on" if i == 0 else "", pic(TALL[s], .8, alt=cap(TALL[s], lg), sizes="(max-width:900px) 1px, 50vw"),
-                                                   rq(s, "%s · %s" % (n["req_this"], x["name"]), "lnk"))
+        rows += '<li><a href="%s%s.html" data-i="%d"><h3>%s</h3><p>%s</p></a></li>' % (p, s, i, US.U[s][lg]["name"], n["fullday"] if US.U[s]["kind"] == "full" else short_time(t, s))
+        side += '<div class="dy-p%s">%s</div>' % (" on" if i == 0 else "", pic(HERO[s], 1.25, sizes="(max-width:900px) %s, 50vw" % ("100vw" if i == 0 else "1px"), top=1400))
     ln = US.lunch("ischia-round-the-island", lg)
-    faq = PG.FAQ[lg]["q"]
-    ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 44vw, 17vw", top=600)) for m in B.IG)
-    cards = "".join('<a class="cd" href="%s"><h2>%s</h2><p>%s</p><figure>%s</figure></a>' % (f, h, d, pic(m, 16 / 9, sizes="(max-width:900px) 90vw, 40vw", top=1400))
-                    for (h, d, f), m in ((n["c1"], US.G["sa_porto"]), (n["c2"], "d24e450af0504fc099bf12cf93681d4f")))
+    ig = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (IG, t["ig_post"], pic(m, 1, sizes="(max-width:900px) 32vw, 15vw", top=600)) for m in B.IG)
+    three = "".join('<li><h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a></li>' % x for x in (
+        (n["occ_h"], t["occ_p"][0], t["occ_href"], t["occ_btn"]),
+        (n["c1"][0], n["c1"][1], n["c1"][2], n["see"]),
+        (n["c2"][0], n["c2"][1], n["c2"][2], n["see_tr"])))
     pre_ = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % B.POSTER
     return head(t, t["title"], t["desc"], t["other"], "p-home over", pre_) + f"""<section class="hero">
 <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="{B.POSTER}" aria-label="{t['video_label']}"><source media="(max-width:899px) and (orientation:portrait)" src="{B.VIDEO_TEL}" type="video/mp4"><source src="{B.VIDEO_PC}" type="video/mp4"></video>
 <div class="hero-logo" aria-hidden="true">{B.SOLE}<span>Almar</span></div>
 <div class="hero-b"><h1 aria-label="{t['rot'][0]} {t['script']}"><span class="rot" aria-hidden="true">{rot}</span></h1>{rq("", t['req_day'], "lnk")}</div>
 </section>
-<section class="in wr"><figure>{pic(US.G['forio_porto'], .8, alt=cap(US.G['forio_porto'], lg), sizes="(max-width:900px) 100vw, 33vw")}</figure>
-<div class="in-t"><h2>{n['intro_h']}</h2><div>{"".join('<p>%s</p>' % x for x in n['intro_p'])}<a class="lnk" href="{n['nav'][2][1]}">{n['nav'][2][0]}</a></div></div></section>
-{lead(n['isl_h'], t['s2p'], '<a class="lnk" href="%s">%s</a>' % (t['s2_href'], n['isl_link']))}<figure class="wide" data-rv>{pic("dcb00431503c4634ae7dbf2881be57d1", 1.75, alt=cap("dcb00431503c4634ae7dbf2881be57d1", lg))}</figure>
-{split("829aeea2bcc84096a19769e3077a2976", t['boat_alt'][4], '<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a>' % (n['boat_h'], t['s4p'], n['nav'][1][1], t['s4link']), "teak")}{strip(["619adfc6cd55423baeca7241f4f59b0a", "dcc8c13757f0451181bdab0a6b66ce40", "1e09839c21c24aacb6ff6c811724af08", "0d5838a374234dc6a0ec09842c5f9e18"], lg, n['boat_strip'], "st-boat")}{lead(n['days_h'], n['days_p'], '<a class="lnk" href="%s">%s</a>' % (t['days_href'], n['days_all']))}<section class="rm"><div class="rm-t">{arts}</div><div class="rm-s"><div class="rm-st">{side}</div></div></section>
-<section class="mo"><h2 class="wr">{n['more_h']}</h2>{tiles(t, HOME_MORE, cls="tl-row")}</section>
-{lunch('<h2>%s</h2><p>%s</p><dl>%s</dl>' % (n['lunch_h'], t['s3lead'], "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (o[0], o[2]) for o in ln)))}{included(t)}<section class="ov"><figure data-rv>{pic(US.G['far_tram'], 1.6, alt=cap(US.G['far_tram'], lg))}</figure><div class="ov-t"><h2>{n['occ_h']}</h2>{"".join('<p>%s</p>' % x for x in t['occ_p'])}<a class="lnk" href="{t['occ_href']}">{t['occ_btn']}</a></div></section>
-<section class="qa wr"><div><h2>{n['faq_h']}</h2><a class="lnk" href="{t['faq_href']}">{n['faq_all']}</a></div>{faqs([faq[i] for i in n['faq_ids']])}</section>
-<section class="cds wr">{cards}</section>
+<section class="in2 wr"><h2>{n['intro_h']}</h2><div><p>{n['intro_p']}</p><a class="lnk" href="{n['nav'][2][1]}">{n['nav'][2][0]}</a></div></section>
+<section class="dy"><div class="dy-t"><h2>{n['days_h']}</h2><ul>{rows}</ul><a class="lnk" href="{t['days_href']}">{n['days_all']}</a></div><div class="dy-s" aria-hidden="true">{side}</div></section>
+{lunch('<h2>%s</h2><p>%s</p><dl>%s</dl>' % (n['lunch_h'], t['s3lead'], "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (o[0], o[2]) for o in ln)))}{split("829aeea2bcc84096a19769e3077a2976", t['boat_alt'][4], '<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a>' % (n['boat_h'], t['s4p'], n['nav'][1][1], t['s4link']), "teak")}<section class="tre wr"><ul>{three}</ul></section>
 <section class="ig"><div class="wr"><h2>{plain(t['ig_h'])}</h2><a class="lnk" href="{IG}" target="_blank" rel="noopener">@almar.ischia</a></div><div class="ig-r">{ig}</div></section>
 """ + foot(t)
 
