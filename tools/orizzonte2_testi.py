@@ -116,7 +116,14 @@ X = {
     "your-stay-at-sea": {
         "it": dict(know={2: None}, body={0: "Ogni giorno un’uscita diversa: il giro dell’isola, Capri, una cena a Procida. Il programma lo costruiamo con te, giorno per giorno, seguendo il vento e i tuoi impegni a terra."}),
         "en": dict(know={2: None}, body={0: "A different outing every day: around the island, Capri, dinner in Procida. We build the programme with you, day by day, around the wind and your plans ashore."})},
-    "transfer": {"it": dict(know={0: "[Tempi di traversata, da confermare]"}), "en": dict(know={0: "[Crossing times, to confirm]"})},
+    # Michela, 29/12: i transfer vanno in qualsiasi posto del Golfo, non per forza da o per Forio; sulla terraferma Pozzuoli, non il Beverello
+    "transfer": {
+        "it": dict(lede="Transfer privati in tutto il Golfo, da dove sei a dove devi andare. Non serve partire da Forio né arrivarci, e i bagagli viaggiano con te.",
+                   route=["Porto di Pozzuoli o Napoli Mergellina, per voli e treni", "Ischia", "Procida", "Capri", "Sorrento", "Positano", "Amalfi", "Qualsiasi altro posto del Golfo"],
+                   know={0: "[Tempi di traversata, da confermare]"}),
+        "en": dict(lede="Private transfers anywhere in the Gulf, from where you are to where you need to be. There’s no need to start from Forio or end there, and your luggage travels with you.",
+                   route=["Pozzuoli harbour or Naples Mergellina, for flights and trains", "Ischia", "Procida", "Capri", "Sorrento", "Positano", "Amalfi", "Anywhere else in the Gulf"],
+                   know={0: "[Crossing times, to confirm]"})},
 }
 
 METEO = {"it": "Se il mare non lo permette, te lo diciamo almeno 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo.",
@@ -220,6 +227,10 @@ def apply():
         PG.ABOUT[lg].update(ABOUT[lg])
         skipper = PG.ABOUT[lg]["crew"][0]  # Valerio è lo skipper (Michela, 29/12); manca il ritratto
         PG.ABOUT[lg]["crew"][0] = (skipper[0], "Valerio", skipper[2])
+        old, new = (("Ogni uscita e ogni transfer parte da", "I transfer vanno da un punto all’altro del Golfo, dove ti serve. Ogni uscita parte da") if lg == "it" else
+                    ("Every trip and every transfer starts from", "Transfers go from any point in the Gulf to any other, wherever you need. Every outing starts from"))
+        assert sum(old in a for _, a in PG.FAQ[lg]["q"]) == 1
+        PG.FAQ[lg]["q"] = [(q, a.replace(old, new)) for q, a in PG.FAQ[lg]["q"]]
         PG.PARTNER[lg]["desk"][0] = (("La carta da stampare", "Tutte le uscite con orari e cosa è incluso, su un solo foglio per il banco del concierge. [PDF, EN · IT, da preparare]") if lg == "it" else
                                      ("The menu, to print", "Every trip with times and what’s included, on one sheet for the concierge desk. [PDF, EN · IT, to be prepared]"))
 
