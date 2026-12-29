@@ -34,7 +34,7 @@ const PREFIX = [["+39", "Italia", "Italy"], ["+44", "Regno Unito", "United Kingd
 const T = {
   it: {
     title: "Richiedi la tua giornata", exp: "La giornata", full: "Giornate intere", other: "Mezze giornate e sera",
-    free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Pranzo a bordo", without: "Pranzo a terra, al ristorante",
+    free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Pranzo a bordo", without: "Pranzo a terra, su richiesta (tassa di sbarco a parte)", dep: "Partenza", depHint: "La giornata dura 7 ore. Salvo disponibilità, puoi chiedere altri orari o ore extra nel messaggio.", badPhone: "Controlla il numero: solo cifre, con il prefisso giusto",
     name: "Nome", email: "Email", phone: "Telefono (facoltativo)", msg: "Messaggio", msgHint: "Facoltativo. Un’occasione da festeggiare, un’allergia, un bambino a bordo, una giornata diversa: scrivici tutto qui.",
     msgStay: "Quanti giorni pensi di restare e cosa ti piacerebbe fare.",
     board: "Imbarco", boardForio: "Marina di Forio", boardHotel: "Il pontile del mio hotel", boardOther: "Un altro porto del Golfo", boardWhere: "Quale hotel o porto?",
@@ -47,11 +47,11 @@ const T = {
     done: "Richiesta ricevuta", doneP: "Grazie. Ti rispondiamo [entro … ore] con la disponibilità e una proposta su misura. Se hai fretta, scrivici su WhatsApp.",
     fail: "La richiesta non è partita. Riprova tra poco, o scrivici su WhatsApp.",
     note: "Nessun pagamento adesso. La giornata si conferma con un acconto del 30%, il saldo 24 ore prima.",
-    meteo: "Se il mare non lo permette, te lo diciamo entro le 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."
+    meteo: "Se il mare non lo permette, te lo diciamo almeno 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo."
   },
   en: {
     title: "Request your day", exp: "Your day", full: "Full days", other: "Half days and evenings",
-    free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "Lunch on board", without: "Lunch ashore, at a restaurant",
+    free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "Lunch on board", without: "Lunch ashore, on request (landing tax extra)", dep: "Departure", depHint: "The day lasts 7 hours. Subject to availability, you can ask for other times or extra hours in the message.", badPhone: "Please check the number: digits only, with the right prefix",
     name: "Name", email: "Email", phone: "Phone (optional)", msg: "Message", msgHint: "Optional. Something to celebrate, an allergy, a little one on board, a different day: tell us everything here.",
     msgStay: "How many days you’re staying and what you’d like to do.",
     board: "Boarding", boardForio: "Marina di Forio", boardHotel: "My hotel’s jetty", boardOther: "Another harbour in the Gulf", boardWhere: "Which hotel or harbour?",
@@ -64,7 +64,7 @@ const T = {
     done: "Request received", doneP: "Thank you. We’ll reply [within … hours] with availability and a tailored proposal. In a hurry? Message us on WhatsApp.",
     fail: "Your request didn’t go through. Try again shortly, or message us on WhatsApp.",
     note: "Nothing to pay now. A 30% deposit confirms the day, the balance is due 24 hours before.",
-    meteo: "If the sea doesn’t allow it, we tell you within 24 hours of departure, before the balance: we move the day to another date, subject to availability, or refund you."
+    meteo: "If the sea doesn’t allow it, we tell you at least 24 hours before departure, before the balance is due: we move the day to another date, subject to availability, or refund you."
   }
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -76,7 +76,7 @@ const CSS = ".rq form>[hidden]{display:none!important}.rq .rq-step{display:flex;
   ".rq-tel{display:flex;gap:8px}.rq-tel select{flex:0 0 auto;width:auto}.rq-tel input{flex:1;min-width:0}" +
   ".rq .rq-chk{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:40px;font-size:15px!important;letter-spacing:0!important}" +
   ".rq .rq-chk input{flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:currentColor}" +
-  ".rq .rq-reply{grid-column:1/-1;font-size:13px;margin:-4px 0 0;opacity:.85}.rq-tr{grid-column:1/-1}.rq-tr[hidden],.rq-where[hidden]{display:none}.rq-tr h3{margin:0 0 6px;font-size:18px}.rq-tr p{margin:0}";
+  ".rq .rq-reply{grid-column:1/-1;font-size:13px;margin:-4px 0 0;opacity:.85}.rq-tr{grid-column:1/-1}.rq-tr[hidden],.rq-where[hidden],.rq-dep[hidden]{display:none}.rq-tr h3{margin:0 0 6px;font-size:18px}.rq-tr p{margin:0}";
 function addCss() {
   if (document.getElementById("rq-css")) return;
   const st = document.createElement("style"); st.id = "rq-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -105,6 +105,8 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     '<div class="rq-f"><label for="' + id + 'p">' + esc(L.people) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.less) + '">−</button>' +
       '<input id="' + id + 'p" name="persone" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required>' +
       '<button type="button" data-step="1" aria-label="' + esc(L.more) + '">+</button></div></div>' +
+    '<div class="rq-f rq-wide rq-dep" hidden><label for="' + id + 'o">' + esc(L.dep) + '</label><select id="' + id + 'o" name="partenza" aria-describedby="' + id + 'oh">' +
+      ["09:00", "09:30", "10:00", "10:30"].map((h) => "<option>" + h + "</option>").join("") + '</select><p class="rq-h" id="' + id + 'oh">' + esc(L.depHint) + "</p></div>" +
     '<div class="rq-f rq-wide"><label for="' + id + 'b">' + esc(L.board) + '</label><select id="' + id + 'b" name="imbarco">' +
       '<option value="forio">' + esc(L.boardForio) + '</option><option value="hotel">' + esc(L.boardHotel) + '</option><option value="altro">' + esc(L.boardOther) + "</option></select></div>" +
     '<div class="rq-f rq-wide rq-where" hidden><label for="' + id + 'w">' + esc(L.boardWhere) + '</label><input id="' + id + 'w" name="dove" maxlength="120" disabled required></div>' +
@@ -118,7 +120,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
       PREFIX.map((x) => '<option value="' + x[0] + '"' + (x[0] === (lang === "it" ? "+39" : "+44") ? " selected" : "") + ">" + esc((lang === "it" ? x[1] : x[2]) + (x[0] ? " " + x[0] : "")) + "</option>").join("") +
       '</select><input id="' + id + 't" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel"></div></div>' +
     '<label class="rq-chk rq-wide"><input type="checkbox" name="flessibili" value="si"> ' + esc(L.flex) + "</label>" +
-    '<div class="rq-f rq-wide"><label for="' + id + 'x">' + esc(L.msg) + '</label><textarea id="' + id + 'x" name="messaggio" rows="3" maxlength="1000" aria-describedby="' + id + 'h"></textarea><p class="rq-h" id="' + id + 'h">' + esc(L.msgHint) + "</p></div>" +
+    '<div class="rq-f rq-wide"><label for="' + id + 'x">' + esc(L.msg) + '</label><textarea id="' + id + 'x" name="messaggio" rows="3" maxlength="700" aria-describedby="' + id + 'h"></textarea><p class="rq-h" id="' + id + 'h">' + esc(L.msgHint) + "</p></div>" +
     '<p class="rq-err" role="alert" hidden></p>' +
     '<button class="btn btn-solid" type="submit">' + esc(L.send) + "</button>" +
     '<p class="rq-reply">' + esc(L.reply) + "</p>" +
@@ -131,14 +133,16 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   const form = el.querySelector("form");
   const sel = form.elements.esperienza;
   const lunchSet = form.querySelector(".rq-lunch");
+  const depBox = form.querySelector(".rq-dep");
   const syncLunch = () => {
     const on = FULL.includes(sel.value);
     lunchSet.hidden = !on;
+    depBox.hidden = !on; form.elements.partenza.disabled = !on;
     form.querySelectorAll('input[name="pranzo"]').forEach((r) => { r.disabled = !on; });
   };
   sel.addEventListener("change", syncLunch);
   syncLunch();
-  const hint = form.querySelector(".rq-h");
+  const hint = form.querySelector("#" + id + "h");
   const syncHint = () => { hint.textContent = sel.value === "your-stay-at-sea" ? L.msgStay : L.msgHint; };
   sel.addEventListener("change", syncHint);
   syncHint();
@@ -149,9 +153,9 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   const syncTransfer = () => {
     const tr = sel.value === "transfer";
     trBox.hidden = !tr;
-    for (const c of parts) if (!c.classList.contains("rq-lunch") && !c.classList.contains("rq-where")) c.hidden = tr;
-    if (tr) { lunchSet.hidden = true; whereBox.hidden = true; } else { syncLunch(); syncBoard(); }
-    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch") && !f.closest(".rq-where")) f.disabled = tr; });
+    for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep")) c.hidden = tr;
+    if (tr) { lunchSet.hidden = true; whereBox.hidden = true; depBox.hidden = true; } else { syncLunch(); syncBoard(); }
+    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep")) f.disabled = tr; });
   };
   // Boarding: the hotel's or harbour's name only when it isn't Marina di Forio
   const board = form.elements.imbarco;
@@ -168,16 +172,29 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     ppl.value = v; ppl.dispatchEvent(new Event("input", { bubbles: true })); check(ppl);
   }));
 
+  // Telefono: il numero completo di prefisso, come lo vuole Wix (+ e da 7 a 15 cifre); vuoto se non c'è
+  const phone = () => {
+    let n = form.elements.telefono.value.replace(/[^\d+]/g, "").replace(/^00/, "+");
+    const p = form.elements.prefisso.value;
+    if (n && n[0] !== "+") n = p + (p === "+39" ? n : n.replace(/^0/, ""));
+    return n;
+  };
+  const phoneOk = () => !form.elements.telefono.value.trim() || /^\+[1-9]\d{6,14}$/.test(phone());
   const mark = (input, msg) => {
     const box = input.closest(".rq-f");
     let p = box.querySelector(".rq-e");
+    const ids = (input.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== input.id + "-e");
+    if (msg) ids.push(input.id + "-e");
+    if (ids.length) input.setAttribute("aria-describedby", ids.join(" ")); else input.removeAttribute("aria-describedby");
     if (!msg) { input.removeAttribute("aria-invalid"); if (p) p.remove(); return; }
     input.setAttribute("aria-invalid", "true");
-    if (!p) { p = document.createElement("p"); p.className = "rq-e"; box.appendChild(p); }
+    if (!p) { p = document.createElement("p"); p.className = "rq-e"; p.id = input.id + "-e"; box.appendChild(p); }
     p.textContent = msg;
   };
   const check = (input) => {
     if (input.disabled || input.type === "radio" || input.type === "checkbox" || !input.closest(".rq-f")) return true;
+    if (input.name === "prefisso") input = form.elements.telefono;
+    if (input.name === "telefono") { const good = phoneOk(); mark(input, good ? "" : L.badPhone); return good; }
     const ok = input.checkValidity();
     mark(input, ok ? "" : input.validity.valueMissing ? L.req : L.bad);
     return ok;
@@ -192,6 +209,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     const lines = [L.waHi + " " + (o ? nameOf(o) : "")];
     if (o && FULL.includes(o[0]) && v.pranzo) lines.push(v.pranzo === "con-pranzo" ? L.with : L.without);
     if (v.data) lines.push(L.waDate + ": " + v.data.split("-").reverse().join("/"));
+    if (v.partenza) lines.push(L.dep + ": " + v.partenza);
     if (v.persone && v.esperienza !== "transfer") lines.push(L.waPeople + ": " + v.persone);
     if (v.imbarco && v.esperienza !== "transfer") lines.push(boardLine(v));
     if (v.flessibili) lines.push(L.msgFlex);
@@ -217,11 +235,10 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     const v = Object.fromEntries(new FormData(form).entries());
     const submissions = { nome: v.nome.trim(), email: v.email.trim(), esperienza: v.esperienza, data: v.data, persone: Number(v.persone) };
     if (v.telefono && v.telefono.trim()) {
-      const num = v.telefono.replace(/[^\d+]/g, "");
-      submissions.telefono = num.charAt(0) === "+" || !v.prefisso ? num : v.prefisso + num.replace(/^0{2}/, "");
+      submissions.telefono = phone();
     }
     if (!lunchSet.hidden && v.pranzo) submissions.pranzo = v.pranzo;
-    const extra = [boardLine(v)].concat(v.flessibili ? [L.msgFlex] : []);
+    const extra = (v.partenza ? [L.dep + ": " + v.partenza] : []).concat(boardLine(v)).concat(v.flessibili ? [L.msgFlex] : []);
     if (v.esperienza === "your-stay-at-sea" || v.esperienza === "americas-cup") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
     submissions.messaggio = extra.join("\n") + (v.messaggio && v.messaggio.trim() ? "\n\n" + v.messaggio.trim() : "");
     const btn = form.querySelector("button[type=submit]");

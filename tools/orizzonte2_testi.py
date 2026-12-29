@@ -1,0 +1,177 @@
+"""Testi di Orizzonte 2 dopo le regole di Michela del 29/12/2026 (superano i testi in orizzonte_uscite.py,
+orizzonte_pagine.py e build_orizzonte.py, che restano com'erano per la vecchia anteprima Orizzonte).
+
+- nessun prezzo: solo «su richiesta»
+- ormeggio mai compreso; tassa di sbarco sempre a parte, tranne a Cena a Procida (si cena a terra, tassa inclusa)
+- nessuna uscita prevede lo sbarco, tranne Sant'Angelo e Ischia Ponte e Cena a Procida
+- giornate intere: sempre 7 ore, partenza a scelta tra le 09:00 e le 10:30
+- tramonto 19:00–22:00, ma l'orario si adatta a quello del tramonto; Cena a Procida 19:00–23:00
+- modifiche e ore extra su richiesta, salvo disponibilità
+- un aperitivo sempre incluso; vino incluso con il pranzo a bordo; il resto dalla cantinetta, su richiesta
+"""
+import build_orizzonte as B
+import orizzonte_pagine as PG
+import orizzonte_uscite as US
+
+FULL_TIME = {"it": "7 ore, con partenza a tua scelta tra le 09:00 e le 10:30", "en": "7 hours, leaving when you choose between 09:00 and 10:30"}
+SHORT = {
+    "it": {"full": "7 ore · partenza tra le 09:00 e le 10:30", "half": "09:30–13:00 o 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00"},
+    "en": {"full": "7 hours · leaving between 09:00 and 10:30", "half": "09:30–13:00 or 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00"},
+}
+FLEX = {"it": "Salvo disponibilità, puoi chiedere modifiche al percorso e agli orari, oppure ore extra.",
+        "en": "Subject to availability, you can ask for changes to the route and times, or for extra hours."}
+LAND = {
+    "it": {"std": "L’uscita non prevede lo sbarco. Se vuoi scendere a terra, chiedilo nella richiesta: ormeggio e tassa di sbarco sono a parte.",
+           "sant-angelo-and-ischia-ponte": "Le due soste a terra fanno parte dell’uscita: ormeggio e tassa di sbarco sono a parte.",
+           "dinner-in-procida": "Si cena a terra, a Procida: la tassa di sbarco è compresa, l’ormeggio è a parte.",
+           "gen": "Lo sbarco si fa su richiesta: ormeggio e tassa di sbarco sono a parte."},
+    "en": {"std": "This outing doesn’t include going ashore. If you’d like to, tell us in your request: mooring and landing tax are extra.",
+           "sant-angelo-and-ischia-ponte": "The two stops ashore are part of the outing: mooring and landing tax are extra.",
+           "dinner-in-procida": "Dinner is ashore, in Procida: the landing tax is included, mooring is extra.",
+           "gen": "Going ashore is on request: mooring and landing tax are extra."},
+}
+NO = {"it": "ormeggio, tassa di sbarco, altri vini e bottiglie dalla cantinetta di bordo", "en": "mooring, landing tax, other wines and bottles from the cellar on board"}
+
+LINE = {
+    "it": {"ischia-round-the-island": "Tutta l’isola dal mare, con le soste scelte in base al vento e al mare di quel giorno",
+           "capri": "Mare aperto all’andata e al ritorno, i Faraglioni dal basso, le grotte lungo la costa",
+           "amalfi-and-positano": "La traversata del Golfo, i bagni al largo di Positano e di Amalfi, il fiordo di Furore",
+           "sorrento": "Attraverso il Golfo, il paese sulle falesie visto dal mare, i bagni lungo la penisola",
+           "sant-angelo-and-ischia-ponte": "Aprile, maggio, ottobre e novembre: il giro dell’isola, con un’ora a terra in ciascuno dei due borghi",
+           "dinner-in-procida": "Alla Corricella all’imbrunire, la cena a terra, poi il rientro con le luci alle spalle"},
+    "en": {"ischia-round-the-island": "The whole island from the sea, with stops chosen to suit the wind and the water that day",
+           "capri": "Open sea both ways, the Faraglioni from below, the sea caves along the coast",
+           "amalfi-and-positano": "Across the Gulf, swims off Positano and Amalfi, the fjord of Furore",
+           "sorrento": "Across the Gulf, the town on its cliffs seen from the sea, swims along the peninsula",
+           "sant-angelo-and-ischia-ponte": "April, May, October and November: round the island, with an hour ashore in each village",
+           "dinner-in-procida": "Into the Corricella at dusk, dinner ashore, then home with the lights behind us"},
+}
+
+X = {
+    # Michela, 29/12: niente «senso antiorario» e niente tappe con i nomi, perché cambiano con il meteo e il mare
+    "ischia-round-the-island": {
+        "it": dict(lede="Tutta l’isola in una giornata, vista dal mare. Quel giorno guardiamo il vento e il mare, e ti portiamo nei posti più suggestivi dal lato dove l’acqua è più calma.",
+                   route=[], know=[], stops_h="Le soste",
+                   stops=["Ci fermiamo più volte per fare il bagno, senza fretta. A bordo trovi teli e attrezzatura da snorkeling.",
+                          "A metà giornata c’è il pranzo, alla boa. L’aperitivo arriva quando ne hai voglia, prima di tuffarti o sulla via del rientro.",
+                          "Dove fermarci lo decidiamo la mattina, in base al meteo e alle condizioni del mare. Se c’è un posto che vuoi vedere, diccelo: se il mare lo permette, ci andiamo."]),
+        "en": dict(lede="The whole island in one day, seen from the sea. On the day we look at the wind and the water, and take you to its most striking places on whichever side is calmest.",
+                   route=[], know=[], stops_h="The stops",
+                   stops=["We stop several times to swim, in no hurry. Towels and snorkelling gear are on board.",
+                          "Lunch comes halfway through the day, moored offshore. The aperitivo is whenever you feel like it, before a swim or on the way home.",
+                          "We decide where to stop that morning, going by the weather and the state of the sea. If there’s a place you’d like to see, tell us: if the sea allows, we’ll go."])},
+    "ischia-and-procida": {"it": dict(route={4: None}), "en": dict(route={4: None})},
+    "capri": {
+        "it": dict(lede="Mare aperto all’andata e al ritorno, i Faraglioni visti dal basso, le grotte lungo la costa e il tempo per un bagno davanti all’isola.",
+                   route={3: "Il pranzo: a bordo, alla boa davanti a Capri oppure, su richiesta, a terra"}, no=", biglietti d’ingresso"),
+        "en": dict(lede="Open water each way, the Faraglioni seen from below, the sea caves along the coast and time for a swim off the island.",
+                   route={3: "Lunch: on board, moored off Capri or, on request, ashore"}, no=", entrance fees")},
+    "amalfi-and-positano": {
+        "it": dict(lede="La traversata del Golfo, poi la Costiera vista come va vista, dal mare. I bagni lungo la costa e al largo di Amalfi e Positano, il fiordo di Furore al ritorno.", body=[], no=", ingresso alla Grotta dello Smeraldo"),
+        "en": dict(lede="Across the Gulf, then the coast seen the way it was meant to be seen. Swims along the coast and off Amalfi and Positano, and the Furore fjord on the way back.", body=[], no=", the Grotta dello Smeraldo entrance")},
+    "sorrento": {
+        "it": dict(lede="Attraverso il Golfo fino alla penisola sorrentina: il paese sulle falesie visto dal mare e i bagni nelle calette lungo la costa.", body=["[Percorso e soste bagno, da confermare]"]),
+        "en": dict(lede="Across the Gulf to the Sorrento peninsula: the town on its cliffs seen from the water, and swims in the coves along the coast.", body=["[Route and swim stops, to confirm]"])},
+    "ventotene": {"it": dict(body=[]), "en": dict(body=[])},
+    "ischia-half-day": {
+        "it": dict(lede="Il giro completo dell’isola, come nella giornata intera, con meno soste. Abbastanza breve da lasciarti libera l’altra metà della giornata."),
+        "en": dict(lede="The full round of the island, as on the full day, with fewer stops. Short enough to leave you the other half of the day.")},
+    "sant-angelo-and-ischia-ponte": {"it": dict(no=", biglietti d’ingresso e tutto ciò che si mangia a terra"), "en": dict(no=", entrance fees and anything eaten ashore")},
+    "the-sunset": {"it": dict(time="19:00–22:00, l’orario si adatta a quello del tramonto", no=", cena"), "en": dict(time="19:00–22:00, adjusted to the time of sunset", no=", dinner")},
+    "dinner-in-procida": {
+        "it": dict(time="dalle 19:00 alle 23:00", extra=["Tassa di sbarco a Procida", "Coperte per il ritorno"], no_all="ormeggio, cena, altri vini e bottiglie dalla cantinetta di bordo",
+                   lede="Fino a Procida, per entrare all’imbrunire alla Corricella, il porticciolo più bello del Golfo. Scendi a terra per cena, senza fretta, poi rientriamo con le luci alle spalle.",
+                   body=[]),
+        "en": dict(time="from 19:00 to 23:00", extra=["Landing tax in Procida", "Blankets for the return"], no_all="mooring, dinner, other wines and bottles from the cellar on board",
+                   lede="Across to Procida and into the Corricella at dusk, the best-looking harbour in the Gulf. You step ashore for dinner, in no hurry, then we run home with the lights behind us.",
+                   body=[])},
+    "americas-cup": {"it": dict(know={2: "[Tempi di traversata, da confermare]"}), "en": dict(know={2: "[Crossing times, to confirm]"})},
+    "your-stay-at-sea": {
+        "it": dict(know={2: None}, body={0: "Ogni giorno un’uscita diversa: il giro dell’isola, Capri, una cena a Procida. Il programma lo costruiamo con te, giorno per giorno, seguendo il vento e i tuoi impegni a terra."}),
+        "en": dict(know={2: None}, body={0: "A different outing every day: around the island, Capri, dinner in Procida. We build the programme with you, day by day, around the wind and your plans ashore."})},
+    "transfer": {"it": dict(know={0: "[Tempi di traversata, da confermare]"}), "en": dict(know={0: "[Crossing times, to confirm]"})},
+}
+
+METEO = {"it": "Se il mare non lo permette, te lo diciamo almeno 24 ore prima della partenza, prima del saldo: scegliamo un’altra data, salvo disponibilità, oppure ti rimborsiamo.",
+         "en": "If the sea doesn’t allow it, we tell you at least 24 hours before departure, before the balance is due: we move the day to another date, subject to availability, or refund you."}
+
+FAQ = {
+    "it": {0: "Le giornate intere durano sempre 7 ore, e l’orario di partenza lo scegli tu, tra le 09:00 e le 10:30. La mezza giornata va dalle 09:30 alle 13:00 oppure dalle 13:30 alle 17:00, il tramonto dalle 19:00 alle 22:00, con un orario che si adatta a quello del tramonto, la cena a Procida dalle 19:00 alle 23:00. Salvo disponibilità, puoi chiedere ore extra.",
+           1: "Un aperitivo è sempre incluso, in ogni uscita, con acqua, bibite e ghiaccio. Nelle giornate intere puoi pranzare a bordo, a prezzo fisso, con il pescato fresco del giorno o con un menù diverso se preferisci: il vino è incluso. Oppure, su richiesta, in un ristorante a terra: il conto e la tassa di sbarco sono a parte. Per tutto il resto a bordo c’è una cantinetta a disposizione degli ospiti, su richiesta.",
+           3: METEO["it"],
+           6: "Le uscite non prevedono lo sbarco, tranne Sant’Angelo e Ischia Ponte, in bassa stagione, e la cena a Procida, dove la tassa di sbarco è compresa. Se in un’altra uscita vuoi scendere a terra, chiedilo nella richiesta: ormeggio e tassa di sbarco sono a parte.",
+           7: "Sì. Salvo disponibilità, puoi chiedere modifiche al percorso e agli orari, oppure ore extra. Per una giornata del tutto diversa c’è La tua giornata."},
+    "en": {0: "Full days always last 7 hours, and you choose when to leave, between 09:00 and 10:30. The half day runs from 09:30 to 13:00 or from 13:30 to 17:00, the sunset from 19:00 to 22:00, adjusted to the time of sunset, dinner in Procida from 19:00 to 23:00. Subject to availability, you can ask for extra hours.",
+           1: "An aperitivo is always included, on every outing, with water, soft drinks and ice. On full days you can have lunch on board, at a fixed price, with the fresh catch of the day or a different menu if you prefer: wine is included. Or, on request, at a restaurant ashore: the bill and the landing tax are extra. For anything else there is a small wine cellar on board, on request.",
+           3: METEO["en"],
+           6: "Our outings don’t include going ashore, except Sant’Angelo and Ischia Ponte, in low season, and dinner in Procida, where the landing tax is included. If you’d like to go ashore on another outing, tell us in your request: mooring and landing tax are extra.",
+           7: "Yes. Subject to availability, you can ask for changes to the route and times, or for extra hours. For a different day altogether, there is Your own day."},
+}
+
+WINE = {"it": "Il vino, con il pranzo a bordo", "en": "Wine, with lunch on board"}  # solo dove c'è il pranzo
+C = {
+    "it": dict(desc="Tutte le giornate private in barca da Marina di Forio, con orari, percorsi e cosa è compreso.",
+               prices="Ogni uscita è per la barca intera, con lo skipper a bordo e fino a 10 ospiti. Il prezzo te lo mandiamo su richiesta. Lo sbarco non è previsto, tranne che per Sant’Angelo e Ischia Ponte e per la cena a Procida: se vuoi scendere a terra, chiedilo; ormeggio e tassa di sbarco sono a parte. Salvo disponibilità, puoi chiedere anche modifiche e ore extra.",
+               al=["Skipper ed equipaggio", "Carburante", "Un aperitivo a bordo, con Prosecco e stuzzichini del territorio, da produttori che conosciamo", "Acqua, bibite e ghiaccio",
+                   "Il vino, con il pranzo a bordo", "Teli mare per ogni ospite", "Attrezzatura da snorkeling", "Assicurazione"]),
+    "en": dict(desc="All the private boat days from Marina di Forio, with times, routes and what’s included.",
+               prices="Every outing is for the whole boat, with the skipper on board and up to 10 guests. We send you the price on request. Going ashore isn’t part of the outings, except for Sant’Angelo and Ischia Ponte and for dinner in Procida: if you’d like to, just ask; mooring and landing tax are extra. Subject to availability, you can also ask for changes and extra hours.",
+               al=["Skipper and crew", "Fuel", "An aperitivo on board, with Prosecco and local nibbles from producers we know", "Water, soft drinks and ice",
+                   "Wine, with lunch on board", "Beach towels for every guest", "Snorkelling gear", "Insurance"]),
+}
+LUNCH_P = {"it": "A bordo, alla boa, con il pescato del giorno, o con un menù diverso se preferisci: il vino è incluso. Oppure a terra, su richiesta: dicci cosa ti va e ti riserviamo il tavolo giusto, nel posto giusto.",
+           "en": "On board, moored offshore, with the catch of the day, or a different menu if you prefer: wine is included. Or ashore, on request: tell us what you’re in the mood for and we’ll reserve the right table, in the right place."}
+ASHORE_L = {"it": {"ischia-and-procida": "Un tavolo a Ischia o a Procida.", "capri": "Un tavolo a Capri."}, "en": {"ischia-and-procida": "A table on Ischia or Procida.", "capri": "A table on Capri."}}
+
+
+def lunch(slug, lang):
+    if slug not in US.FULL:
+        return None
+    if lang == "it":
+        return [("Pranzo a bordo", (US.ANCHOR["it"].get(slug) or "Il pranzo servito alla boa, tutta la giornata in mare.") +
+                 " Con il pescato fresco del giorno, o con un menù diverso se preferisci. Il vino è incluso; per il resto c’è la cantinetta di bordo, su richiesta.", "a prezzo fisso"),
+                ("Pranzo al ristorante, su richiesta", (ASHORE_L["it"].get(slug) or US.ASHORE["it"].get(slug) or "Un tavolo a terra lungo il percorso.") +
+                 " Il ristorante lo scegli tu, oppure te ne consigliamo uno noi e ti prenotiamo il tavolo.", "conto e tassa di sbarco a parte")]
+    return [("Lunch on board", (US.ANCHOR["en"].get(slug) or "Lunch served on board, moored offshore, the whole day on the water.") +
+             " With the fresh catch of the day, or a different menu if you prefer. Wine is included; for anything else there is the cellar on board, on request.", "at a fixed price"),
+            ("Lunch at a restaurant, on request", (ASHORE_L["en"].get(slug) or US.ASHORE["en"].get(slug) or "A table ashore on the route.") +
+             " Choose your own restaurant, or let us suggest one and book the table for you.", "bill and landing tax extra")]
+
+
+def _patch(cur, new):
+    """new: una lista (sostituisce) oppure {posizione: testo o None per togliere}."""
+    if isinstance(new, list):
+        return new
+    assert all(i < len(cur) for i in new)
+    return [y for y in (new.get(i, x) for i, x in enumerate(cur)) if y is not None]
+
+
+def apply():
+    US.lunch = lunch
+    for lg in ("it", "en"):
+        req = "su richiesta" if lg == "it" else "on request"
+        for s, d in US.U.items():
+            x, e = d[lg], X.get(s, {}).get(lg, {})
+            if s != "transfer":
+                x["price"] = req
+            if d["kind"] == "full":
+                x["time"] = FULL_TIME[lg]
+            if d["kind"] in ("full", "half", "evening"):
+                x["no"] = e.get("no_all") or NO[lg] + e.get("no", "")
+            for k in ("time", "lede", "extra", "stops", "stops_h"):
+                if k in e:
+                    x[k] = e[k]
+            for k in ("route", "body", "know"):
+                if k in e:
+                    x[k] = _patch(x[k], e[k])
+            if s != "transfer":
+                x["know"] = list(x["know"]) + [FLEX[lg]]
+        US.LB[lg]["priceN"] = "per la barca intera, IVA inclusa" if lg == "it" else "for the whole boat, VAT included"
+        B.C[lg].update(C[lg])
+        B.T[lg]["s3lead"] = LUNCH_P[lg]
+        PG.FAQ[lg]["q"] = [(q, FAQ[lg].get(i, a)) for i, (q, a) in enumerate(PG.FAQ[lg]["q"])]
+        PG.PARTNER[lg]["desk"][0] = (("La carta da stampare", "Tutte le uscite con orari e cosa è incluso, su un solo foglio per il banco del concierge. [PDF, EN · IT, da preparare]") if lg == "it" else
+                                     ("The menu, to print", "Every trip with times and what’s included, on one sheet for the concierge desk. [PDF, EN · IT, to be prepared]"))
+
+
+apply()

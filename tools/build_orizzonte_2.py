@@ -2,7 +2,7 @@
 """Anteprima «Orizzonte 2» (29/12/2026, Michela: «elevare» Orizzonte sul modello di hotelcasapavesi.it).
 
 Genera site/anteprima/orizzonte-2/, in italiano e in inglese. Orizzonte resta com'è.
-Testi, prezzi e foto arrivano dagli stessi file di Orizzonte (build_orizzonte.py, orizzonte_uscite.py,
+Testi e foto arrivano dagli stessi file di Orizzonte (build_orizzonte.py, orizzonte_uscite.py,
 orizzonte_pagine.py): una correzione fatta lì vale anche qui, basta rilanciare questo script.
 Qui ci sono solo l'impaginazione e le poche frasi nuove (N). Stili in site/css/orizzonte-2.css,
 movimento in site/js/orizzonte-2.js.
@@ -15,6 +15,7 @@ import re
 import build_orizzonte as B
 import orizzonte_pagine as PG
 import orizzonte_uscite as US
+import orizzonte2_testi as TX  # regole di Michela del 29/12: prezzi, sbarco, orari, compreso
 
 # Il sole sta in un file solo (lo spazio del sito Wix è limitato a 20 MB)
 SOLE_REF = '<svg class="sole" aria-hidden="true" focusable="false" viewBox="0 0 334 334"><use href="/img/sole.svg#s"/></svg>'
@@ -22,7 +23,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "9"
+V = "10"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -110,14 +111,14 @@ N = {
         boat_h="Fratelli Aprea, Sorrento 36",
         days_h="Un’isola, un golfo, una giornata alla volta",
         days_p="Scegli una giornata della carta e la data. Ci sono anche le mezze giornate, le uscite di sera e i transfer. Se hai in mente un percorso tuo, lo costruiamo insieme.",
-        days_all="Tutte le giornate e i prezzi", fullday="Giornata intera", see="Vedi come funziona", see_tr="Chiedi un transfer", req_this="Richiedi",
+        days_all="Tutte le giornate", fullday="Giornata intera", see="Vedi come funziona", see_tr="Chiedi un transfer", req_this="Richiedi",
         lunch_h="A pranzo, scegli tu",
         occ_h="Un compleanno, una proposta, una sorpresa",
         inc_h="Compreso in ogni uscita", inc_p="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo.",
         c1=("Il tuo soggiorno in mare", "Resti qualche giorno? Ogni mattina la stessa barca e le stesse persone, ogni giorno un mare diverso.", "esperienza-your-stay-at-sea.html"),
         c2=("Transfer", "Tra Forio, o il pontile del tuo hotel, e i porti del Golfo. Nei due sensi, giorno e notte, con i bagagli a bordo.", "esperienza-transfer.html"),
         carta_h="La carta del mare", from_="Dal mare", route="Il percorso", hours="Orari",
-        choose="Il pranzo", know="Da sapere", incl="Compreso nel prezzo", others="Le altre giornate",
+        choose="Il pranzo", know="Da sapere", incl="Compreso", others="Le altre giornate",
         howto="Come funziona la richiesta", on_deck="In coperta", below="Sottocoperta", numbers="La scheda"),
     "en": dict(
         lang_name="Italiano", close="Close", nav=[("Days at sea", "experiences.html"), ("The boat", "fleet.html"), ("About", "about.html"), ("Questions", "faq.html")],
@@ -127,14 +128,14 @@ N = {
         boat_h="Fratelli Aprea, Sorrento 36",
         days_h="One island, one gulf, one day at a time",
         days_p="Choose a day from the menu and a date. There are half days, evenings out and transfers too. If you have a route of your own in mind, we’ll put it together with you.",
-        days_all="All the days and prices", fullday="Full day", see="How it works", see_tr="Ask for a transfer", req_this="Request",
+        days_all="All the days", fullday="Full day", see="How it works", see_tr="Ask for a transfer", req_this="Request",
         lunch_h="Lunch, your way",
         occ_h="A birthday, a proposal, a surprise",
         inc_h="Included on every outing", inc_p="Boarding at Marina di Forio or at your hotel’s jetty, on Ischia and across the Gulf.",
         c1=("Your stay at sea", "Staying a few days? The same boat and the same people every morning, a different sea every day.", "experience-your-stay-at-sea.html"),
         c2=("Transfers", "Between Forio, or your hotel’s jetty, and the harbours of the Gulf. Both ways, day and night, with your luggage on board.", "experience-transfer.html"),
         carta_h="The sea menu", from_="From the sea", route="The route", hours="Hours",
-        choose="Lunch", know="Good to know", incl="Included in the price", others="More days at sea",
+        choose="Lunch", know="Good to know", incl="Included", others="More days at sea",
         howto="How your request works", on_deck="On deck", below="Below deck", numbers="The details"),
 }
 
@@ -254,22 +255,18 @@ def strip(items, lang, label, cls="", ratio=1.25):
         '<figure>%s</figure>' % pic(m, ratio, alt=cap(m, lang), sizes="(max-width:900px) 78vw, 40vw", top=1400) for m in items))
 
 
-def tile(t, slug, price=False):
+def tile(t, slug):
     d, L = US.U[slug], US.LB[t["lang"]]
     x = d[t["lang"]]
     line = LINES[t["lang"]].get(slug, x["tag"])
-    return ('<li><a href="%s%s.html">%s<h3>%s</h3><p>%s</p><p class="tl-m"><span>%s</span>%s</p></a></li>'
+    return ('<li><a href="%s%s.html">%s<h3>%s</h3><p>%s</p><p class="tl-m"><span>%s</span></p></a></li>'
             % (pre(t), slug, segno(SEGNI[slug]), x["name"], line,
-               short_time(t, slug), "<span>%s</span>" % x["price"] if price else ""))
+               short_time(t, slug)))
 
 
 def short_time(t, slug):
-    x = US.U[slug][t["lang"]]
-    if US.U[slug]["kind"] == "half":
-        return "09:30–13:00 o 13:30–17:00" if t["lang"] == "it" else "09:30–13:00 or 13:30–17:00"
-    if slug == "the-sunset":
-        return "18:00–21:30"
-    return x["time"][0].upper() + x["time"][1:]
+    sh, x = TX.SHORT[t["lang"]], US.U[slug][t["lang"]]
+    return sh.get(slug) or sh.get(US.U[slug]["kind"]) or x["time"][0].upper() + x["time"][1:]
 
 
 LINES = {}
@@ -278,12 +275,13 @@ for _k, _c in B.C.items():
     for _rows, _sl in ((_c["rows_full"], B.SLUGS_FULL), (_c["rows_half"], B.SLUGS_HALF), (_c["rows_multi"], ["your-stay-at-sea"]), (_c["rows_special"], ["americas-cup"])):
         for _r, _s in zip(_rows, _sl):
             LINES[_k][_s] = _r[1][0].upper() + _r[1][1:]
+    LINES[_k].update(TX.LINE[_k])
     LINES[_k]["your-own-day"] = _c["own_p"][0].upper() + _c["own_p"][1:]
     LINES[_k]["transfer"] = _c["tr_p"][0].upper() + _c["tr_p"][1:]
 
 
-def tiles(t, slugs, price=False, cls=""):
-    return '<ul class="tl %s">%s</ul>\n' % (cls, "".join(tile(t, s, price) for s in slugs))
+def tiles(t, slugs, cls=""):
+    return '<ul class="tl %s">%s</ul>\n' % (cls, "".join(tile(t, s) for s in slugs))
 
 
 def included(t):
@@ -328,7 +326,7 @@ def carta(t):
     lg = t["lang"]
     c, n = B.C[lg], N[lg]
     def grp(i, h, slugs, note=""):
-        return '<section class="gr wr" id="%s"><h2>%s</h2>%s%s</section>\n' % (i, plain(h), tiles(t, slugs, True), note)
+        return '<section class="gr wr" id="%s"><h2>%s</h2>%s%s</section>\n' % (i, plain(h), tiles(t, slugs), note)
     steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % s for s in c["rq_steps"])
     pair = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (o[0], o[2]) for o in US.lunch("ischia-round-the-island", lg))
     return head(t, c["title"], c["desc"], c["other"], "p-%s over" % c["file"].split(".")[0]) + cover("0d5838a374234dc6a0ec09842c5f9e18", n["carta_h"], cap("0d5838a374234dc6a0ec09842c5f9e18", lg)) + \
@@ -359,17 +357,19 @@ def uscita(t, slug):
     out += lead(x["lede"], x["body"], rq(slug, btn, "btn"), tag="p")
     gal = [m for m in US.GAL.get(slug, []) if m != HERO[slug]]
     tall = TALL.get(slug) or next((m for m in gal if SIZE[m][1] > SIZE[m][0]), US.SNACK)
-    if x["route"]:
-        out += (f'<section class="rt"><div class="rt-t"><h2>{x["route_k"]}</h2><ol>{"".join("<li>%s</li>" % r for r in x["route"])}</ol></div>'
+    if x["route"] or x.get("stops"):
+        txt = ("<h2>%s</h2><ol>%s</ol>" % (x["route_k"], "".join("<li>%s</li>" % r for r in x["route"])) if x["route"]
+               else "<h2>%s</h2>%s" % (x["stops_h"], "".join("<p>%s</p>" % r for r in x["stops"])))
+        out += (f'<section class="rt"><div class="rt-t">{txt}</div>'
                 f'<div class="rt-p"><figure>{pic(tall, .8, alt=cap(tall, lg), sizes="(max-width:900px) 100vw, 50vw")}</figure></div></section>\n')
     if slug in STRIP:
         out += strip(STRIP[slug], lg, x["name"], "st-day", .8)
     ln = US.lunch(slug, lg)
     if ln:
         out += lunch("<h2>%s</h2><div class='ln2-d'>%s</div>" % (n["lunch_h"], "".join("<div><h3>%s</h3><p>%s</p><p class='sm'>%s</p></div>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)))
-    know = list(x["know"]) + ([lb["land"]] if kind not in ("own", "transfer") else []) + [lb["ask"]]
+    know = list(x["know"]) + ([TX.LAND[lg].get(slug) or TX.LAND[lg]["std" if ordinary else "gen"]] if kind not in ("own", "transfer") else []) + [lb["ask"]]
     if ordinary:
-        al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
+        al = [a for a in c["al"][:-1] if ln or a != TX.WINE[lg]] + x.get("extra", []) + c["al"][-1:]
         out += ('<section class="nf wr"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul><h2>%s</h2><p>%s.</p></div></section>\n'
                 % (n["incl"], "".join("<li>%s</li>" % a for a in al), n["know"], "".join("<li>%s</li>" % k for k in know), lb["no"], x["no"][0].upper() + x["no"][1:]))
     else:
