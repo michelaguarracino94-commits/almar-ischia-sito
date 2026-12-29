@@ -151,6 +151,21 @@ LUNCH_P = {"it": "A bordo, alla boa, con il pescato del giorno, o con un menù d
 ASHORE_L = {"it": {"ischia-and-procida": "Un tavolo a Ischia o a Procida.", "capri": "Un tavolo a Capri."}, "en": {"ischia-and-procida": "A table on Ischia or Procida.", "capri": "A table on Capri."}}
 
 
+# La storia di Almar: fatti e chiusura di Michela (29/12), forma nostra. Solo il nome Valerio, senza cognome né ruolo; non aggiungere anni o dettagli.
+ABOUT = {
+    "it": dict(desc="La storia di Almar: Valerio, nato e cresciuto a Forio, gli anni sugli yacht privati nel Mediterraneo e il ritorno a casa, per far conoscere il suo Golfo.",
+               intro="Almar è il sogno di Valerio, nato e cresciuto a Forio: far conoscere il suo Golfo a chi arriva da fuori.",
+               story=["Per anni ha navigato su yacht privati, in giro per il Mediterraneo. Poi ha sentito il bisogno di tornare a casa, per raccontarla con gli occhi di chi la ama da sempre.",
+                      "A bordo ti accogliamo con un sorriso e un bicchiere di vino, senza formalità. Si arriva da ospiti e si va via da amici."],
+               p="Il tramonto si vede da questo lato dell’isola."),
+    "en": dict(desc="The story of Almar: Valerio, born and raised in Forio, years on private yachts around the Mediterranean, and the return home to share his Gulf.",
+               intro="Almar is the dream of Valerio, born and raised in Forio: to share his Gulf with those who come from elsewhere.",
+               story=["For years he sailed on private yachts around the Mediterranean. Then he felt the need to come home, and to tell its story through the eyes of someone who has always loved it.",
+                      "On board we welcome you with a smile and a glass of wine, without ceremony. You arrive as a guest and leave as a friend."],
+               p="The sunset is seen from this side of the island."),
+}
+
+
 def lunch(slug, lang):
     if slug not in US.FULL:
         return None
@@ -202,6 +217,7 @@ def apply():
         B.C[lg].update(C[lg])
         B.T[lg]["s3lead"] = LUNCH_P[lg]
         PG.FAQ[lg]["q"] = [(q, FAQ[lg].get(i, a)) for i, (q, a) in enumerate(PG.FAQ[lg]["q"])]
+        PG.ABOUT[lg].update(ABOUT[lg])
         PG.PARTNER[lg]["desk"][0] = (("La carta da stampare", "Tutte le uscite con orari e cosa è incluso, su un solo foglio per il banco del concierge. [PDF, EN · IT, da preparare]") if lg == "it" else
                                      ("The menu, to print", "Every trip with times and what’s included, on one sheet for the concierge desk. [PDF, EN · IT, to be prepared]"))
 
