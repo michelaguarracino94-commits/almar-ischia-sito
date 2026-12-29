@@ -16,6 +16,11 @@ import build_orizzonte as B
 import orizzonte_pagine as PG
 import orizzonte_uscite as US
 
+# Il sole sta in un file solo (lo spazio del sito Wix è limitato a 20 MB)
+SOLE_REF = '<svg class="sole" aria-hidden="true" focusable="false" viewBox="0 0 334 334"><use href="/img/sole.svg#s"/></svg>'
+open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "w").write(
+    re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
+
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
 V = "1"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
@@ -381,7 +386,7 @@ def main():
                  PG.ABOUT[lg]["file"]: chi_siamo(t), PG.PARTNER[lg]["file"]: partner(t)}
         pages.update({pre(t) + s + ".html": uscita(t, s) for s in US.ORDER})
         for f, h in pages.items():
-            open(os.path.join(OUT, f), "w").write(h)
+            open(os.path.join(OUT, f), "w").write(h.replace(B.SOLE, SOLE_REF))
         print(lg, len(pages))
 
 
