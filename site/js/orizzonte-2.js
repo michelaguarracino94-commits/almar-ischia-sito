@@ -7,7 +7,7 @@ const root = document.documentElement, body = document.body;
 
 // Testata: trasparente sopra la foto d'apertura, piena appena si scorre
 const hd = $(".hd"), top = $(".hero, .cv");
-if (top) new IntersectionObserver(([e]) => hd.classList.toggle("on", !e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" }).observe($(".hero-logo, .cv-t"));
+if (top) new IntersectionObserver(([e]) => hd.classList.toggle("on", !e.isIntersecting), { rootMargin: "-92px 0px 0px 0px" }).observe($(".hero-logo, .cv-t"));
 
 // Menu sul telefono
 const bg = $(".burger"), nav = $("#nav");

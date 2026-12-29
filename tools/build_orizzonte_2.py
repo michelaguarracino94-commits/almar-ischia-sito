@@ -22,7 +22,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "4"
+V = "5"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -132,7 +132,7 @@ def head(t, title, desc, other, cls, preload=""):
 <body class="{cls}" data-lang="{t['lang']}">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="hd">
-<a class="hd-logo" href="{t['file']}" aria-label="{t['home']}">{B.SOLE}<span>Almar</span></a>
+<a class="hd-logo" href="{t['file']}" aria-label="{t['home']}">{B.SOLE}<span>Almar</span><small>Ischia</small></a>
 <nav class="hd-nav" id="nav" aria-label="Menu">{nav}<a class="only-m" href="{n['partner'][1]}">{n['partner'][0]}</a></nav>
 <a class="hd-lang" href="{other}" lang="{t['other_lang']}" hreflang="{t['other_lang']}" aria-label="{n['lang_name']}">{t['other_label']}</a>
 {rq("", t['req'], "hd-rq")}
@@ -259,7 +259,7 @@ def home(t):
     pre_ = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % B.POSTER
     return head(t, t["title"], t["desc"], t["other"], "p-home over", pre_) + f"""<section class="hero">
 <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="{B.POSTER}" aria-label="{t['video_label']}"><source media="(max-width:899px) and (orientation:portrait)" src="{B.VIDEO_TEL}" type="video/mp4"><source src="{B.VIDEO_PC}" type="video/mp4"></video>
-<div class="hero-logo" aria-hidden="true">{B.SOLE}<span>Almar</span></div>
+<div class="hero-logo" aria-hidden="true">{B.SOLE}<span>Almar</span><small>Ischia</small></div>
 <div class="hero-b"><h1 aria-label="{t['rot'][0]} {t['script']}"><span class="rot" aria-hidden="true">{rot}</span></h1>{rq("", t['req_day'], "lnk")}</div>
 </section>
 <section class="in2 wr"><h2>{n['intro_h']}</h2><div><p>{n['intro_p']}</p><a class="lnk" href="{n['nav'][2][1]}">{n['nav'][2][0]}</a></div></section>
