@@ -22,7 +22,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "1"
+V = "2"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -192,6 +192,12 @@ def split(mid, alt, body, col, flip=False, ratio=1.1):
 """
 
 
+def lunch(body):
+    """Il pranzo (Michela, 29/12): sezione essenziale, il suo disegno al posto della foto."""
+    return ('<section class="ln2 wr"><img src="/img/pranzo.svg" alt="" width="541" height="494" loading="lazy">'
+            '<div>%s</div></section>\n' % body)
+
+
 def strip(items, lang, label, cls="", ratio=1.25):
     return '<div class="st %s" tabindex="0" role="region" aria-label="%s">%s</div>\n' % (cls, label, "".join(
         '<figure>%s</figure>' % pic(m, ratio, alt=cap(m, lang), sizes="(max-width:900px) 78vw, 40vw", top=1400) for m in items))
@@ -267,7 +273,7 @@ def home(t):
 {lead(n['isl_h'], t['s2p'], '<a class="lnk" href="%s">%s</a>' % (t['s2_href'], n['isl_link']))}<figure class="wide" data-rv>{pic("dcb00431503c4634ae7dbf2881be57d1", 1.75, alt=cap("dcb00431503c4634ae7dbf2881be57d1", lg))}</figure>
 {split("829aeea2bcc84096a19769e3077a2976", t['boat_alt'][4], '<h2>%s</h2><p>%s</p><a class="lnk" href="%s">%s</a>' % (n['boat_h'], t['s4p'], n['nav'][1][1], t['s4link']), "teak")}{strip(["619adfc6cd55423baeca7241f4f59b0a", "dcc8c13757f0451181bdab0a6b66ce40", "1e09839c21c24aacb6ff6c811724af08", "0d5838a374234dc6a0ec09842c5f9e18"], lg, n['boat_strip'], "st-boat")}{lead(n['days_h'], n['days_p'], '<a class="lnk" href="%s">%s</a>' % (t['days_href'], n['days_all']))}<section class="rm"><div class="rm-t">{arts}</div><div class="rm-s"><div class="rm-st">{side}</div></div></section>
 <section class="mo"><h2 class="wr">{n['more_h']}</h2>{tiles(t, HOME_MORE, cls="tl-row")}</section>
-{split(US.PASTA, t['s3alt'], '<h2>%s</h2><p>%s</p><p>%s</p><dl>%s</dl>' % (n['lunch_h'], t['s3lead'], re.sub(r'<strong>.*?</strong> ', '', t['s3best']), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (o[0], o[2]) for o in ln)), "sea", ratio=.95)}{included(t)}<section class="ov"><figure data-rv>{pic(US.G['far_tram'], 1.6, alt=cap(US.G['far_tram'], lg))}</figure><div class="ov-t"><h2>{n['occ_h']}</h2>{"".join('<p>%s</p>' % x for x in t['occ_p'])}<a class="lnk" href="{t['occ_href']}">{t['occ_btn']}</a></div></section>
+{lunch('<h2>%s</h2><p>%s</p><dl>%s</dl>' % (n['lunch_h'], t['s3lead'], "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (o[0], o[2]) for o in ln)))}{included(t)}<section class="ov"><figure data-rv>{pic(US.G['far_tram'], 1.6, alt=cap(US.G['far_tram'], lg))}</figure><div class="ov-t"><h2>{n['occ_h']}</h2>{"".join('<p>%s</p>' % x for x in t['occ_p'])}<a class="lnk" href="{t['occ_href']}">{t['occ_btn']}</a></div></section>
 <section class="qa wr"><div><h2>{n['faq_h']}</h2><a class="lnk" href="{t['faq_href']}">{n['faq_all']}</a></div>{faqs([faq[i] for i in n['faq_ids']])}</section>
 <section class="cds wr">{cards}</section>
 <section class="ig"><div class="wr"><h2>{plain(t['ig_h'])}</h2><a class="lnk" href="{IG}" target="_blank" rel="noopener">@almar.ischia</a></div><div class="ig-r">{ig}</div></section>
@@ -283,7 +289,7 @@ def carta(t):
     pair = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (o[0], o[2]) for o in US.lunch("ischia-round-the-island", lg))
     return head(t, c["title"], c["desc"], c["other"], "p-%s over" % c["file"].split(".")[0]) + cover("0d5838a374234dc6a0ec09842c5f9e18", n["carta_h"], cap("0d5838a374234dc6a0ec09842c5f9e18", lg)) + \
         lead(plain(c["intro"]), c["prices"], tag="p") + grp("full", c["full"], B.SLUGS_FULL) + grp("half", c["half"], B.SLUGS_HALF) + \
-        split(US.PASTA, t["s3alt"], "<h2>%s</h2><p>%s</p><dl>%s</dl>" % (n["lunch_h"], t["s3lead"], pair), "sea", ratio=.95) + \
+        lunch("<h2>%s</h2><p>%s</p><dl>%s</dl>" % (n["lunch_h"], t["s3lead"], pair)) + \
         grp("multi", "%s, %s" % (c["multi"], c["special"][0].lower() + c["special"][1:]), ["your-stay-at-sea", "americas-cup"]).replace('class="tl "', 'class="tl tl-2"') + \
         f"""<section class="two" id="extra"><div class="b-ink"><h2>{c['tr_h']}</h2><p class="two-l">{c['tr_route']}</p><p>{c['tr_p'][0].upper() + c['tr_p'][1:]}</p><a class="lnk" href="{c['tr_href']}">{c['tr_link']}</a></div>
 <div class="b-teak"><h2>{c['own_h']}</h2><p class="two-l">{c['own_route']}</p><p>{c['own_p'][0].upper() + c['own_p'][1:]}</p><a class="lnk" href="{c['own_href']}">{c['own_link']}</a></div></section>
@@ -320,7 +326,7 @@ def uscita(t, slug):
         out += strip(rest, lg, x["name"], "st-day", .8)
     ln = US.lunch(slug, lg)
     if ln:
-        out += split(US.PASTA, t["s3alt"], "<h2>%s</h2>%s" % (n["lunch_h"], "".join("<h3>%s</h3><p>%s</p><p class='sm'>%s</p>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)), "sea", ratio=.95)
+        out += lunch("<h2>%s</h2><div class='ln2-d'>%s</div>" % (n["lunch_h"], "".join("<div><h3>%s</h3><p>%s</p><p class='sm'>%s</p></div>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)))
     know = list(x["know"]) + ([lb["land"]] if kind not in ("own", "transfer") else []) + [lb["ask"]]
     if ordinary:
         al = c["al"][:-1] + x.get("extra", []) + c["al"][-1:]
