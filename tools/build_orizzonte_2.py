@@ -56,7 +56,7 @@ US.PH.update({
 FOCUS = {
     "8f142d1dfbd04bbc803ab701802b10ee": (.5, .2), "f681c624f8304818afc80af6a4d31949": (.5, .6),
     "773b9d27570d455d9427e138182e0282": (.5, .75), "850812dd077e42309af45a6321c138a7": (.5, .8),
-    "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.5, .9), US.G["far_mare"]: (.5, .75),
+    "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.1, .5), US.G["far_mare"]: (.5, .75),
     "9973be9d5ede41e38066efc19fb54cb0": (.5, .4), US.G["castello"]: (.5, .25), US.G["sa_porto"]: (.5, .6),
 }
 # Foto larghe in apertura delle giornate (serve una foto orizzontale e grande)
