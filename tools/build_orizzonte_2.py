@@ -24,7 +24,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "12"
+V = "13"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -336,10 +336,13 @@ def carta(t):
         return '<section class="gr wr" id="%s"><h2>%s</h2>%s%s</section>\n' % (i, plain(h), tiles(t, slugs), note)
     steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % s for s in c["rq_steps"])
     pair = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (o[0], o[2]) for o in US.lunch("ischia-round-the-island", lg))
+    # più giorni in evidenza (Michela, 30/12): tre mari diversi, uno accanto all'altro
+    giorni = "".join('<figure data-rv>%s<figcaption>%s</figcaption></figure>' % (pic(m, .7, alt=cap(m, lg), sizes="(max-width:900px) 34vw, 24vw", top=900), w)
+                     for m, w in ((US.G["castello"], "Ischia"), (US.G["corricella"], "Procida"), (US.G["far_mare"], "Capri")))
     return head(t, c["title"], c["desc"], c["other"], "p-%s over" % c["file"].split(".")[0]) + cover("0d5838a374234dc6a0ec09842c5f9e18", n["carta_h"], cap("0d5838a374234dc6a0ec09842c5f9e18", lg)) + \
         lead(plain(c["intro"]), c["prices"], tag="p") + grp("full", c["full"], B.SLUGS_FULL) + grp("half", c["half"], B.SLUGS_HALF) + \
         lunch("<h2>%s</h2><p>%s</p><dl>%s</dl>" % (n["lunch_h"], t["s3lead"], pair)) + \
-        f"""<section class="in2 wr" id="multi"><h2>{n['c1'][0]}</h2><div><p>{n['c1'][1]}</p><a class="lnk" href="{n['c1'][2]}">{n['see']}</a></div></section>
+        f"""<section class="mg" id="multi"><div class="mg-t"><h2>{n['c1'][0]}</h2><p>{n['c1'][1]}</p><a class="btn" href="{n['c1'][2]}">{n['see']}</a></div>{giorni}</section>
 """ + \
         f"""<section class="two" id="extra"><div class="b-ink"><h2>{c['tr_h']}</h2><p class="two-l">{c['tr_route']}</p><p>{c['tr_p'][0].upper() + c['tr_p'][1:]}</p><a class="lnk" href="{c['tr_href']}">{c['tr_link']}</a></div>
 <div class="b-teak"><h2>{c['own_h']}</h2><p class="two-l">{c['own_route']}</p><p>{c['own_p'][0].upper() + c['own_p'][1:]}</p><a class="lnk" href="{c['own_href']}">{c['own_link']}</a></div></section>
