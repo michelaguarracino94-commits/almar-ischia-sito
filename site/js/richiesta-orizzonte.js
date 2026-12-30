@@ -7,7 +7,8 @@
 // Copy for the Orizzonte preview only (19 December 2026, Michela approved the review of the request path): «Richiedi» wording,
 // room for special requests in the message, lunch no longer compulsory, «Your stay at sea» in the menu (sent to Wix as a
 // free request, its name at the top of the message, so the Wix form keeps the same fields). acqua and navy keep richiesta-anteprima.js.
-// 30 December 2026 (Michela): for «Your stay at sea» the guest gives the first day and how many nights; the nights travel at the top of the message.
+// 30 December 2026 (Michela): for «Your stay at sea» the guest gives the first day, how many days, where they are staying and the outings they would like;
+// all of it travels at the top of the message (Wix takes 1000 characters in all, so the free text is shorter here). No boarding point: it is agreed from where they stay.
 import { wixRequest } from "/js/wix/client.js";
 import { WA, waHref } from "/js/contatti.js?v=1";   // the WhatsApp number lives only in contatti.js
 
@@ -37,8 +38,10 @@ const T = {
     title: "Richiedi la tua giornata", exp: "La giornata", full: "Giornate intere", other: "Mezze giornate e sera",
     free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Pranzo a bordo", without: "Pranzo a terra, su richiesta (tassa di sbarco a parte)", dep: "Partenza", depHint: "La giornata dura 7 ore. Salvo disponibilità, puoi chiedere altri orari o ore extra nel messaggio.", badPhone: "Controlla il numero: solo cifre, con il prefisso giusto",
     name: "Nome", email: "Email", phone: "Telefono (facoltativo)", msg: "Messaggio", msgHint: "Facoltativo. Un’occasione da festeggiare, un’allergia, un bambino a bordo, una giornata diversa: scrivici tutto qui.",
-    msgStay: "Facoltativo. Cosa ti piacerebbe fare in quei giorni, chi viene con te, se c’è un’allergia o un’occasione da festeggiare.",
-    from: "Data di inizio", nights: "Quante notti", lessN: "Una notte in meno", moreN: "Una notte in più", msgNights: "Notti", until: "fino al",
+    msgStay: "Facoltativo. Chi viene con te, un’allergia, un’occasione da festeggiare, un desiderio per quei giorni.",
+    from: "Data di inizio", days: "Quanti giorni", lessN: "Un giorno in meno", moreN: "Un giorno in più", msgDays: "Giorni", until: "fino al",
+    stay: "Dove soggiorni", stayHint: "Il nome dell’hotel o della villa, oppure la zona. Se non lo sai ancora, scrivi «da decidere».", msgStayAt: "Soggiorno",
+    wish: "Quali uscite ti piacerebbe fare", wishHint: "Scegline quante vuoi. Se preferisci un consiglio, lascia in bianco: il programma lo facciamo insieme.", msgWish: "Uscite",
     board: "Imbarco", boardForio: "Marina di Forio", boardHotel: "Il pontile del mio hotel", boardOther: "Un altro porto del Golfo", boardWhere: "Quale hotel o porto?",
     less: "Una persona in meno", more: "Una persona in più", prefix: "Prefisso", prefixOther: "Altro: scrivi il prefisso con il + nel numero",
     flex: "Le mie date sono flessibili", reply: "Ti rispondiamo [entro … ore].",
@@ -55,8 +58,10 @@ const T = {
     title: "Request your day", exp: "Your day", full: "Full days", other: "Half days and evenings",
     free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "Lunch on board", without: "Lunch ashore, on request (landing tax extra)", dep: "Departure", depHint: "The day lasts 7 hours. Subject to availability, you can ask for other times or extra hours in the message.", badPhone: "Please check the number: digits only, with the right prefix",
     name: "Name", email: "Email", phone: "Phone (optional)", msg: "Message", msgHint: "Optional. Something to celebrate, an allergy, a little one on board, a different day: tell us everything here.",
-    msgStay: "Optional. What you’d like to do on those days, who’s coming with you, an allergy or something to celebrate.",
-    from: "Start date", nights: "How many nights", lessN: "One night less", moreN: "One night more", msgNights: "Nights", until: "until",
+    msgStay: "Optional. Who’s coming with you, an allergy, something to celebrate, a wish for those days.",
+    from: "Start date", days: "How many days", lessN: "One day less", moreN: "One day more", msgDays: "Days", until: "until",
+    stay: "Where you’re staying", stayHint: "The name of your hotel or villa, or the area. If you don’t know yet, write “to be decided”.", msgStayAt: "Staying at",
+    wish: "Which outings would you like", wishHint: "Choose as many as you like. If you’d rather have our advice, leave it blank: we’ll plan it together.", msgWish: "Outings",
     board: "Boarding", boardForio: "Marina di Forio", boardHotel: "My hotel’s jetty", boardOther: "Another harbour in the Gulf", boardWhere: "Which hotel or harbour?",
     less: "One person less", more: "One person more", prefix: "Prefix", prefixOther: "Other: type the prefix with the + in the number",
     flex: "My dates are flexible", reply: "We reply [within … hours].",
@@ -79,7 +84,7 @@ const CSS = ".rq form>[hidden]{display:none!important}.rq .rq-step{display:flex;
   ".rq-tel{display:flex;gap:8px}.rq-tel select{flex:0 0 auto;width:auto}.rq-tel input{flex:1;min-width:0}" +
   ".rq .rq-chk{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:40px;font-size:15px!important;letter-spacing:0!important}" +
   ".rq .rq-chk input{flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:currentColor}" +
-  ".rq .rq-reply{grid-column:1/-1;font-size:13px;margin:-4px 0 0;opacity:.85}.rq-tr{grid-column:1/-1}.rq-tr[hidden],.rq-where[hidden],.rq-dep[hidden]{display:none}.rq-tr h3{margin:0 0 6px;font-size:18px}.rq-tr p{margin:0}";
+  ".rq .rq-reply{grid-column:1/-1;font-size:13px;margin:-4px 0 0;opacity:.85}.rq-tr{grid-column:1/-1}.rq-tr[hidden],.rq-where[hidden],.rq-dep[hidden]{display:none}.rq .rq-ws{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}@media(max-width:560px){.rq .rq-ws{grid-template-columns:1fr}}.rq .rq-ws .rq-chk{min-height:44px;text-transform:none}.rq-tr h3{margin:0 0 6px;font-size:18px}.rq-tr p{margin:0}";
 function addCss() {
   if (document.getElementById("rq-css")) return;
   const st = document.createElement("style"); st.id = "rq-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -105,15 +110,19 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
       '<optgroup label="' + esc(L.free) + '">' + OUTINGS.slice(10).map(opt).join("") + "</optgroup></select></div>" +
     '<div class="rq-tr" hidden><h3>' + esc(L.trH) + "</h3><p>" + esc(L.trP) + "</p></div>" +
     '<div class="rq-f"><label for="' + id + 'd">' + esc(L.date) + '</label><input id="' + id + 'd" name="data" type="date" min="' + today + '" required></div>' +
-    '<div class="rq-f rq-nights" hidden><label for="' + id + 'g">' + esc(L.nights) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.lessN) + '">−</button>' +
-      '<input id="' + id + 'g" name="notti" type="number" min="1" max="30" step="1" inputmode="numeric" required disabled>' +
+    '<div class="rq-f rq-days" hidden><label for="' + id + 'g">' + esc(L.days) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.lessN) + '">−</button>' +
+      '<input id="' + id + 'g" name="giorni" type="number" min="1" max="30" step="1" inputmode="numeric" required disabled>' +
       '<button type="button" data-step="1" aria-label="' + esc(L.moreN) + '">+</button></div></div>' +
+    '<div class="rq-f rq-wide rq-stay" hidden><label for="' + id + 's">' + esc(L.stay) + '</label><input id="' + id + 's" name="alloggio" maxlength="80" required disabled aria-describedby="' + id + 'sh"><p class="rq-h" id="' + id + 'sh">' + esc(L.stayHint) + "</p></div>" +
+    '<fieldset class="rq-f rq-wide rq-wish" hidden aria-describedby="' + id + 'uh"><legend>' + esc(L.wish) + '</legend><div class="rq-ws">' +
+      OUTINGS.slice(0, 10).map((o) => '<label class="rq-chk"><input type="checkbox" name="uscite" value="' + o[0] + '" disabled> ' + esc(nameOf(o)) + "</label>").join("") +
+      '</div><p class="rq-h" id="' + id + 'uh">' + esc(L.wishHint) + "</p></fieldset>" +
     '<div class="rq-f"><label for="' + id + 'p">' + esc(L.people) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.less) + '">−</button>' +
       '<input id="' + id + 'p" name="persone" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required>' +
       '<button type="button" data-step="1" aria-label="' + esc(L.more) + '">+</button></div></div>' +
     '<div class="rq-f rq-wide rq-dep" hidden><label for="' + id + 'o">' + esc(L.dep) + '</label><select id="' + id + 'o" name="partenza" aria-describedby="' + id + 'oh">' +
       ["09:00", "09:30", "10:00", "10:30"].map((h) => "<option>" + h + "</option>").join("") + '</select><p class="rq-h" id="' + id + 'oh">' + esc(L.depHint) + "</p></div>" +
-    '<div class="rq-f rq-wide"><label for="' + id + 'b">' + esc(L.board) + '</label><select id="' + id + 'b" name="imbarco">' +
+    '<div class="rq-f rq-wide rq-board"><label for="' + id + 'b">' + esc(L.board) + '</label><select id="' + id + 'b" name="imbarco">' +
       '<option value="forio">' + esc(L.boardForio) + '</option><option value="hotel">' + esc(L.boardHotel) + '</option><option value="altro">' + esc(L.boardOther) + "</option></select></div>" +
     '<div class="rq-f rq-wide rq-where" hidden><label for="' + id + 'w">' + esc(L.boardWhere) + '</label><input id="' + id + 'w" name="dove" maxlength="120" disabled required></div>' +
     '<fieldset class="rq-f rq-wide rq-lunch" hidden><legend>' + esc(L.lunch) + "</legend>" +
@@ -149,21 +158,23 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   sel.addEventListener("change", syncLunch);
   syncLunch();
   const hint = form.querySelector("#" + id + "h");
-  // Il tuo soggiorno in mare: data di inizio e numero di notti
-  const nightBox = form.querySelector(".rq-nights");
+  // Il tuo soggiorno in mare: data di inizio, giorni, dove soggiornano, uscite preferite
+  const stayBoxes = form.querySelectorAll(".rq-days,.rq-stay,.rq-wish");
   const syncStay = () => {
     const on = sel.value === "your-stay-at-sea";
     hint.textContent = on ? L.msgStay : L.msgHint;
     form.querySelector('label[for="' + id + 'd"]').textContent = on ? L.from : L.date;
-    nightBox.hidden = !on; form.elements.notti.disabled = !on;
+    stayBoxes.forEach((b) => { b.hidden = !on; b.querySelectorAll("input").forEach((f) => { f.disabled = !on; }); });
+    form.elements.messaggio.maxLength = on ? 500 : 700;
     form.elements.persone.closest(".rq-f").classList.toggle("rq-wide", on);
   };
   sel.addEventListener("change", syncStay);
   syncStay();
-  const nightsLine = (v) => {
+  const stayLines = (v) => {
     let end = "";
-    if (v.data) { const d = new Date(v.data + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(v.notti)); end = " (" + L.until + " " + d.toISOString().slice(0, 10).split("-").reverse().join("/") + ")"; }
-    return L.msgNights + ": " + v.notti + end;
+    if (v.data) { const d = new Date(v.data + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(v.giorni) - 1); end = " (" + L.until + " " + d.toISOString().slice(0, 10).split("-").reverse().join("/") + ")"; }
+    const wish = new FormData(form).getAll("uscite").map((x) => nameOf(OUTINGS.find((o) => o[0] === x)));
+    return (v.giorni ? [L.msgDays + ": " + v.giorni + end] : []).concat(v.alloggio && v.alloggio.trim() ? [L.msgStayAt + ": " + v.alloggio.trim()] : [], wish.length ? [L.msgWish + ": " + wish.join(", ")] : []);
   };
 
   // Transfer: no form, only WhatsApp (the request fields are hidden and switched off)
@@ -172,19 +183,19 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   const syncTransfer = () => {
     const tr = sel.value === "transfer";
     trBox.hidden = !tr;
-    for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep,.rq-nights")) c.hidden = tr;
+    for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep,.rq-days,.rq-stay,.rq-wish,.rq-board")) c.hidden = tr;
     if (tr) { lunchSet.hidden = true; whereBox.hidden = true; depBox.hidden = true; } else { syncLunch(); syncBoard(); }
-    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep,.rq-nights")) f.disabled = tr; });
+    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep,.rq-days,.rq-stay,.rq-wish,.rq-board")) f.disabled = tr; });
   };
   // Boarding: the hotel's or harbour's name only when it isn't Marina di Forio
   const board = form.elements.imbarco;
   const whereBox = form.querySelector(".rq-where");
-  const syncBoard = () => { const on = board.value !== "forio"; whereBox.hidden = !on; form.elements.dove.disabled = !on; };
+  const syncBoard = () => { const off = ["your-stay-at-sea", "transfer"].includes(sel.value), on = !off && board.value !== "forio"; board.closest(".rq-f").hidden = off; board.disabled = off; whereBox.hidden = !on; form.elements.dove.disabled = !on; };
   board.addEventListener("change", syncBoard);
   syncBoard();
   sel.addEventListener("change", syncTransfer);
   syncTransfer();
-  // People (1 to 10) and nights (1 to 30): − and +
+  // People (1 to 10) and days (1 to 30): − and +
   form.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
     const q = b.parentElement.querySelector("input");
     q.value = Math.min(Number(q.max), Math.max(1, (parseInt(q.value, 10) || 0) + Number(b.dataset.step)));
@@ -214,7 +225,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     if (input.disabled || input.type === "radio" || input.type === "checkbox" || !input.closest(".rq-f")) return true;
     if (input.name === "prefisso") input = form.elements.telefono;
     if (input.name === "telefono") { const good = phoneOk(); mark(input, good ? "" : L.badPhone); return good; }
-    const ok = input.checkValidity();
+    const ok = input.checkValidity() && !(input.maxLength > 0 && input.value.length > input.maxLength);
     mark(input, ok ? "" : input.validity.valueMissing ? L.req : L.bad);
     return ok;
   };
@@ -228,7 +239,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     const lines = [L.waHi + " " + (o ? nameOf(o) : "")];
     if (o && FULL.includes(o[0]) && v.pranzo) lines.push(v.pranzo === "con-pranzo" ? L.with : L.without);
     if (v.data) lines.push((v.esperienza === "your-stay-at-sea" ? L.from : L.waDate) + ": " + v.data.split("-").reverse().join("/"));
-    if (v.notti) lines.push(nightsLine(v));
+    lines.push(...stayLines(v));
     if (v.partenza) lines.push(L.dep + ": " + v.partenza);
     if (v.persone && v.esperienza !== "transfer") lines.push(L.waPeople + ": " + v.persone);
     if (v.imbarco && v.esperienza !== "transfer") lines.push(boardLine(v));
@@ -260,7 +271,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
       submissions.telefono = phone();
     }
     if (!lunchSet.hidden && v.pranzo) submissions.pranzo = v.pranzo;
-    const extra = (v.notti ? [L.from + ": " + v.data.split("-").reverse().join("/"), nightsLine(v)] : []).concat(v.partenza ? [L.dep + ": " + v.partenza] : []).concat(boardLine(v)).concat(v.flessibili ? [L.msgFlex] : []);
+    const extra = (v.giorni ? [L.from + ": " + v.data.split("-").reverse().join("/"), ...stayLines(v)] : []).concat(v.partenza ? [L.dep + ": " + v.partenza] : []).concat(v.imbarco ? [boardLine(v)] : []).concat(v.flessibili ? [L.msgFlex] : []);
     if (v.esperienza === "your-stay-at-sea" || v.esperienza === "americas-cup") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
     submissions.messaggio = extra.join("\n") + (v.messaggio && v.messaggio.trim() ? "\n\n" + v.messaggio.trim() : "");
     const btn = form.querySelector("button[type=submit]");
