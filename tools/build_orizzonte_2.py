@@ -24,7 +24,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "13"
+V = "14"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 

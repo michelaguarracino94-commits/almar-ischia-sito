@@ -7,6 +7,7 @@
 // Copy for the Orizzonte preview only (19 December 2026, Michela approved the review of the request path): «Richiedi» wording,
 // room for special requests in the message, lunch no longer compulsory, «Your stay at sea» in the menu (sent to Wix as a
 // free request, its name at the top of the message, so the Wix form keeps the same fields). acqua and navy keep richiesta-anteprima.js.
+// 30 December 2026 (Michela): for «Your stay at sea» the guest gives the first day and how many nights; the nights travel at the top of the message.
 import { wixRequest } from "/js/wix/client.js";
 import { WA, waHref } from "/js/contatti.js?v=1";   // the WhatsApp number lives only in contatti.js
 
@@ -36,7 +37,8 @@ const T = {
     title: "Richiedi la tua giornata", exp: "La giornata", full: "Giornate intere", other: "Mezze giornate e sera",
     free: "Altro", date: "Data", people: "Persone", lunch: "Il pranzo", with: "Pranzo a bordo", without: "Pranzo a terra, su richiesta (tassa di sbarco a parte)", dep: "Partenza", depHint: "La giornata dura 7 ore. Salvo disponibilità, puoi chiedere altri orari o ore extra nel messaggio.", badPhone: "Controlla il numero: solo cifre, con il prefisso giusto",
     name: "Nome", email: "Email", phone: "Telefono (facoltativo)", msg: "Messaggio", msgHint: "Facoltativo. Un’occasione da festeggiare, un’allergia, un bambino a bordo, una giornata diversa: scrivici tutto qui.",
-    msgStay: "Quanti giorni pensi di restare e cosa ti piacerebbe fare.",
+    msgStay: "Facoltativo. Cosa ti piacerebbe fare in quei giorni, chi viene con te, se c’è un’allergia o un’occasione da festeggiare.",
+    from: "Data di inizio", nights: "Quante notti", lessN: "Una notte in meno", moreN: "Una notte in più", msgNights: "Notti", until: "fino al",
     board: "Imbarco", boardForio: "Marina di Forio", boardHotel: "Il pontile del mio hotel", boardOther: "Un altro porto del Golfo", boardWhere: "Quale hotel o porto?",
     less: "Una persona in meno", more: "Una persona in più", prefix: "Prefisso", prefixOther: "Altro: scrivi il prefisso con il + nel numero",
     flex: "Le mie date sono flessibili", reply: "Ti rispondiamo [entro … ore].",
@@ -53,7 +55,8 @@ const T = {
     title: "Request your day", exp: "Your day", full: "Full days", other: "Half days and evenings",
     free: "Other", date: "Date", people: "People", lunch: "Lunch", with: "Lunch on board", without: "Lunch ashore, on request (landing tax extra)", dep: "Departure", depHint: "The day lasts 7 hours. Subject to availability, you can ask for other times or extra hours in the message.", badPhone: "Please check the number: digits only, with the right prefix",
     name: "Name", email: "Email", phone: "Phone (optional)", msg: "Message", msgHint: "Optional. Something to celebrate, an allergy, a little one on board, a different day: tell us everything here.",
-    msgStay: "How many days you’re staying and what you’d like to do.",
+    msgStay: "Optional. What you’d like to do on those days, who’s coming with you, an allergy or something to celebrate.",
+    from: "Start date", nights: "How many nights", lessN: "One night less", moreN: "One night more", msgNights: "Nights", until: "until",
     board: "Boarding", boardForio: "Marina di Forio", boardHotel: "My hotel’s jetty", boardOther: "Another harbour in the Gulf", boardWhere: "Which hotel or harbour?",
     less: "One person less", more: "One person more", prefix: "Prefix", prefixOther: "Other: type the prefix with the + in the number",
     flex: "My dates are flexible", reply: "We reply [within … hours].",
@@ -102,6 +105,9 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
       '<optgroup label="' + esc(L.free) + '">' + OUTINGS.slice(10).map(opt).join("") + "</optgroup></select></div>" +
     '<div class="rq-tr" hidden><h3>' + esc(L.trH) + "</h3><p>" + esc(L.trP) + "</p></div>" +
     '<div class="rq-f"><label for="' + id + 'd">' + esc(L.date) + '</label><input id="' + id + 'd" name="data" type="date" min="' + today + '" required></div>' +
+    '<div class="rq-f rq-nights" hidden><label for="' + id + 'g">' + esc(L.nights) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.lessN) + '">−</button>' +
+      '<input id="' + id + 'g" name="notti" type="number" min="1" max="30" step="1" inputmode="numeric" required disabled>' +
+      '<button type="button" data-step="1" aria-label="' + esc(L.moreN) + '">+</button></div></div>' +
     '<div class="rq-f"><label for="' + id + 'p">' + esc(L.people) + '</label><div class="rq-step"><button type="button" data-step="-1" aria-label="' + esc(L.less) + '">−</button>' +
       '<input id="' + id + 'p" name="persone" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required>' +
       '<button type="button" data-step="1" aria-label="' + esc(L.more) + '">+</button></div></div>' +
@@ -143,9 +149,22 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   sel.addEventListener("change", syncLunch);
   syncLunch();
   const hint = form.querySelector("#" + id + "h");
-  const syncHint = () => { hint.textContent = sel.value === "your-stay-at-sea" ? L.msgStay : L.msgHint; };
-  sel.addEventListener("change", syncHint);
-  syncHint();
+  // Il tuo soggiorno in mare: data di inizio e numero di notti
+  const nightBox = form.querySelector(".rq-nights");
+  const syncStay = () => {
+    const on = sel.value === "your-stay-at-sea";
+    hint.textContent = on ? L.msgStay : L.msgHint;
+    form.querySelector('label[for="' + id + 'd"]').textContent = on ? L.from : L.date;
+    nightBox.hidden = !on; form.elements.notti.disabled = !on;
+    form.elements.persone.closest(".rq-f").classList.toggle("rq-wide", on);
+  };
+  sel.addEventListener("change", syncStay);
+  syncStay();
+  const nightsLine = (v) => {
+    let end = "";
+    if (v.data) { const d = new Date(v.data + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(v.notti)); end = " (" + L.until + " " + d.toISOString().slice(0, 10).split("-").reverse().join("/") + ")"; }
+    return L.msgNights + ": " + v.notti + end;
+  };
 
   // Transfer: no form, only WhatsApp (the request fields are hidden and switched off)
   const trBox = form.querySelector(".rq-tr");
@@ -153,9 +172,9 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   const syncTransfer = () => {
     const tr = sel.value === "transfer";
     trBox.hidden = !tr;
-    for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep")) c.hidden = tr;
+    for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep,.rq-nights")) c.hidden = tr;
     if (tr) { lunchSet.hidden = true; whereBox.hidden = true; depBox.hidden = true; } else { syncLunch(); syncBoard(); }
-    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep")) f.disabled = tr; });
+    form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep,.rq-nights")) f.disabled = tr; });
   };
   // Boarding: the hotel's or harbour's name only when it isn't Marina di Forio
   const board = form.elements.imbarco;
@@ -165,11 +184,11 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   syncBoard();
   sel.addEventListener("change", syncTransfer);
   syncTransfer();
-  // People: − and +, from 1 to 10
-  const ppl = form.elements.persone;
+  // People (1 to 10) and nights (1 to 30): − and +
   form.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
-    const v = Math.min(10, Math.max(1, (parseInt(ppl.value, 10) || 0) + Number(b.dataset.step)));
-    ppl.value = v; ppl.dispatchEvent(new Event("input", { bubbles: true })); check(ppl);
+    const q = b.parentElement.querySelector("input");
+    q.value = Math.min(Number(q.max), Math.max(1, (parseInt(q.value, 10) || 0) + Number(b.dataset.step)));
+    q.dispatchEvent(new Event("input", { bubbles: true })); check(q);
   }));
 
   // Telefono: il numero completo di prefisso, come lo vuole Wix (+ e da 7 a 15 cifre); vuoto se non c'è
@@ -208,7 +227,8 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     const o = OUTINGS.find((x) => x[0] === v.esperienza);
     const lines = [L.waHi + " " + (o ? nameOf(o) : "")];
     if (o && FULL.includes(o[0]) && v.pranzo) lines.push(v.pranzo === "con-pranzo" ? L.with : L.without);
-    if (v.data) lines.push(L.waDate + ": " + v.data.split("-").reverse().join("/"));
+    if (v.data) lines.push((v.esperienza === "your-stay-at-sea" ? L.from : L.waDate) + ": " + v.data.split("-").reverse().join("/"));
+    if (v.notti) lines.push(nightsLine(v));
     if (v.partenza) lines.push(L.dep + ": " + v.partenza);
     if (v.persone && v.esperienza !== "transfer") lines.push(L.waPeople + ": " + v.persone);
     if (v.imbarco && v.esperienza !== "transfer") lines.push(boardLine(v));
@@ -222,6 +242,8 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
   form.addEventListener("input", syncWa);
   form.addEventListener("change", syncWa);
   syncWa();
+  // an error goes away while the guest is correcting it, so nothing moves under the finger at the next tap
+  form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid") && e.target.validity.valid) check(e.target); });
   form.addEventListener("focusout", (e) => { if (e.target.name) check(e.target); });
 
   form.addEventListener("submit", async (e) => {
@@ -238,7 +260,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
       submissions.telefono = phone();
     }
     if (!lunchSet.hidden && v.pranzo) submissions.pranzo = v.pranzo;
-    const extra = (v.partenza ? [L.dep + ": " + v.partenza] : []).concat(boardLine(v)).concat(v.flessibili ? [L.msgFlex] : []);
+    const extra = (v.notti ? [L.from + ": " + v.data.split("-").reverse().join("/"), nightsLine(v)] : []).concat(v.partenza ? [L.dep + ": " + v.partenza] : []).concat(boardLine(v)).concat(v.flessibili ? [L.msgFlex] : []);
     if (v.esperienza === "your-stay-at-sea" || v.esperienza === "americas-cup") { submissions.esperienza = "richiesta-libera"; extra.unshift(nameOf(OUTINGS.find((o) => o[0] === v.esperienza))); }
     submissions.messaggio = extra.join("\n") + (v.messaggio && v.messaggio.trim() ? "\n\n" + v.messaggio.trim() : "");
     const btn = form.querySelector("button[type=submit]");

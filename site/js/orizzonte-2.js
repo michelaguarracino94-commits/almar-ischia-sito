@@ -1,5 +1,5 @@
 // Orizzonte 2 (29/12/2026): testata, foto che cambiano accanto alle giornate, modulo di richiesta, titolo del video.
-import { mountRequest } from "/js/richiesta-orizzonte.js?v=2";
+import { mountRequest } from "/js/richiesta-orizzonte.js?v=3";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
