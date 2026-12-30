@@ -7,7 +7,7 @@
   --stone:#DADAD5; --stone-light:#E7E6E1;
   --teak:#7A5236;
   --golfo:#3D5A80; --foschia:#A9BDC6; --acqua:#D4E1E2;
-  --acc:#A8834B; --acc-t:#83632F; --error:#8A2C22;
+  --acc:#A8834B; --acc-t:#83632F; --acc-luce:#F0D8AC; --error:#8A2C22;
   --on-dark:#FAFAF8; --on-dark-rgb:250,250,248;
   --muted:rgba(var(--ink-rgb),.78); --line:rgba(var(--ink-rgb),.18);
   --action:var(--ink); --action-deep:var(--ink-deep);
@@ -48,7 +48,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 
 /* testata */
 .hd{position:fixed;inset:0 0 auto;z-index:20;height:104px;display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);padding:0 var(--g);color:var(--on-dark);transition:background .35s,height .35s}
-.hd::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(var(--ink-rgb),.78),rgba(var(--ink-rgb),.68) 42%,rgba(var(--ink-rgb),0));transition:opacity .3s}
+.hd::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(var(--ink-rgb),.82),rgba(var(--ink-rgb),.74) 42%,rgba(var(--ink-rgb),0));transition:opacity .3s}
 .hd.on,.flat .hd{background:var(--ink);height:92px}
 .hd.on::before,.flat .hd::before{opacity:0}
 .hd-logo{display:grid;justify-items:center;margin-right:auto;font:400 24px/1 var(--f-title);text-transform:uppercase}
@@ -60,6 +60,8 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 .hd-nav a,.hd-rq,.hd-lang{font:400 18px/1 var(--f-title);text-transform:uppercase;padding:14px 0;white-space:nowrap;transition:opacity .25s}
 .hd-nav a:hover,.hd-rq:hover,.hd-lang:hover{opacity:.65}
 .hd-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+/* America's Cup: voce con un colore suo (Michela, 30/12), leggibile su blu e sulle foto */
+.hd-nav .nav-ac{color:var(--acc-luce)}
 .hd-lang{order:3;font:400 16px/1 var(--f-text)}
 .burger{display:none;position:relative;width:44px;height:44px;order:4}
 .burger::before,.burger::after{content:"";position:absolute;left:4px;right:4px;top:18px;height:1px;background:currentColor;transition:transform .3s,top .3s}
@@ -86,6 +88,7 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 /* home: chi siamo in due righe, l'elenco delle giornate con la foto che cambia, tre voci senza foto */
 .in2{display:grid;grid-template-columns:3fr 2fr;gap:clamp(32px,6vw,90px);align-items:end;padding-top:var(--s);padding-bottom:var(--s)}
 .in2 .lnk{margin-top:18px}
+.in2 p+p{margin-top:14px}
 .dy{display:grid;grid-template-columns:1fr 1fr;background:var(--acqua)}
 .dy-t{padding:clamp(32px,3.6vw,56px) clamp(28px,4.6vw,72px) clamp(32px,3.6vw,56px) var(--m)}
 .dy-t ul{margin:22px 0 28px;border-bottom:1px solid var(--line)}
@@ -205,14 +208,19 @@ main>.gr:last-child{padding-bottom:var(--s)}
 .rt-t p+p{margin-top:14px}
 .rt-t li{padding:13px 0;border-top:1px solid var(--line);font:400 clamp(18px,1.35vw,20px)/1.4 var(--f-title)}
 .rt-t li:last-child{border-bottom:1px solid var(--line)}
+.ac-d dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.ac-d dl div:last-child{border-bottom:1px solid var(--line)}
+.ac-d dt{font:400 clamp(18px,1.35vw,20px)/1.4 var(--f-title)}
+.ac-d dl+p{margin-top:22px;max-width:34em}
+.ac-d p a,.qa p a{text-decoration:underline;text-underline-offset:3px}
 .rt-p{position:relative;min-height:min(56vh,560px)}
 .rt-p figure{position:absolute;inset:0}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--hair);margin-top:var(--s)}
-.two>div{padding:clamp(28px,3.6vw,56px) clamp(28px,4vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.two>div{min-width:0;padding:clamp(28px,3.6vw,56px) clamp(28px,4vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .two .b-ink{background:var(--golfo)}
 .two-l{font:400 clamp(18px,1.4vw,21px)/1.4 var(--f-title)}
-.two .lnk{margin-top:auto;padding-top:24px}
+.two .lnk{white-space:normal;margin-top:auto;padding-top:24px}
 .bt{padding-top:var(--s);padding-bottom:var(--s)}
 .bt h2{margin-bottom:clamp(20px,2vw,30px)}
 .bt-a,.bt-b{display:grid;gap:26px var(--hair)}

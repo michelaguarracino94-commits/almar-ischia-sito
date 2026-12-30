@@ -16,6 +16,7 @@ import build_orizzonte as B
 import orizzonte_pagine as PG
 import orizzonte_uscite as US
 import orizzonte2_testi as TX  # regole di Michela del 29/12: prezzi, sbarco, orari, compreso
+from orizzonte2_coppa import COPPA, UPDATED, SRC
 
 # Il sole sta in un file solo (lo spazio del sito Wix è limitato a 20 MB)
 SOLE_REF = '<svg class="sole" aria-hidden="true" focusable="false" viewBox="0 0 334 334"><use href="/img/sole.svg#s"/></svg>'
@@ -23,7 +24,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "11"
+V = "12"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -62,6 +63,7 @@ FOCUS = {
     US.G["corricella"]: (.5, .63), US.G["reti"]: (.5, .65), "850812dd077e42309af45a6321c138a7": (.5, .8),
     "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.1, .5), US.G["far_mare"]: (.5, .75),
     "9973be9d5ede41e38066efc19fb54cb0": (.5, .4), US.G["castello"]: (.5, .25), US.G["sa_porto"]: (.5, .6),
+    US.AC_VESUVIO: (.5, .76), US.AC_NAPOLI: (.3, .95),
 }
 # Foto larghe in apertura delle giornate (serve una foto orizzontale e grande)
 HERO = {
@@ -173,6 +175,8 @@ def rq(slug, label, cls="lnk"):
 def head(t, title, desc, other, cls, preload=""):
     n = N[t["lang"]]
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if cls.split()[0] == "p-" + f.split(".")[0] else "", x) for x, f in n["nav"])
+    ac = COPPA[t["lang"]]
+    nav += '<a class="nav-ac" href="%s"%s>%s</a>' % (ac["file"], ' aria-current="page"' if cls.split()[0] == "p-coppa" else "", ac["nav"])
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -208,7 +212,7 @@ def foot(t, slug=""):
 <div class="ft-top"><p class="ft-sea">Can’t wait to sea you</p>{rq(slug, t['req_day'], "btn btn-light")}</div>
 <div class="ft-mid">{B.logo(tag="div", cls="ft-logo")}</div>
 <div class="ft-low"><p>Marina di Forio, Ischia<br><a href="{IG}" target="_blank" rel="noopener">Instagram @almar.ischia</a><br><span class="wa" data-wa>{t['wa']}</span></p>
-<p class="ft-legal">{t['legal']}<br><a href="{n['partner'][1]}">{n['partner'][0]}</a> · Privacy policy · Cookie policy · © Almar Ischia</p></div>
+<p class="ft-legal">{t['legal']}<br><a href="{COPPA[t['lang']]['file']}">{COPPA[t['lang']]['h1']}</a> · <a href="{n['partner'][1]}">{n['partner'][0]}</a> · Privacy policy · Cookie policy · © Almar Ischia</p></div>
 </footer>
 <dialog class="rq-dlg" id="rq-dlg" aria-labelledby="rq-h">
 <div class="rq-dlg-top"><h2 id="rq-h">{plain(c['rq_h'])}</h2><button type="button" class="rq-x" aria-label="{n['close']}">×</button></div>
@@ -335,7 +339,8 @@ def carta(t):
     return head(t, c["title"], c["desc"], c["other"], "p-%s over" % c["file"].split(".")[0]) + cover("0d5838a374234dc6a0ec09842c5f9e18", n["carta_h"], cap("0d5838a374234dc6a0ec09842c5f9e18", lg)) + \
         lead(plain(c["intro"]), c["prices"], tag="p") + grp("full", c["full"], B.SLUGS_FULL) + grp("half", c["half"], B.SLUGS_HALF) + \
         lunch("<h2>%s</h2><p>%s</p><dl>%s</dl>" % (n["lunch_h"], t["s3lead"], pair)) + \
-        grp("multi", "%s, %s" % (c["multi"], c["special"][0].lower() + c["special"][1:]), ["your-stay-at-sea", "americas-cup"]).replace('class="tl "', 'class="tl tl-2"') + \
+        f"""<section class="in2 wr" id="multi"><h2>{n['c1'][0]}</h2><div><p>{n['c1'][1]}</p><a class="lnk" href="{n['c1'][2]}">{n['see']}</a></div></section>
+""" + \
         f"""<section class="two" id="extra"><div class="b-ink"><h2>{c['tr_h']}</h2><p class="two-l">{c['tr_route']}</p><p>{c['tr_p'][0].upper() + c['tr_p'][1:]}</p><a class="lnk" href="{c['tr_href']}">{c['tr_link']}</a></div>
 <div class="b-teak"><h2>{c['own_h']}</h2><p class="two-l">{c['own_route']}</p><p>{c['own_p'][0].upper() + c['own_p'][1:]}</p><a class="lnk" href="{c['own_href']}">{c['own_link']}</a></div></section>
 """ + included(t) + f"""<section class="hw wr" id="richiesta"><div><h2>{plain(c['rq_h'])}</h2><p>{c['rq_p']}</p>{rq("", t['req_day'], "btn")}</div><ol>{steps}</ol></section>
@@ -377,10 +382,42 @@ def uscita(t, slug):
                 % (n["incl"], "".join("<li>%s</li>" % a for a in al), n["know"], "".join("<li>%s</li>" % k for k in know), lb["no"], x["no"][0].upper() + x["no"][1:]))
     else:
         out += '<section class="nf nf-1 wr"><div><h2>%s</h2><ul>%s</ul></div></section>\n' % (n["know"], "".join("<li>%s</li>" % k for k in know))
-    i = US.ORDER.index(slug)
-    oth = [US.ORDER[(i + k) % len(US.ORDER)] for k in (1, 2, 3)]
+    order = [s for s in US.ORDER if s != "americas-cup"]  # la Coppa ha la sua pagina nel menu, non è tra le uscite
+    i = order.index(slug)
+    oth = [order[(i + k) % len(order)] for k in (1, 2, 3)]
     out += '<section class="gr wr"><h2>%s</h2>%s</section>\n' % (n["others"], tiles(t, oth))
     return out + foot(t, slug)
+
+
+def coppa(t):
+    """America's Cup (Michela, 30/12): voce propria nel menu, testi per chi cerca «Coppa America Napoli 2027»."""
+    lg = t["lang"]
+    x, n = COPPA[lg], N[lg]
+    og = B.img(US.AC_VESUVIO, 1200, 630, ext="jpg").split('src="')[1].split('"')[0]
+    txt = lambda s: re.sub(r"<[^>]+>", "", s)
+    offer = {"@type": "TouristTrip", "name": x["trip"], "description": x["desc"], "inLanguage": lg,
+             "provider": {"@type": "TravelAgency", "name": "Almar Ischia", "sameAs": IG,
+                          "address": {"@type": "PostalAddress", "addressLocality": "Forio", "addressRegion": "NA", "addressCountry": "IT"}},
+             "subjectOf": {"@type": "WebPage", "name": x["title"], "dateModified": UPDATED["iso"]},
+             "about": {"@type": "SportsEvent", "name": "38th America’s Cup", "startDate": "2027-05-22", "endDate": "2027-07-19", "url": SRC["venue"],
+                       "location": {"@type": "Place", "name": "Napoli" if lg == "it" else "Naples",
+                                    "address": {"@type": "PostalAddress", "addressLocality": "Napoli", "addressCountry": "IT"}}}}
+    faq = {"@type": "FAQPage", "inLanguage": lg, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in x["q"] if "[" not in a]}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [offer, faq]}, ensure_ascii=False).replace("</", "<\\/")
+    meta = (f'\n<meta property="og:type" content="website">\n<meta property="og:title" content="{x["title"]}">\n<meta property="og:description" content="{x["desc"]}">'
+            f'\n<meta property="og:image" content="{og}">\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{ld}</script>')
+    ps = lambda a: "".join("<p>%s</p>" % q for q in a)
+    dates = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % d for d in x["dates"])
+    return head(t, x["title"], x["desc"], x["other"], "p-coppa over", meta) + cover(US.AC_VESUVIO, x["h1"], x["alt_top"], x["sub"]) + \
+        '<dl class="fc">%s</dl>\n' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in x["facts"]) + \
+        lead(x["lede"], x["body"], rq("americas-cup", x["btn"], "btn"), tag="p") + \
+        f"""<section class="rt ac-d"><div class="rt-t"><h2>{x['dates_h']}</h2><dl>{dates}</dl><p>{x['dates_p']}</p></div><div class="rt-p"><figure>{pic(US.AC_NAPOLI, .8, alt=x['alt'], sizes="(max-width:900px) 100vw, 50vw")}</figure></div></section>
+<section class="two"><div class="b-ink"><h2>{x['sea_h']}</h2>{ps(x['sea'])}{rq("americas-cup", x['btn'])}</div>
+<div class="b-teak"><h2>{x['land_h']}</h2>{ps(x['land'])}<a class="lnk" href="{x['land_href']}">{x['land_link']}</a></div></section>
+<section class="in2 wr"><h2>{x['stay_h']}</h2><div>{ps(x['stay'])}<a class="lnk" href="{x['stay_href']}">{x['stay_link']}</a></div></section>
+<section class="qa wr"><div><h2>{x['q_h']}</h2><p>{x['note']}</p></div>{faqs(x['q'])}</section>
+""" + foot(t, "americas-cup")
 
 
 def barca(t):
@@ -434,7 +471,8 @@ def main():
     for lg, t in B.T.items():
         pages = {t["file"]: home(t), B.C[lg]["file"]: carta(t), B.BT[lg]["file"]: barca(t), PG.FAQ[lg]["file"]: domande(t),
                  PG.ABOUT[lg]["file"]: chi_siamo(t), PG.PARTNER[lg]["file"]: partner(t)}
-        pages.update({pre(t) + s + ".html": uscita(t, s) for s in US.ORDER})
+        pages.update({pre(t) + s + ".html": uscita(t, s) for s in US.ORDER if s != "americas-cup"})
+        pages[COPPA[lg]["file"]] = coppa(t)
         for f, h in pages.items():
             open(os.path.join(OUT, f), "w").write(h.replace(B.SOLE, SOLE_REF))
         print(lg, len(pages))
