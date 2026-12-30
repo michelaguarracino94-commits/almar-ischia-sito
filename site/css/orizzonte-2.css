@@ -114,7 +114,6 @@ h3{font-size:clamp(19px,1.4vw,21px);line-height:1.25}
 .sp{display:grid;grid-template-columns:3fr 2fr;margin-top:var(--hair)}
 .sp figure{min-height:min(54vh,540px);overflow:hidden;position:relative}
 .sp figure img{position:absolute;inset:0}
-.sp-tall{grid-template-columns:5fr 7fr}.sp-tall figure{aspect-ratio:1}
 .sp-t{color:var(--on-dark);padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px}
 .sp-t>*{max-width:33em}
 .sp-t h2{margin-bottom:6px}
@@ -312,6 +311,7 @@ main>.gr:last-child{padding-bottom:var(--s)}
   .cv{height:46svh}
   .ln2>img{width:150px;justify-self:start}
   .sp figure,.sp figure img{min-height:0;position:static;aspect-ratio:1.4}
+  .sp-west figure,.sp-west figure img{aspect-ratio:1.7}
   .st figure{flex-basis:64vw}.st-day figure{flex-basis:56vw}
   /* sul telefono le schede diventano righe: foto piccola a sinistra, testo a destra */
   .tl,.tl-2,#half .tl{grid-template-columns:1fr;gap:0}

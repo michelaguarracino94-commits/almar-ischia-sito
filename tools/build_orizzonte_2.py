@@ -23,7 +23,7 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "10"
+V = "11"
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -34,6 +34,8 @@ DIVANO, PASSA, PASSA_V, PLANCETTA, SCIA, POZZETTO = (
     "437b213bf91b4249afd5152bf9b556cd", "48ea22d3f0184035bc1b24d2227b83b2", "95592df59d154dd59d7ed4aedc51dadb",
     "1f18be92343c4604a705923c3a73cde0", "a65e1b71835245bca173de6efd366712", "94abbcbb3331424da3b4582b26cda2b8")
 US.PH.update({
+    # foto di Michela (30/12), già tagliata: sotto si leggeva l'insegna di un ristorante
+    "4dcaf80bdc8b4839bc2e1421e0497e30": ("jpg", "La chiesa del Soccorso a Forio, al tramonto", "The Soccorso church in Forio, at sunset"),
     DIVANO: ("jpg", "Il divano di poppa e la scia", "The stern sofa and the wake"),
     PASSA: ("jpg", "Il passavanti, sul mare", "The side deck, over the sea"),
     PASSA_V: ("jpg", "Il passavanti e i riflessi del mare", "The side deck and the light on the sea"),
@@ -55,6 +57,7 @@ US.PH.update({
 })
 # Punto da tenere nell'inquadratura quando la foto viene tagliata (x, y da 0 a 1; se manca, il centro)
 FOCUS = {
+    "4dcaf80bdc8b4839bc2e1421e0497e30": (.5, .6),
     "8f142d1dfbd04bbc803ab701802b10ee": (.5, .2), "f681c624f8304818afc80af6a4d31949": (.5, .6),
     US.G["corricella"]: (.5, .63), US.G["reti"]: (.5, .65), "850812dd077e42309af45a6321c138a7": (.5, .8),
     "dcb00431503c4634ae7dbf2881be57d1": (.5, .4), US.G["forio"]: (.1, .5), US.G["far_mare"]: (.5, .75),
@@ -409,7 +412,7 @@ def chi_siamo(t):
     facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % x for x in b["facts"])
     return head(t, b["title"], b["desc"], b["other"], "p-%s over" % b["file"].split(".")[0]) + cover(US.G["forio"], plain(b["h1"]), b["alt_top"]) + \
         lead(b["intro"], b["story"], tag="p") + \
-        split("e8e0658eea3441dbb8245157f6858364", cap("e8e0658eea3441dbb8245157f6858364", t["lang"]), "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink sp-tall", ratio=1) + \
+        split("4dcaf80bdc8b4839bc2e1421e0497e30", cap("4dcaf80bdc8b4839bc2e1421e0497e30", t["lang"]), "<h2>%s</h2><p>%s</p>" % (plain(b["h2"]), b["p"]), "ink sp-west", ratio=1.7) + \
         f"""<section class="cw wr"><h2>{plain(b['crew_h'])}</h2><ul>{crew}</ul><dl>{facts}</dl></section>
 {segno("onda", " sg-onda")}
 """ + foot(t)
