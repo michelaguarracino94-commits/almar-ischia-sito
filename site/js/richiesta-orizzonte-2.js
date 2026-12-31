@@ -296,7 +296,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     for (const f of form.querySelectorAll("input:not([type=radio]),select,textarea")) if (!check(f) && !first) first = f;
     if (first) { first.focus(); return; }
     const v = Object.fromEntries(new FormData(form).entries());
-    const submissions = { nome: fullName(v), email: v.email.trim(), esperienza: v.esperienza, data: v.data, persone: Number(v.persone) };
+    const submissions = { nome: fullName(v), email: v.email.trim(), esperienza: v.esperienza, data: v.data, persone: Number(v.persone), lingua: lang === "it" ? "it" : "en" };
     if (v.telefono && v.telefono.trim()) {
       submissions.telefono = phone();
     }
