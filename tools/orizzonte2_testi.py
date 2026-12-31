@@ -4,7 +4,7 @@ orizzonte_pagine.py e build_orizzonte.py, che restano com'erano per la vecchia a
 - nessun prezzo: solo «su richiesta»
 - ormeggio mai compreso; tassa di sbarco sempre a parte, tranne a Cena a Procida (si cena a terra, tassa inclusa)
 - nessuna uscita prevede lo sbarco, tranne Sant'Angelo e Ischia Ponte e Cena a Procida
-- giornate intere: sempre 7 ore, partenza a scelta tra le 09:00 e le 10:30
+- giornate intere: 7 ore, partenza a scelta tra le 09:00 e le 10:30; Amalfi e Positano 9 ore, 08:30–17:30 (recuperato dalla versione online il 31/12)
 - tramonto 19:00–22:00, ma l'orario si adatta a quello del tramonto; Cena a Procida 19:00–23:00
 - modifiche e ore extra su richiesta, salvo disponibilità
 - un aperitivo sempre incluso; vino incluso con il pranzo a bordo; il resto dalla cantinetta, su richiesta
@@ -14,9 +14,10 @@ import orizzonte_pagine as PG
 import orizzonte_uscite as US
 
 FULL_TIME = {"it": "7 ore, con partenza a tua scelta tra le 09:00 e le 10:30", "en": "7 hours, leaving when you choose between 09:00 and 10:30"}
+AMALFI_TIME = {"it": "9 ore, dalle 08:30 alle 17:30", "en": "9 hours, from 08:30 to 17:30"}
 SHORT = {
-    "it": {"full": "7 ore · partenza tra le 09:00 e le 10:30", "half": "09:30–13:00 o 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00"},
-    "en": {"full": "7 hours · leaving between 09:00 and 10:30", "half": "09:30–13:00 or 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00"},
+    "it": {"full": "7 ore · partenza tra le 09:00 e le 10:30", "half": "09:30–13:00 o 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00 circa", "amalfi-and-positano": "9 ore · 08:30–17:30"},
+    "en": {"full": "7 hours · leaving between 09:00 and 10:30", "half": "09:30–13:00 or 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "About 19:00–23:00", "amalfi-and-positano": "9 hours · 08:30–17:30"},
 }
 FLEX = {"it": "Salvo disponibilità, puoi chiedere modifiche al percorso e agli orari, oppure ore extra.",
         "en": "Subject to availability, you can ask for changes to the route and times, or for extra hours."}
@@ -106,10 +107,10 @@ X = {
     "sant-angelo-and-ischia-ponte": {"it": dict(no=", biglietti d’ingresso e tutto ciò che si mangia a terra"), "en": dict(no=", entrance fees and anything eaten ashore")},
     "the-sunset": {"it": dict(time="19:00–22:00, l’orario si adatta a quello del tramonto", no=", cena"), "en": dict(time="19:00–22:00, adjusted to the time of sunset", no=", dinner")},
     "dinner-in-procida": {
-        "it": dict(time="dalle 19:00 alle 23:00", extra=["Tassa di sbarco a Procida", "Coperte per il ritorno"], no_all="ormeggio, cena, altri vini e bottiglie dalla cantinetta di bordo",
+        "it": dict(time="dalle 19:00 alle 23:00 circa", extra=["Tassa di sbarco a Procida", "Coperte per il ritorno"], no_all="ormeggio, cena, altri vini e bottiglie dalla cantinetta di bordo",
                    lede="Fino a Procida, per entrare all’imbrunire alla Corricella, il porticciolo più bello del Golfo. Scendi a terra per cena, senza fretta, poi rientriamo con le luci alle spalle.",
                    body=[]),
-        "en": dict(time="from 19:00 to 23:00", extra=["Landing tax in Procida", "Blankets for the return"], no_all="mooring, dinner, other wines and bottles from the cellar on board",
+        "en": dict(time="from about 19:00 to 23:00", extra=["Landing tax in Procida", "Blankets for the return"], no_all="mooring, dinner, other wines and bottles from the cellar on board",
                    lede="Across to Procida and into the Corricella at dusk, the best-looking harbour in the Gulf. You step ashore for dinner, in no hurry, then we run home with the lights behind us.",
                    body=[])},
     "americas-cup": {"it": dict(know={2: "[Tempi di traversata, da confermare]"}), "en": dict(know={2: "[Crossing times, to confirm]"})},
@@ -130,12 +131,12 @@ METEO = {"it": "Se il mare non lo permette, te lo diciamo almeno 24 ore prima de
          "en": "If the sea doesn’t allow it, we tell you at least 24 hours before departure, before the balance is due: we move the day to another date, subject to availability, or refund you."}
 
 FAQ = {
-    "it": {0: "Le giornate intere durano sempre 7 ore, e l’orario di partenza lo scegli tu, tra le 09:00 e le 10:30. La mezza giornata va dalle 09:30 alle 13:00 oppure dalle 13:30 alle 17:00, il tramonto dalle 19:00 alle 22:00, con un orario che si adatta a quello del tramonto, la cena a Procida dalle 19:00 alle 23:00. Salvo disponibilità, puoi chiedere ore extra.",
+    "it": {0: "Le giornate intere durano 7 ore, e l’orario di partenza lo scegli tu, tra le 09:00 e le 10:30. Fa eccezione Amalfi e Positano: 9 ore, dalle 08:30 alle 17:30. La mezza giornata va dalle 09:30 alle 13:00 oppure dalle 13:30 alle 17:00, il tramonto dalle 19:00 alle 22:00, con un orario che si adatta a quello del tramonto, la cena a Procida dalle 19:00 alle 23:00 circa. Salvo disponibilità, puoi chiedere ore extra.",
            1: "Un aperitivo è sempre incluso, in ogni uscita, con acqua, bibite e ghiaccio. Nelle giornate intere puoi pranzare a bordo, a prezzo fisso, con il pescato fresco del giorno o con un menù diverso se preferisci: il vino è incluso. Oppure, su richiesta, in un ristorante a terra: il conto e la tassa di sbarco sono a parte. Per tutto il resto a bordo c’è una cantinetta a disposizione degli ospiti, su richiesta.",
            3: METEO["it"],
            6: "Le uscite non prevedono lo sbarco, tranne Sant’Angelo e Ischia Ponte, in bassa stagione, e la cena a Procida, dove la tassa di sbarco è compresa. Se in un’altra uscita vuoi scendere a terra, chiedilo nella richiesta: ormeggio e tassa di sbarco sono a parte.",
            7: "Sì. Salvo disponibilità, puoi chiedere modifiche al percorso e agli orari, oppure ore extra. Per una giornata del tutto diversa c’è La tua giornata."},
-    "en": {0: "Full days always last 7 hours, and you choose when to leave, between 09:00 and 10:30. The half day runs from 09:30 to 13:00 or from 13:30 to 17:00, the sunset from 19:00 to 22:00, adjusted to the time of sunset, dinner in Procida from 19:00 to 23:00. Subject to availability, you can ask for extra hours.",
+    "en": {0: "Full days last 7 hours, and you choose when to leave, between 09:00 and 10:30. Amalfi and Positano is the exception: 9 hours, from 08:30 to 17:30. The half day runs from 09:30 to 13:00 or from 13:30 to 17:00, the sunset from 19:00 to 22:00, adjusted to the time of sunset, dinner in Procida from about 19:00 to 23:00. Subject to availability, you can ask for extra hours.",
            1: "An aperitivo is always included, on every outing, with water, soft drinks and ice. On full days you can have lunch on board, at a fixed price, with the fresh catch of the day or a different menu if you prefer: wine is included. Or, on request, at a restaurant ashore: the bill and the landing tax are extra. For anything else there is a small wine cellar on board, on request.",
            3: METEO["en"],
            6: "Our outings don’t include going ashore, except Sant’Angelo and Ischia Ponte, in low season, and dinner in Procida, where the landing tax is included. If you’d like to go ashore on another outing, tell us in your request: mooring and landing tax are extra.",
@@ -204,7 +205,7 @@ def apply():
             if s != "transfer":
                 x["price"] = req
             if d["kind"] == "full":
-                x["time"] = FULL_TIME[lg]
+                x["time"] = AMALFI_TIME[lg] if s == "amalfi-and-positano" else FULL_TIME[lg]
             if d["kind"] in ("full", "half", "evening"):
                 x["no"] = e.get("no_all") or NO[lg] + e.get("no", "")
             for k in ("time", "lede", "extra", "stops", "stops_h"):

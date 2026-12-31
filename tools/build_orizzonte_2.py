@@ -24,7 +24,8 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "15"
+V = "15"    # stili
+VJS = "16"  # script
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -218,7 +219,7 @@ def foot(t, slug=""):
 <div class="rq-dlg-top"><h2 id="rq-h">{plain(c['rq_h'])}</h2><button type="button" class="rq-x" aria-label="{n['close']}">×</button></div>
 <div class="req-form" id="rq" data-slug="{slug}"></div>
 </dialog>
-<script type="module" src="/js/orizzonte-2.js?v={V}"></script>
+<script type="module" src="/js/orizzonte-2.js?v={VJS}"></script>
 <script type="module" src="/js/contatti.js?v=1"></script>
 </body>
 </html>
