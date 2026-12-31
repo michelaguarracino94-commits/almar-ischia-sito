@@ -19,6 +19,24 @@ SHORT = {
     "it": {"full": "7 ore · partenza tra le 09:00 e le 10:30", "half": "09:30–13:00 o 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "19:00–23:00 circa", "amalfi-and-positano": "9 ore · 08:30–17:30"},
     "en": {"full": "7 hours · leaving between 09:00 and 10:30", "half": "09:30–13:00 or 13:30–17:00", "the-sunset": "19:00–22:00", "dinner-in-procida": "About 19:00–23:00", "amalfi-and-positano": "9 hours · 08:30–17:30"},
 }
+# Descrizioni per Google delle uscite con l'apertura troppo lunga (al massimo 155 caratteri)
+DESC = {
+    "it": {
+        "ischia-and-procida": "Due isole in una giornata: il giro completo di Ischia, poi Procida dal mare e un bagno davanti alla Corricella. In barca privata da Forio.",
+        "ventotene": "In barca privata da Ischia a Ventotene, in mare aperto: il porto romano scavato nella roccia, Santo Stefano di fronte e un bagno nelle calette.",
+        "sant-angelo-and-ischia-ponte": "Mezza giornata in barca nei mesi più tranquilli: il giro di Ischia con un’ora a terra a Sant’Angelo e una a Ischia Ponte.",
+        "the-sunset": "Forio guarda a ovest: in barca verso Punta Imperatore al calar del sole, l’aperitivo alla boa, poi il rientro con l’isola accesa.",
+        "dinner-in-procida": "In barca da Ischia alla Corricella, all’imbrunire. Scendi a terra per cena, senza fretta, poi si rientra con le luci di Procida alle spalle.",
+    },
+    "en": {
+        "ischia-and-procida": "Two islands in one day: the full round of Ischia, then Procida from the sea and a swim off the Corricella. By private boat from Forio.",
+        "ventotene": "By private boat from Ischia to Ventotene, across open water: the Roman harbour cut into the rock, Santo Stefano opposite and a swim in the coves.",
+        "sant-angelo-and-ischia-ponte": "A half day by boat in the quieter months: round Ischia, with an hour ashore in Sant’Angelo and another in Ischia Ponte.",
+        "the-sunset": "Forio faces west: by boat towards Punta Imperatore as the sun goes down, an aperitivo on board, then home with the island lit up.",
+        "dinner-in-procida": "By boat from Ischia into the Corricella at dusk. Step ashore for dinner, in no hurry, then home with the lights of Procida behind you.",
+        "transfer": "Private boat transfers anywhere in the Gulf of Naples, from where you are to where you need to be, day and night, with your luggage on board.",
+    },
+}
 FLEX = {"it": "Salvo disponibilità, puoi chiedere modifiche al percorso e agli orari, oppure ore extra.",
         "en": "Subject to availability, you can ask for changes to the route and times, or for extra hours."}
 LAND = {
@@ -145,12 +163,14 @@ FAQ = {
 
 WINE = {"it": "Il vino, con il pranzo a bordo", "en": "Wine, with lunch on board"}  # solo dove c'è il pranzo
 C = {
-    "it": dict(desc="Tutte le giornate private in barca da Marina di Forio, con orari, percorsi e cosa è compreso.",
-               prices="Ogni uscita è per la barca intera, con lo skipper a bordo e fino a 10 ospiti. Il prezzo te lo mandiamo su richiesta. Lo sbarco non è previsto, tranne che per Sant’Angelo e Ischia Ponte e per la cena a Procida: se vuoi scendere a terra, chiedilo; ormeggio e tassa di sbarco sono a parte. Salvo disponibilità, puoi chiedere anche modifiche e ore extra.",
+    "it": dict(tr_route="Pozzuoli · Napoli · Procida · Capri · Sorrento · Positano · Amalfi",
+               desc="Tutte le giornate private in barca da Marina di Forio, con orari, percorsi e cosa è compreso.",
+               prices="Ogni uscita è per la barca intera, con lo skipper a bordo e fino a 10 ospiti. Il prezzo te lo mandiamo su richiesta. Si scende a terra solo con Sant’Angelo e Ischia Ponte e con la cena a Procida: se vuoi farlo in un’altra uscita, chiedilo. L’ormeggio è sempre a parte; la tassa di sbarco anche, tranne nella cena a Procida, dove è compresa. Salvo disponibilità, puoi chiedere anche modifiche e ore extra.",
                al=["Skipper ed equipaggio", "Carburante", "Un aperitivo a bordo, con Prosecco e stuzzichini del territorio, da produttori che conosciamo", "Acqua, bibite e ghiaccio",
                    "Il vino, con il pranzo a bordo", "Teli mare per ogni ospite", "Attrezzatura da snorkeling", "Assicurazione"]),
-    "en": dict(desc="All the private boat days from Marina di Forio, with times, routes and what’s included.",
-               prices="Every outing is for the whole boat, with the skipper on board and up to 10 guests. We send you the price on request. Going ashore isn’t part of the outings, except for Sant’Angelo and Ischia Ponte and for dinner in Procida: if you’d like to, just ask; mooring and landing tax are extra. Subject to availability, you can also ask for changes and extra hours.",
+    "en": dict(tr_route="Pozzuoli · Naples · Procida · Capri · Sorrento · Positano · Amalfi",
+               desc="All the private boat days from Marina di Forio, with times, routes and what’s included.",
+               prices="Every outing is for the whole boat, with the skipper on board and up to 10 guests. We send you the price on request. You go ashore only on Sant’Angelo and Ischia Ponte and on dinner in Procida: if you’d like to on another outing, just ask. Mooring is always extra; so is the landing tax, except for dinner in Procida, where it’s included. Subject to availability, you can also ask for changes and extra hours.",
                al=["Skipper and crew", "Fuel", "An aperitivo on board, with Prosecco and local nibbles from producers we know", "Water, soft drinks and ice",
                    "Wine, with lunch on board", "Beach towels for every guest", "Snorkelling gear", "Insurance"]),
 }

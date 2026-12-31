@@ -24,8 +24,8 @@ open(os.path.join(os.path.dirname(__file__), "..", "site", "img", "sole.svg"), "
     re.sub(r'<svg.*?>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 334">', B.SOLE, count=1).replace("<path ", '<path id="s" ', 1) + "\n")
 
 OUT = os.path.join(B.ROOT, "site", "anteprima", "orizzonte-2")
-V = "15"    # stili
-VJS = "16"  # script
+V = "16"    # stili
+VJS = "17"  # script
 SIZE = json.load(open(os.path.join(B.HERE, "foto_misure.json")))  # misure vere delle foto: mai ingrandite
 IG = "https://www.instagram.com/almar.ischia/"
 
@@ -120,7 +120,7 @@ N = {
         days_all="Tutte le giornate", fullday="Giornata intera", see="Vedi come funziona", see_tr="Chiedi un transfer", req_this="Richiedi",
         lunch_h="A pranzo, scegli tu",
         occ_h="Un compleanno, una proposta, una sorpresa",
-        inc_h="Compreso in ogni uscita", inc_p="Imbarco a Marina di Forio o al molo del tuo hotel, a Ischia e in tutto il Golfo.",
+        inc_h="Compreso in ogni uscita", inc_p="Imbarco a Marina di Forio o al pontile del tuo hotel, a Ischia e in tutto il Golfo.",
         c1=("Il tuo soggiorno in mare", "Resti qualche giorno? Ogni mattina la stessa barca e le stesse persone, ogni giorno un mare diverso.", "esperienza-your-stay-at-sea.html"),
         c2=("Transfer", "Da un punto all’altro del Golfo, anche senza passare da Forio. Giorno e notte, con i bagagli a bordo.", "esperienza-transfer.html"),
         carta_h="La carta del mare", from_="Dal mare", route="Il percorso", hours="Orari",
@@ -362,7 +362,7 @@ def uscita(t, slug):
     facts += [(lb["guests"], lb["guestsV"])]
     ordinary = kind in ("full", "half", "evening")
     facts.append((lb["price"], x["price"] + ("<small>%s</small>" % lb["priceN"] if ordinary else "")))
-    out = head(t, "%s · Almar Ischia" % x["name"], html.escape(x["lede"], quote=True), op + slug + ".html", "p-%s over" % c["file"].split(".")[0])
+    out = head(t, "%s · Almar Ischia" % x["name"], html.escape(TX.DESC[lg].get(slug, x["lede"]), quote=True), op + slug + ".html", "p-%s over" % c["file"].split(".")[0])
     out += cover(HERO[slug], x["name"], x["name"])
     btn = x.get("btn", t["req_day"] if kind == "own" else plain(lb["tr_h"]) if kind == "transfer" else plain(lb["rq_h"]))
     out += '<dl class="fc">%s</dl>\n' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in facts)
@@ -379,7 +379,7 @@ def uscita(t, slug):
     ln = US.lunch(slug, lg)
     if ln:
         out += lunch("<h2>%s</h2><div class='ln2-d'>%s</div>" % (n["lunch_h"], "".join("<div><h3>%s</h3><p>%s</p><p class='sm'>%s</p></div>" % (o[0], o[1], o[2][0].upper() + o[2][1:]) for o in ln)))
-    know = list(x["know"]) + ([TX.LAND[lg].get(slug) or TX.LAND[lg]["std" if ordinary else "gen"]] if kind not in ("own", "transfer") else []) + [lb["ask"]]
+    know = list(x["know"]) + ([TX.LAND[lg].get(slug) or TX.LAND[lg]["std" if ordinary else "gen"]] if kind not in ("own", "transfer") else []) + ([lb["ask"]] if kind != "transfer" else [])
     if ordinary:
         al = [a for a in c["al"][:-1] if ln or a != TX.WINE[lg]] + x.get("extra", []) + c["al"][-1:]
         out += ('<section class="nf wr"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul><h2>%s</h2><p>%s.</p></div></section>\n'

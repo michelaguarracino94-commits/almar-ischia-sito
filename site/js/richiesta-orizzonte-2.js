@@ -202,7 +202,7 @@ export function mountRequest(el, { slug = "", lang = "it", heading = false } = {
     const tr = sel.value === "transfer";
     trBox.hidden = !tr;
     for (const c of parts) if (!c.matches(".rq-lunch,.rq-where,.rq-dep,.rq-days,.rq-stay,.rq-wish,.rq-board,.rq-guest")) c.hidden = tr;
-    if (tr) { lunchSet.hidden = true; whereBox.hidden = true; depBox.hidden = true; } else { syncLunch(); syncBoard(); }
+    if (tr) { lunchSet.hidden = true; depBox.hidden = true; syncBoard(); } else { syncLunch(); syncBoard(); }
     syncGuest();
     form.querySelectorAll("input,select,textarea,button[type=submit]").forEach((f) => { if (f !== sel && !f.closest(".rq-lunch,.rq-where,.rq-dep,.rq-days,.rq-stay,.rq-wish,.rq-board,.rq-guest")) f.disabled = tr; });
   };

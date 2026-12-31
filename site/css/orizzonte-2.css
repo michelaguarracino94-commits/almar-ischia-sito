@@ -407,3 +407,5 @@ main>.gr:last-child{padding-bottom:var(--s)}
 @media (max-width:640px){.req-form form{grid-template-columns:1fr}.req-form form>*{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.rq-dlg[open]{animation:none}}
 .req-form button{text-align:center}
+/* sul telefono i link hanno un'area da toccare di almeno 44px; l'aspetto non cambia */
+@media (max-width:900px){.lnk{position:relative}.lnk::after{content:"";position:absolute;inset:-10px 0}.ft-low a{display:inline-block;position:relative}.ft-low a::after{content:"";position:absolute;inset:-9px 0}.ft-low p{line-height:2.1}}
