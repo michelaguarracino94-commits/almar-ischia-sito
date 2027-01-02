@@ -60,20 +60,22 @@ def testo(font,s,size,track,kern=None):
             p=SVGPathPen(gs,lambda v:f'{v:.2f}'.rstrip('0').rstrip('.')); g.draw(TransformPen(p,(k,0,0,-k,x,0))); d+=p.getCommands(); last=x+b.bounds[2]*k
         x+=g.width*k+track*size+(kern or {}).get(s[i:i+2],0)*size
     return d,last,font['OS/2'].sCapHeight*k
-SP=dict(AL=-.02,LM=-.045,MA=-.03,AR=-.015)      # correzione ottica a mano, lettera per lettera
+SP=dict(AL=0,LM=0,MA=0,AR=.004)      # correzione ottica a mano, lettera per lettera
 SOLE=segni['sole']
 def sole(cx,cy,D,c):
     k=D/334; return f'<path fill="{c}" fill-rule="evenodd" transform="translate({cx-D/2:.2f} {cy-D/2:.2f}) scale({k:.4f})" d="{SOLE["d"]}"/>'
 def T(d,x,y,c): return f'<path fill="{c}" transform="translate({x:.2f} {y:.2f})" d="{d}"/>'
+TR=.018     # spaziatura della scritta: quella di «Orizzonte», il sito
 def primario(a,b):
-    d,w,h=testo(M,'ALMAR',100,.34,SP); e,we,he=testo(F,'ISCHIA',19,.62)
-    D=78; y1=D+30+h; y2=y1+24+he
+    # proporzioni dell'apertura del sito: sole 1,12 volte il corpo, ISCHIA un quinto
+    d,w,h=testo(M,'ALMAR',100,TR,SP); e,we,he=testo(F,'ISCHIA',19.5,.42)
+    D=110; y1=D+25+h; y2=y1+25+he
     return w,y2,sole(w/2,D/2,D,b)+T(d,0,y1,a)+T(e,(w-we)/2,y2,a)
 def riga(a,b):
-    d,w,h=testo(M,'ALMAR',100,.34,SP); e,we,he=testo(F,'ISCHIA',19,.62); D=112; x=D+34
-    return x+w,D,sole(D/2,D/2,D,b)+T(d,x,h+5,a)+T(e,x+1,D-5,a)
+    d,w,h=testo(M,'ALMAR',100,TR,SP); e,we,he=testo(F,'ISCHIA',19.5,.42); D=112; x=D+26
+    return x+w,D,sole(D/2,D/2,D,b)+T(d,x,h+5,a)+T(e,x+2,D-5,a)
 def scritta(a,b):
-    d,w,h=testo(M,'ALMAR',100,.34,SP); return w,h,T(d,0,h,a)
+    d,w,h=testo(M,'ALMAR',100,TR,SP); return w,h,T(d,0,h,a)
 def solo(a,b): return 200,200,sole(100,100,200,b)
 def arco(font,s,size,track,cx,cy,r,a0,c,inside=False):
     gs=font.getGlyphSet(); cm=font.getBestCmap(); k=size/font['head'].unitsPerEm
@@ -86,7 +88,7 @@ def arco(font,s,size,track,cx,cy,r,a0,c,inside=False):
     return o
 def timbro(a,b):
     R=150; o=f'<circle cx="{R}" cy="{R}" r="{R-2}" fill="none" stroke="{a}" stroke-width="2.4"/><circle cx="{R}" cy="{R}" r="86" fill="none" stroke="{a}" stroke-width="1.4"/>'
-    o+=arco(M,'ALMAR',46,.3,R,R,101,0,a)+arco(F,'MARINA DI FORIO · ISCHIA',15.5,.2,R,R,119.5,math.pi,a,True)+sole(R,R,126,b)
+    o+=arco(M,'ALMAR',50,.16,R,R,101,0,a)+arco(F,'MARINA DI FORIO · ISCHIA',15.5,.2,R,R,119.5,math.pi,a,True)+sole(R,R,126,b)
     return 2*R,2*R,o
 def mezzo(a,b):
     # il sole a metà sull'orizzonte: il segno grafico che torna su tutto
